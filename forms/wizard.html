@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Wizard — PanelPro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/app.js"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+</head>
+<body>
+
+  <div id="loading-overlay" class="loading-overlay">
+    <div style="text-align:center">
+      <div class="loading-spinner"></div>
+      <div class="loading-text">Loading PanelPro…</div>
+    </div>
+  </div>
+
+  <div class="app-wrapper">
+            <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo"><i class="fas fa-chart-pie"></i></div>
+        <span class="brand-text">PanelPro</span>
+      </div>
+
+      <div class="sidebar-search">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" id="sidebarSearch" placeholder="Search menu…" autocomplete="off">
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-label">Main</div>
+        <a class="nav-item has-sub" href="#">
+  <span class="nav-icon"><i class="fas fa-th-large"></i></span>
+  <span class="nav-text">Dashboard</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../index.html"><span class="nav-text">Dashboard V1</span></a>
+  <a class="nav-item" href="../dashboard-2.html"><span class="nav-text">Dashboard V2</span></a>
+  <a class="nav-item" href="../dashboard-3.html"><span class="nav-text">Dashboard V3</span></a>
+</div>
+
+
+        <div class="nav-label">Apps</div>
+        <a class="nav-item" href="../calendar/calendar.html">
+  <span class="nav-icon"><i class="fas fa-calendar-alt"></i></span>
+  <span class="nav-text">Calendar</span>
+</a>
+
+        <a class="nav-item" href="../email/inbox.html">
+  <span class="nav-icon"><i class="fas fa-inbox"></i></span>
+  <span class="nav-text">Inbox</span>
+  <span class="nav-badge">12</span>
+</a>
+
+        <a class="nav-item" href="../chat/chat.html">
+  <span class="nav-icon"><i class="fas fa-comments"></i></span>
+  <span class="nav-text">Chat</span>
+</a>
+
+        <a class="nav-item" href="../kanban/kanban.html">
+  <span class="nav-icon"><i class="fas fa-columns"></i></span>
+  <span class="nav-text">Kanban</span>
+</a>
+
+        <a class="nav-item" href="../tasks/tasks.html">
+  <span class="nav-icon"><i class="fas fa-tasks"></i></span>
+  <span class="nav-text">Tasks</span>
+</a>
+
+        <a class="nav-item" href="../notes/notes.html">
+  <span class="nav-icon"><i class="fas fa-sticky-note"></i></span>
+  <span class="nav-text">Notes</span>
+</a>
+
+        <a class="nav-item" href="../file-manager/file-manager.html">
+  <span class="nav-icon"><i class="fas fa-folder"></i></span>
+  <span class="nav-text">File Manager</span>
+</a>
+
+
+        <div class="nav-label">Management</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-users"></i></span>
+  <span class="nav-text">Users</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../users/list.html"><span class="nav-text">User List</span></a>
+  <a class="nav-item" href="../users/detail.html"><span class="nav-text">User Detail</span></a>
+  <a class="nav-item" href="../users/create.html"><span class="nav-text">Create User</span></a>
+  <a class="nav-item" href="../users/edit.html"><span class="nav-text">Edit User</span></a>
+  <a class="nav-item" href="../users/roles.html"><span class="nav-text">Roles</span></a>
+  <a class="nav-item" href="../users/permissions.html"><span class="nav-text">Permissions</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-box"></i></span>
+  <span class="nav-text">Products</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../products/list.html"><span class="nav-text">Product List</span></a>
+  <a class="nav-item" href="../products/detail.html"><span class="nav-text">Product Detail</span></a>
+  <a class="nav-item" href="../products/create.html"><span class="nav-text">Create Product</span></a>
+  <a class="nav-item" href="../products/edit.html"><span class="nav-text">Edit Product</span></a>
+  <a class="nav-item" href="../products/categories.html"><span class="nav-text">Categories</span></a>
+  <a class="nav-item" href="../products/brands.html"><span class="nav-text">Brands</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-shopping-cart"></i></span>
+  <span class="nav-text">Orders</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../orders/orders.html"><span class="nav-text">Orders List</span></a>
+  <a class="nav-item" href="../orders/detail.html"><span class="nav-text">Order Detail</span></a>
+  <a class="nav-item" href="../orders/invoice.html"><span class="nav-text">Invoice</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-address-book"></i></span>
+  <span class="nav-text">Customers</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../customers/list.html"><span class="nav-text">Customer List</span></a>
+  <a class="nav-item" href="../customers/detail.html"><span class="nav-text">Customer Detail</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-newspaper"></i></span>
+  <span class="nav-text">Posts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../posts/posts.html"><span class="nav-text">All Posts</span></a>
+  <a class="nav-item" href="../posts/create.html"><span class="nav-text">Create Post</span></a>
+  <a class="nav-item" href="../posts/edit.html"><span class="nav-text">Edit Post</span></a>
+  <a class="nav-item" href="../posts/detail.html"><span class="nav-text">Post Detail</span></a>
+  <a class="nav-item" href="../posts/categories.html"><span class="nav-text">Categories</span></a>
+  <a class="nav-item" href="../posts/tags.html"><span class="nav-text">Tags</span></a>
+</div>
+
+
+        <div class="nav-label">Profile</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-id-card"></i></span>
+  <span class="nav-text">Profile</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../profile/profile.html"><span class="nav-text">Profile</span></a>
+  <a class="nav-item" href="../profile/edit.html"><span class="nav-text">Edit Profile</span></a>
+  <a class="nav-item" href="../profile/security.html"><span class="nav-text">Security</span></a>
+  <a class="nav-item" href="../profile/privacy.html"><span class="nav-text">Privacy</span></a>
+  <a class="nav-item" href="../profile/notifications.html"><span class="nav-text">Notifications</span></a>
+  <a class="nav-item" href="../profile/sessions.html"><span class="nav-text">Sessions</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-cog"></i></span>
+  <span class="nav-text">Settings</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../settings/settings.html"><span class="nav-text">General</span></a>
+  <a class="nav-item" href="../settings/api-tokens.html"><span class="nav-text">API Tokens</span></a>
+  <a class="nav-item" href="../settings/two-factor.html"><span class="nav-text">Two Factor</span></a>
+</div>
+
+
+        <div class="nav-label">UI Kit</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-puzzle-piece"></i></span>
+  <span class="nav-text">Components</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../components/buttons.html"><span class="nav-text">Buttons</span></a>
+  <a class="nav-item" href="../components/cards.html"><span class="nav-text">Cards</span></a>
+  <a class="nav-item" href="../components/alerts.html"><span class="nav-text">Alerts</span></a>
+  <a class="nav-item" href="../components/modals.html"><span class="nav-text">Modals</span></a>
+  <a class="nav-item" href="../components/tabs.html"><span class="nav-text">Tabs</span></a>
+  <a class="nav-item" href="../components/timeline.html"><span class="nav-text">Timeline</span></a>
+  <a class="nav-item" href="../components/pagination.html"><span class="nav-text">Pagination</span></a>
+  <a class="nav-item" href="../components/skeletons.html"><span class="nav-text">Skeletons</span></a>
+  <a class="nav-item" href="../components/empty-states.html"><span class="nav-text">Empty States</span></a>
+</div>
+
+        <a class="nav-item has-sub active" href="../#">
+  <span class="nav-icon"><i class="fas fa-wpforms"></i></span>
+  <span class="nav-text">Forms</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav open">
+  <a class="nav-item" href="../forms/basic.html"><span class="nav-text">Basic</span></a>
+  <a class="nav-item" href="../forms/validation.html"><span class="nav-text">Validation</span></a>
+  <a class="nav-item active" href="../forms/wizard.html"><span class="nav-text">Wizard</span></a>
+  <a class="nav-item" href="../forms/editors.html"><span class="nav-text">Editors</span></a>
+  <a class="nav-item" href="../forms/upload.html"><span class="nav-text">Upload</span></a>
+  <a class="nav-item" href="../forms/pickers.html"><span class="nav-text">Pickers</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-table"></i></span>
+  <span class="nav-text">Tables</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../tables/basic.html"><span class="nav-text">Basic</span></a>
+  <a class="nav-item" href="../tables/datatables.html"><span class="nav-text">DataTables</span></a>
+  <a class="nav-item" href="../tables/gridjs.html"><span class="nav-text">Grid.js</span></a>
+  <a class="nav-item" href="../tables/tabulator.html"><span class="nav-text">Tabulator</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-chart-pie"></i></span>
+  <span class="nav-text">Charts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../charts/apexcharts.html"><span class="nav-text">ApexCharts</span></a>
+  <a class="nav-item" href="../charts/chartjs.html"><span class="nav-text">Chart.js</span></a>
+  <a class="nav-item" href="../charts/echarts.html"><span class="nav-text">ECharts</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-window-maximize"></i></span>
+  <span class="nav-text">Layouts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../layouts/horizontal.html"><span class="nav-text">Horizontal</span></a>
+  <a class="nav-item" href="../layouts/mini-sidebar.html"><span class="nav-text">Mini Sidebar</span></a>
+  <a class="nav-item" href="../layouts/boxed.html"><span class="nav-text">Boxed</span></a>
+  <a class="nav-item" href="../layouts/rtl.html"><span class="nav-text">RTL</span></a>
+</div>
+
+
+        <div class="nav-label">System</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-lock"></i></span>
+  <span class="nav-text">Auth</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../auth/login.html"><span class="nav-text">Login</span></a>
+  <a class="nav-item" href="../auth/register.html"><span class="nav-text">Register</span></a>
+  <a class="nav-item" href="../auth/forgot-password.html"><span class="nav-text">Forgot Password</span></a>
+  <a class="nav-item" href="../auth/reset-password.html"><span class="nav-text">Reset Password</span></a>
+  <a class="nav-item" href="../auth/two-factor.html"><span class="nav-text">Two Factor</span></a>
+  <a class="nav-item" href="../auth/lock-screen.html"><span class="nav-text">Lock Screen</span></a>
+  <a class="nav-item" href="../auth/otp-verification.html"><span class="nav-text">OTP Verify</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-exclamation-triangle"></i></span>
+  <span class="nav-text">Errors</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../errors/401.html"><span class="nav-text">401</span></a>
+  <a class="nav-item" href="../errors/403.html"><span class="nav-text">403</span></a>
+  <a class="nav-item" href="../errors/404.html"><span class="nav-text">404</span></a>
+  <a class="nav-item" href="../errors/500.html"><span class="nav-text">500</span></a>
+  <a class="nav-item" href="../errors/503.html"><span class="nav-text">503</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-ellipsis-h"></i></span>
+  <span class="nav-text">Extras</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../extras/pricing.html"><span class="nav-text">Pricing</span></a>
+  <a class="nav-item" href="../extras/faq.html"><span class="nav-text">FAQ</span></a>
+  <a class="nav-item" href="../extras/help-center.html"><span class="nav-text">Help Center</span></a>
+  <a class="nav-item" href="../extras/coming-soon.html"><span class="nav-text">Coming Soon</span></a>
+  <a class="nav-item" href="../extras/maintenance.html"><span class="nav-text">Maintenance</span></a>
+</div>
+
+      </nav>
+    </aside>
+
+    <div class="main-content">
+      <header class="navbar">
+        <div class="navbar-left">
+          <button class="nav-btn d-lg-none sidebar-toggle" aria-label="Toggle sidebar"><i class="fas fa-bars"></i></button>
+          <button class="nav-btn d-none d-lg-flex sidebar-toggle" aria-label="Collapse sidebar"><i class="fas fa-arrow-left"></i></button>
+          <div class="d-none d-sm-block"><div class="page-title" style="font-size:1rem;margin:0">Form Wizard</div></div>
+        </div>
+        <div class="navbar-right">
+          <button class="nav-btn" data-modal="#searchModal" aria-label="Search"><i class="fas fa-search"></i></button>
+          <button class="nav-btn dark-mode-toggle" aria-label="Toggle theme"><i class="fas fa-moon show-dark"></i><i class="fas fa-sun show-light"></i></button>
+          <button class="nav-btn d-none d-sm-flex" data-fullscreen aria-label="Fullscreen"><i class="fas fa-expand"></i></button>
+          <div style="position:relative">
+            <button class="nav-btn" data-dropdown="#notifDropdown" aria-label="Notifications"><i class="fas fa-bell"></i><span class="badge-count">5</span></button>
+            <div class="dropdown-menu notif-dropdown" id="notifDropdown">
+              <div class="dropdown-header">Notifications</div>
+              <div class="notif-list">
+                <a class="notif-item" href="#"><div class="notif-icon" style="background:var(--color-primary-light);color:var(--color-primary)"><i class="fas fa-shopping-cart"></i></div><div class="notif-content"><div class="notif-title">New order placed</div><div class="notif-desc">Order #ORD-2024-0042 has been placed.</div><div class="notif-time">2 min ago</div></div></a>
+              </div>
+              <div style="padding:0.625rem;border-top:1px solid var(--color-border);text-align:center"><a href="#" style="font-size:0.813rem;color:var(--color-primary);font-weight:600;text-decoration:none">View all</a></div>
+            </div>
+          </div>
+          <div style="position:relative">
+            <button class="user-dropdown" data-dropdown="#userDropdown"><div class="user-avatar">AD</div><div class="user-info d-none d-md-block"><div class="user-name">Alex Durant</div><div class="user-role">Administrator</div></div><i class="fas fa-chevron-down" style="font-size:0.625rem;color:var(--color-text-tertiary)"></i></button>
+            <div class="dropdown-menu" id="userDropdown">
+              <a class="dropdown-item" href="#"><span class="icon"><i class="fas fa-user"></i></span>My Profile</a>
+              <a class="dropdown-item" href="#"><span class="icon"><i class="fas fa-cog"></i></span>Account Settings</a>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item" onclick="showToast('Signed out successfully', 'info')"><span class="icon"><i class="fas fa-sign-out-alt"></i></span>Sign Out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="breadcrumb-wrapper">
+        <div><h1 class="page-title">Form Wizard</h1><p class="page-subtitle">Multi-step registration form</p></div>
+        <div class="breadcrumb"><a href="../index.html">Home</a><span class="separator"><i class="fas fa-chevron-right"></i></span><a href="#">Forms</a><span class="separator"><i class="fas fa-chevron-right"></i></span><span class="current">Form Wizard</span></div>
+      </div>
+
+      <div class="content-area">
+        <div class="content-wrapper">
+          <div class="card">
+            <div class="card-body">
+
+              <!-- Step Indicator -->
+              <div class="wizard-steps">
+                <div class="wizard-step completed" data-step="1">
+                  <div class="ws-number"><i class="fas fa-check"></i></div>
+                  <div class="ws-content"><div class="ws-title">Personal Info</div><div class="ws-desc">Name & Contact</div></div>
+                </div>
+                <div class="wizard-step active" data-step="2">
+                  <div class="ws-number">2</div>
+                  <div class="ws-content"><div class="ws-title">Address</div><div class="ws-desc">Location Details</div></div>
+                </div>
+                <div class="wizard-step" data-step="3">
+                  <div class="ws-number">3</div>
+                  <div class="ws-content"><div class="ws-title">Account</div><div class="ws-desc">Login Credentials</div></div>
+                </div>
+                <div class="wizard-step" data-step="4">
+                  <div class="ws-number">4</div>
+                  <div class="ws-content"><div class="ws-title">Review</div><div class="ws-desc">Confirm Details</div></div>
+                </div>
+              </div>
+
+              <!-- Step 1: Personal Info -->
+              <div class="wizard-panel active" id="step1">
+                <h3 style="font-size:1.125rem;font-weight:700;margin-bottom:1.25rem;color:var(--text-primary)">Personal Information</h3>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem">
+                  <div class="form-group">
+                    <label>Full Name <span style="color:#ef4444">*</span></label>
+                    <input type="text" class="form-input wizard-input" id="wName" placeholder="John Doe">
+                    <span class="field-error" id="wNameError"></span>
+                  </div>
+                  <div class="form-group">
+                    <label>Email <span style="color:#ef4444">*</span></label>
+                    <input type="email" class="form-input wizard-input" id="wEmail" placeholder="john@example.com">
+                    <span class="field-error" id="wEmailError"></span>
+                  </div>
+                  <div class="form-group">
+                    <label>Phone <span style="color:#ef4444">*</span></label>
+                    <input type="tel" class="form-input wizard-input" id="wPhone" placeholder="+1 (555) 123-4567">
+                    <span class="field-error" id="wPhoneError"></span>
+                  </div>
+                  <div class="form-group">
+                    <label>Date of Birth</label>
+                    <input type="date" class="form-input wizard-input" id="wDob">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 2: Address -->
+              <div class="wizard-panel" id="step2">
+                <h3 style="font-size:1.125rem;font-weight:700;margin-bottom:1.25rem;color:var(--text-primary)">Address Details</h3>
+                <div class="form-group">
+                  <label>Address Line 1 <span style="color:#ef4444">*</span></label>
+                  <input type="text" class="form-input wizard-input" id="wAddr1" placeholder="123 Main Street">
+                  <span class="field-error" id="wAddr1Error"></span>
+                </div>
+                <div class="form-group">
+                  <label>Address Line 2</label>
+                  <input type="text" class="form-input wizard-input" id="wAddr2" placeholder="Apt, Suite, etc.">
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:1rem">
+                  <div class="form-group">
+                    <label>City <span style="color:#ef4444">*</span></label>
+                    <input type="text" class="form-input wizard-input" id="wCity" placeholder="New York">
+                    <span class="field-error" id="wCityError"></span>
+                  </div>
+                  <div class="form-group">
+                    <label>State <span style="color:#ef4444">*</span></label>
+                    <select class="form-select wizard-input" id="wState">
+                      <option value="">Select...</option>
+                      <option>California</option>
+                      <option>New York</option>
+                      <option>Texas</option>
+                      <option>Florida</option>
+                      <option>Illinois</option>
+                      <option>Washington</option>
+                    </select>
+                    <span class="field-error" id="wStateError"></span>
+                  </div>
+                  <div class="form-group">
+                    <label>ZIP Code <span style="color:#ef4444">*</span></label>
+                    <input type="text" class="form-input wizard-input" id="wZip" placeholder="10001">
+                    <span class="field-error" id="wZipError"></span>
+                  </div>
+                  <div class="form-group">
+                    <label>Country <span style="color:#ef4444">*</span></label>
+                    <select class="form-select wizard-input" id="wCountry">
+                      <option value="">Select...</option>
+                      <option>United States</option>
+                      <option>Canada</option>
+                      <option>United Kingdom</option>
+                      <option>Australia</option>
+                      <option>Germany</option>
+                    </select>
+                    <span class="field-error" id="wCountryError"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 3: Account -->
+              <div class="wizard-panel" id="step3">
+                <h3 style="font-size:1.125rem;font-weight:700;margin-bottom:1.25rem;color:var(--text-primary)">Account Setup</h3>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem">
+                  <div class="form-group">
+                    <label>Username <span style="color:#ef4444">*</span></label>
+                    <input type="text" class="form-input wizard-input" id="wUsername" placeholder="johndoe">
+                    <span class="field-error" id="wUsernameError"></span>
+                  </div>
+                  <div class="form-group">
+                    <label>Avatar</label>
+                    <input type="file" class="form-input" id="wAvatar" accept="image/*">
+                  </div>
+                  <div class="form-group">
+                    <label>Password <span style="color:#ef4444">*</span></label>
+                    <input type="password" class="form-input wizard-input" id="wPassword" placeholder="Min 8 characters">
+                    <span class="field-error" id="wPasswordError"></span>
+                  </div>
+                  <div class="form-group">
+                    <label>Confirm Password <span style="color:#ef4444">*</span></label>
+                    <input type="password" class="form-input wizard-input" id="wConfirmPassword" placeholder="Repeat password">
+                    <span class="field-error" id="wConfirmPasswordError"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 4: Review -->
+              <div class="wizard-panel" id="step4">
+                <h3 style="font-size:1.125rem;font-weight:700;margin-bottom:1.25rem;color:var(--text-primary)">Review Your Information</h3>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+                  <div>
+                    <h4 style="font-size:0.875rem;font-weight:700;color:var(--text-primary);margin-bottom:0.75rem;padding-bottom:0.5rem;border-bottom:1px solid var(--border-color)">Personal Info</h4>
+                    <table style="width:100%;font-size:0.813rem">
+                      <tr><td style="padding:0.375rem 0;color:var(--text-muted)">Name</td><td style="padding:0.375rem 0;font-weight:600;color:var(--text-primary)" id="revName">-</td></tr>
+                      <tr><td style="padding:0.375rem 0;color:var(--text-muted)">Email</td><td style="padding:0.375rem 0;font-weight:600;color:var(--text-primary)" id="revEmail">-</td></tr>
+                      <tr><td style="padding:0.375rem 0;color:var(--text-muted)">Phone</td><td style="padding:0.375rem 0;font-weight:600;color:var(--text-primary)" id="revPhone">-</td></tr>
+                      <tr><td style="padding:0.375rem 0;color:var(--text-muted)">DOB</td><td style="padding:0.375rem 0;font-weight:600;color:var(--text-primary)" id="revDob">-</td></tr>
+                    </table>
+                  </div>
+                  <div>
+                    <h4 style="font-size:0.875rem;font-weight:700;color:var(--text-primary);margin-bottom:0.75rem;padding-bottom:0.5rem;border-bottom:1px solid var(--border-color)">Address</h4>
+                    <table style="width:100%;font-size:0.813rem">
+                      <tr><td style="padding:0.375rem 0;color:var(--text-muted)">Address 1</td><td style="padding:0.375rem 0;font-weight:600;color:var(--text-primary)" id="revAddr1">-</td></tr>
+                      <tr><td style="padding:0.375rem 0;color:var(--text-muted)">Address 2</td><td style="padding:0.375rem 0;font-weight:600;color:var(--text-primary)" id="revAddr2">-</td></tr>
+                      <tr><td style="padding:0.375rem 0;color:var(--text-muted)">City</td><td style="padding:0.375rem 0;font-weight:600;color:var(--text-primary)" id="revCity">-</td></tr>
+                      <tr><td style="padding:0.375rem 0;color:var(--text-muted)">State</td><td style="padding:0.375rem 0;font-weight:600;color:var(--text-primary)" id="revState">-</td></tr>
+                      <tr><td style="padding:0.375rem 0;color:var(--text-muted)">ZIP</td><td style="padding:0.375rem 0;font-weight:600;color:var(--text-primary)" id="revZip">-</td></tr>
+                      <tr><td style="padding:0.375rem 0;color:var(--text-muted)">Country</td><td style="padding:0.375rem 0;font-weight:600;color:var(--text-primary)" id="revCountry">-</td></tr>
+                    </table>
+                  </div>
+                  <div style="grid-column:1/-1">
+                    <h4 style="font-size:0.875rem;font-weight:700;color:var(--text-primary);margin-bottom:0.75rem;padding-bottom:0.5rem;border-bottom:1px solid var(--border-color)">Account</h4>
+                    <table style="width:100%;font-size:0.813rem">
+                      <tr><td style="padding:0.375rem 0;color:var(--text-muted)">Username</td><td style="padding:0.375rem 0;font-weight:600;color:var(--text-primary)" id="revUsername">-</td></tr>
+                      <tr><td style="padding:0.375rem 0;color:var(--text-muted)">Avatar</td><td style="padding:0.375rem 0;font-weight:600;color:var(--text-primary)" id="revAvatar">None</td></tr>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Navigation Buttons -->
+              <div style="display:flex;justify-content:space-between;margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border-color)">
+                <button class="btn btn-secondary" id="wizardPrev" disabled><i class="fas fa-arrow-left"></i> Back</button>
+                <div style="display:flex;gap:0.75rem">
+                  <button class="btn btn-primary" id="wizardNext">Next <i class="fas fa-arrow-right"></i></button>
+                  <button class="btn btn-success" id="wizardSubmit" style="display:none"><i class="fas fa-check"></i> Complete Registration</button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <span>&copy; 2026 PanelPro. All rights reserved.</span>
+        <span style="display:flex;gap:1rem"><a href="#" style="color:inherit;text-decoration:none">Privacy</a><a href="#" style="color:inherit;text-decoration:none">Terms</a><a href="#" style="color:inherit;text-decoration:none">Support</a></span>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="searchModal">
+    <div class="modal-content" style="max-width:600px;transform:translateY(0)">
+      <div class="modal-header"><span class="modal-title">Search</span><button class="modal-close" data-modal-close>&times;</button></div>
+      <div class="modal-body">
+        <div class="form-group" style="margin-bottom:1rem"><div style="position:relative"><i class="fas fa-search" style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--color-text-tertiary)"></i><input type="text" class="form-input" placeholder="Search pages, products, orders…" style="padding-left:2.5rem" autofocus></div></div>
+        <div style="font-size:0.75rem;color:var(--color-text-tertiary);font-weight:600;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.75rem">Quick Links</div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem">
+          <a href="#" style="padding:0.375rem 0.75rem;border-radius:var(--border-radius-md);background:var(--color-bg-tertiary);font-size:0.813rem;color:var(--color-text-secondary);text-decoration:none"><i class="fas fa-file-invoice" style="margin-right:6px"></i>Invoices</a>
+          <a href="#" style="padding:0.375rem 0.75rem;border-radius:var(--border-radius-md);background:var(--color-bg-tertiary);font-size:0.813rem;color:var(--color-text-secondary);text-decoration:none"><i class="fas fa-users" style="margin-right:6px"></i>Customers</a>
+          <a href="#" style="padding:0.375rem 0.75rem;border-radius:var(--border-radius-md);background:var(--color-bg-tertiary);font-size:0.813rem;color:var(--color-text-secondary);text-decoration:none"><i class="fas fa-chart-bar" style="margin-right:6px"></i>Reports</a>
+          <a href="#" style="padding:0.375rem 0.75rem;border-radius:var(--border-radius-md);background:var(--color-bg-tertiary);font-size:0.813rem;color:var(--color-text-secondary);text-decoration:none"><i class="fas fa-cog" style="margin-right:6px"></i>Settings</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button id="scroll-top" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></button>
+
+  <style>
+    .wizard-steps { display:flex; justify-content:center; gap:0; margin-bottom:2rem; padding:1rem 0; }
+    .wizard-step { display:flex; align-items:center; gap:0.75rem; padding:0.5rem 1.5rem; position:relative; flex:1; max-width:200px; }
+    .wizard-step:not(:last-child)::after { content:''; position:absolute; right:0; top:50%; transform:translateY(-50%); width:calc(100% - 3rem); height:2px; background:var(--border-color); z-index:0; }
+    .wizard-step.completed:not(:last-child)::after { background:var(--primary); }
+    .ws-number { width:36px; height:36px; border-radius:50%; border:2px solid var(--border-color); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.875rem; color:var(--text-muted); background:var(--bg-card); position:relative; z-index:1; transition:all 0.3s; flex-shrink:0; }
+    .wizard-step.active .ws-number { border-color:var(--primary); background:var(--primary); color:#fff; }
+    .wizard-step.completed .ws-number { border-color:var(--primary); background:var(--primary); color:#fff; font-size:0.75rem; }
+    .ws-title { font-size:0.813rem; font-weight:600; color:var(--text-muted); white-space:nowrap; }
+    .ws-desc { font-size:0.688rem; color:var(--text-muted); }
+    .wizard-step.active .ws-title { color:var(--primary); }
+    .wizard-step.completed .ws-title { color:var(--text-secondary); }
+    .wizard-panel { display:none; animation: fadeSlideIn 0.4s ease; }
+    .wizard-panel.active { display:block; }
+    @keyframes fadeSlideIn { from { opacity:0; transform:translateX(20px); } to { opacity:1; transform:translateX(0); } }
+    .field-error { display:block; min-height:1.25rem; font-size:0.75rem; margin-top:0.25rem; color:#ef4444; }
+    .form-group.is-invalid .form-input { border-color:#ef4444 !important; }
+    .form-group.is-valid .form-input { border-color:#22c55e !important; }
+  </style>
+
+  <script>
+    $(function() {
+      var currentStep = 1;
+      var totalSteps = 4;
+
+      function showStep(step) {
+        $('.wizard-panel').removeClass('active');
+        $('#step' + step).addClass('active');
+        $('.wizard-step').removeClass('active');
+        $('.wizard-step').each(function() {
+          var s = $(this).data('step');
+          if (s < step) $(this).addClass('completed');
+          else if (s == step) $(this).addClass('active');
+        });
+        updateButtons(step);
+      }
+
+      function updateButtons(step) {
+        $('#wizardPrev').prop('disabled', step === 1);
+        if (step === totalSteps) {
+          $('#wizardNext').hide();
+          $('#wizardSubmit').show();
+        } else {
+          $('#wizardNext').show();
+          $('#wizardSubmit').hide();
+        }
+      }
+
+      function validateStep(step) {
+        var valid = true;
+        $('.field-error').text('');
+        $('.form-group').removeClass('is-valid is-invalid');
+
+        if (step === 1) {
+          var fields = [
+            { id: '#wName', msg: 'Name is required.' },
+            { id: '#wEmail', msg: 'Email is required.', test: function(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }, emsg: 'Invalid email.' },
+            { id: '#wPhone', msg: 'Phone is required.' }
+          ];
+          fields.forEach(function(f) {
+            var $el = $(f.id);
+            var val = $el.val().trim();
+            if (!val) { showError($el, f.msg); valid = false; }
+            else if (f.test && !f.test(val)) { showError($el, f.emsg); valid = false; }
+            else { $el.closest('.form-group').addClass('is-valid'); }
+          });
+        } else if (step === 2) {
+          var fields2 = [
+            { id: '#wAddr1', msg: 'Address is required.' },
+            { id: '#wCity', msg: 'City is required.' },
+            { id: '#wState', msg: 'State is required.', notEmpty: true },
+            { id: '#wZip', msg: 'ZIP is required.' },
+            { id: '#wCountry', msg: 'Country is required.', notEmpty: true }
+          ];
+          fields2.forEach(function(f) {
+            var $el = $(f.id);
+            var val = f.notEmpty ? $el.val() : $el.val().trim();
+            if (!val || val === '') { showError($el, f.msg); valid = false; }
+            else { $el.closest('.form-group').addClass('is-valid'); }
+          });
+        } else if (step === 3) {
+          var pw = $('#wPassword').val();
+          if (!$('#wUsername').val().trim()) { showError($('#wUsername'), 'Username is required.'); valid = false; }
+          else { $('#wUsername').closest('.form-group').addClass('is-valid'); }
+          if (!pw) { showError($('#wPassword'), 'Password is required.'); valid = false; }
+          else if (pw.length < 8) { showError($('#wPassword'), 'Min 8 characters.'); valid = false; }
+          else { $('#wPassword').closest('.form-group').addClass('is-valid'); }
+          if (!$('#wConfirmPassword').val()) { showError($('#wConfirmPassword'), 'Confirm your password.'); valid = false; }
+          else if ($('#wConfirmPassword').val() !== pw) { showError($('#wConfirmPassword'), 'Passwords do not match.'); valid = false; }
+          else { $('#wConfirmPassword').closest('.form-group').addClass('is-valid'); }
+        }
+        return valid;
+      }
+
+      function showError($el, msg) {
+        var id = $el.attr('id');
+        $('#' + id + 'Error').text(msg);
+        $el.closest('.form-group').addClass('is-invalid');
+      }
+
+      function updateReview() {
+        $('#revName').text($('#wName').val().trim() || '-');
+        $('#revEmail').text($('#wEmail').val().trim() || '-');
+        $('#revPhone').text($('#wPhone').val().trim() || '-');
+        $('#revDob').text($('#wDob').val() || '-');
+        $('#revAddr1').text($('#wAddr1').val().trim() || '-');
+        $('#revAddr2').text($('#wAddr2').val().trim() || '-');
+        $('#revCity').text($('#wCity').val().trim() || '-');
+        $('#revState').text($('#wState').val() || '-');
+        $('#revZip').text($('#wZip').val().trim() || '-');
+        $('#revCountry').text($('#wCountry').val() || '-');
+        $('#revUsername').text($('#wUsername').val().trim() || '-');
+        var avatarFile = $('#wAvatar')[0].files[0];
+        $('#revAvatar').text(avatarFile ? avatarFile.name : 'None');
+      }
+
+      $('#wizardNext').on('click', function() {
+        if (!validateStep(currentStep)) return;
+        if (currentStep < totalSteps) {
+          currentStep++;
+          showStep(currentStep);
+          if (currentStep === totalSteps) updateReview();
+        }
+      });
+
+      $('#wizardPrev').on('click', function() {
+        if (currentStep > 1) {
+          currentStep--;
+          showStep(currentStep);
+        }
+      });
+
+      $('#wizardSubmit').on('click', function() {
+        $('#wizardSubmit').prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Processing...');
+        setTimeout(function() {
+          $('#wizardSubmit').prop('disabled', false).html('<i class="fas fa-check"></i> Complete Registration');
+          showToast('Registration completed successfully!', 'success');
+          // Reset wizard
+          currentStep = 1;
+          showStep(1);
+          $('.wizard-input').val('');
+        }, 1500);
+      });
+
+      showStep(1);
+    });
+  </script>
+
+</body>
+</html>

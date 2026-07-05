@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat — PanelPro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/app.js"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+  <style>
+    .chat-layout { display:flex;height:calc(100vh - var(--header-height) - 120px);min-height:500px;background:var(--bg-card);border-radius:var(--radius);border:1px solid var(--border-color);overflow:hidden; }
+    .chat-contacts { width:300px;flex-shrink:0;border-right:1px solid var(--border-color);display:flex;flex-direction:column;background:var(--bg-card); }
+    .chat-contacts-header { padding:1rem 1.25rem;border-bottom:1px solid var(--border-color); }
+    .chat-contacts-header input { width:100%;padding:0.5rem 0.75rem 0.5rem 2.25rem;border:1px solid var(--border-color);border-radius:var(--radius-xs);font-size:0.813rem;background:var(--bg-body);color:var(--text-primary);outline:none; }
+    .chat-contacts-header input:focus { border-color:var(--primary); }
+    .chat-search-wrap { position:relative; }
+    .chat-search-wrap i { position:absolute;left:0.75rem;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:0.813rem; }
+    .contacts-list { flex:1;overflow-y:auto; }
+    .contact-item { display:flex;align-items:center;gap:0.75rem;padding:0.75rem 1.25rem;cursor:pointer;transition:var(--transition);border-bottom:1px solid var(--border-color); }
+    .contact-item:hover { background:var(--bg-body); }
+    .contact-item.active { background:rgba(99,102,241,0.08);border-left:3px solid var(--primary); }
+    .contact-avatar { width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.875rem;color:#fff;flex-shrink:0;position:relative; }
+    .contact-avatar .status-dot { position:absolute;bottom:0;right:0;width:10px;height:10px;border-radius:50%;border:2px solid var(--bg-card); }
+    .status-dot.online { background:#22c55e; }
+    .status-dot.offline { background:#94a3b8; }
+    .status-dot.away { background:#f59e0b; }
+    .contact-info { flex:1;min-width:0; }
+    .contact-name { font-size:0.875rem;font-weight:600;color:var(--text-primary);display:flex;align-items:center;justify-content:space-between; }
+    .contact-name span { font-size:0.688rem;font-weight:400;color:var(--text-muted); }
+    .contact-preview { font-size:0.75rem;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px; }
+    .contact-unread { background:var(--primary);color:#fff;font-size:0.625rem;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 4px; }
+    .chat-area { flex:1;display:flex;flex-direction:column;min-width:0; }
+    .chat-header { padding:1rem 1.5rem;border-bottom:1px solid var(--border-color);display:flex;align-items:center;justify-content:space-between; }
+    .chat-header-info { display:flex;align-items:center;gap:0.75rem; }
+    .chat-header-name { font-size:0.938rem;font-weight:700;color:var(--text-primary); }
+    .chat-header-status { font-size:0.75rem;color:var(--text-muted); }
+    .chat-header-status.typing { color:var(--primary); }
+    .chat-messages { flex:1;overflow-y:auto;padding:1.5rem;display:flex;flex-direction:column;gap:1rem; }
+    .message { max-width:70%;display:flex;flex-direction:column; }
+    .message.sent { align-self:flex-end;align-items:flex-end; }
+    .message.received { align-self:flex-start;align-items:flex-start; }
+    .message-bubble { padding:0.625rem 1rem;border-radius:18px;font-size:0.875rem;line-height:1.5;word-wrap:break-word; }
+    .message.sent .message-bubble { background:var(--primary);color:#fff;border-bottom-right-radius:4px; }
+    .message.received .message-bubble { background:var(--bg-body);color:var(--text-primary);border-bottom-left-radius:4px; }
+    .message-time { font-size:0.625rem;color:var(--text-muted);margin-top:4px;padding:0 4px; }
+    .chat-input-area { padding:1rem 1.5rem;border-top:1px solid var(--border-color);display:flex;align-items:center;gap:0.75rem;background:var(--bg-card); }
+    .chat-input-area input { flex:1;padding:0.625rem 1rem;border:1px solid var(--border-color);border-radius:24px;font-size:0.875rem;background:var(--bg-body);color:var(--text-primary);outline:none; }
+    .chat-input-area input:focus { border-color:var(--primary); }
+    .chat-input-area button { width:38px;height:38px;border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--transition);color:var(--text-secondary);background:var(--bg-body);font-size:1rem; }
+    .chat-input-area button:hover { background:var(--border-color);color:var(--primary); }
+    .chat-input-area .send-btn { background:var(--primary);color:#fff; }
+    .chat-input-area .send-btn:hover { background:var(--primary-dark); }
+    .empty-state { flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--text-muted);padding:2rem;text-align:center; }
+    .empty-state i { font-size:3rem;margin-bottom:1rem;opacity:0.4; }
+    .empty-state h3 { font-size:1rem;font-weight:600;color:var(--text-secondary);margin-bottom:0.25rem; }
+    .empty-state p { font-size:0.813rem; }
+    @media(max-width:768px){ .chat-layout{flex-direction:column;height:auto;min-height:auto;} .chat-contacts{width:100%;border-right:none;border-bottom:1px solid var(--border-color);max-height:200px;}}
+  </style>
+</head>
+<body>
+
+  <div class="loading-overlay">
+    <div style="text-align:center">
+      <div class="loading-spinner"></div>
+      <div class="loading-text">Loading Chat…</div>
+    </div>
+  </div>
+
+  <div class="app-wrapper">
+            <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo"><i class="fas fa-chart-pie"></i></div>
+        <span class="brand-text">PanelPro</span>
+      </div>
+
+      <div class="sidebar-search">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" id="sidebarSearch" placeholder="Search menu…" autocomplete="off">
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-label">Main</div>
+        <a class="nav-item has-sub" href="#">
+  <span class="nav-icon"><i class="fas fa-th-large"></i></span>
+  <span class="nav-text">Dashboard</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../index.html"><span class="nav-text">Dashboard V1</span></a>
+  <a class="nav-item" href="../dashboard-2.html"><span class="nav-text">Dashboard V2</span></a>
+  <a class="nav-item" href="../dashboard-3.html"><span class="nav-text">Dashboard V3</span></a>
+</div>
+
+
+        <div class="nav-label">Apps</div>
+        <a class="nav-item" href="../calendar/calendar.html">
+  <span class="nav-icon"><i class="fas fa-calendar-alt"></i></span>
+  <span class="nav-text">Calendar</span>
+</a>
+
+        <a class="nav-item" href="../email/inbox.html">
+  <span class="nav-icon"><i class="fas fa-inbox"></i></span>
+  <span class="nav-text">Inbox</span>
+  <span class="nav-badge">12</span>
+</a>
+
+        <a class="nav-item active" href="../chat/chat.html">
+  <span class="nav-icon"><i class="fas fa-comments"></i></span>
+  <span class="nav-text">Chat</span>
+</a>
+
+        <a class="nav-item" href="../kanban/kanban.html">
+  <span class="nav-icon"><i class="fas fa-columns"></i></span>
+  <span class="nav-text">Kanban</span>
+</a>
+
+        <a class="nav-item" href="../tasks/tasks.html">
+  <span class="nav-icon"><i class="fas fa-tasks"></i></span>
+  <span class="nav-text">Tasks</span>
+</a>
+
+        <a class="nav-item" href="../notes/notes.html">
+  <span class="nav-icon"><i class="fas fa-sticky-note"></i></span>
+  <span class="nav-text">Notes</span>
+</a>
+
+        <a class="nav-item" href="../file-manager/file-manager.html">
+  <span class="nav-icon"><i class="fas fa-folder"></i></span>
+  <span class="nav-text">File Manager</span>
+</a>
+
+
+        <div class="nav-label">Management</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-users"></i></span>
+  <span class="nav-text">Users</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../users/list.html"><span class="nav-text">User List</span></a>
+  <a class="nav-item" href="../users/detail.html"><span class="nav-text">User Detail</span></a>
+  <a class="nav-item" href="../users/create.html"><span class="nav-text">Create User</span></a>
+  <a class="nav-item" href="../users/edit.html"><span class="nav-text">Edit User</span></a>
+  <a class="nav-item" href="../users/roles.html"><span class="nav-text">Roles</span></a>
+  <a class="nav-item" href="../users/permissions.html"><span class="nav-text">Permissions</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-box"></i></span>
+  <span class="nav-text">Products</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../products/list.html"><span class="nav-text">Product List</span></a>
+  <a class="nav-item" href="../products/detail.html"><span class="nav-text">Product Detail</span></a>
+  <a class="nav-item" href="../products/create.html"><span class="nav-text">Create Product</span></a>
+  <a class="nav-item" href="../products/edit.html"><span class="nav-text">Edit Product</span></a>
+  <a class="nav-item" href="../products/categories.html"><span class="nav-text">Categories</span></a>
+  <a class="nav-item" href="../products/brands.html"><span class="nav-text">Brands</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-shopping-cart"></i></span>
+  <span class="nav-text">Orders</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../orders/orders.html"><span class="nav-text">Orders List</span></a>
+  <a class="nav-item" href="../orders/detail.html"><span class="nav-text">Order Detail</span></a>
+  <a class="nav-item" href="../orders/invoice.html"><span class="nav-text">Invoice</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-address-book"></i></span>
+  <span class="nav-text">Customers</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../customers/list.html"><span class="nav-text">Customer List</span></a>
+  <a class="nav-item" href="../customers/detail.html"><span class="nav-text">Customer Detail</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-newspaper"></i></span>
+  <span class="nav-text">Posts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../posts/posts.html"><span class="nav-text">All Posts</span></a>
+  <a class="nav-item" href="../posts/create.html"><span class="nav-text">Create Post</span></a>
+  <a class="nav-item" href="../posts/edit.html"><span class="nav-text">Edit Post</span></a>
+  <a class="nav-item" href="../posts/detail.html"><span class="nav-text">Post Detail</span></a>
+  <a class="nav-item" href="../posts/categories.html"><span class="nav-text">Categories</span></a>
+  <a class="nav-item" href="../posts/tags.html"><span class="nav-text">Tags</span></a>
+</div>
+
+
+        <div class="nav-label">Profile</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-id-card"></i></span>
+  <span class="nav-text">Profile</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../profile/profile.html"><span class="nav-text">Profile</span></a>
+  <a class="nav-item" href="../profile/edit.html"><span class="nav-text">Edit Profile</span></a>
+  <a class="nav-item" href="../profile/security.html"><span class="nav-text">Security</span></a>
+  <a class="nav-item" href="../profile/privacy.html"><span class="nav-text">Privacy</span></a>
+  <a class="nav-item" href="../profile/notifications.html"><span class="nav-text">Notifications</span></a>
+  <a class="nav-item" href="../profile/sessions.html"><span class="nav-text">Sessions</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-cog"></i></span>
+  <span class="nav-text">Settings</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../settings/settings.html"><span class="nav-text">General</span></a>
+  <a class="nav-item" href="../settings/api-tokens.html"><span class="nav-text">API Tokens</span></a>
+  <a class="nav-item" href="../settings/two-factor.html"><span class="nav-text">Two Factor</span></a>
+</div>
+
+
+        <div class="nav-label">UI Kit</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-puzzle-piece"></i></span>
+  <span class="nav-text">Components</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../components/buttons.html"><span class="nav-text">Buttons</span></a>
+  <a class="nav-item" href="../components/cards.html"><span class="nav-text">Cards</span></a>
+  <a class="nav-item" href="../components/alerts.html"><span class="nav-text">Alerts</span></a>
+  <a class="nav-item" href="../components/modals.html"><span class="nav-text">Modals</span></a>
+  <a class="nav-item" href="../components/tabs.html"><span class="nav-text">Tabs</span></a>
+  <a class="nav-item" href="../components/timeline.html"><span class="nav-text">Timeline</span></a>
+  <a class="nav-item" href="../components/pagination.html"><span class="nav-text">Pagination</span></a>
+  <a class="nav-item" href="../components/skeletons.html"><span class="nav-text">Skeletons</span></a>
+  <a class="nav-item" href="../components/empty-states.html"><span class="nav-text">Empty States</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-wpforms"></i></span>
+  <span class="nav-text">Forms</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../forms/basic.html"><span class="nav-text">Basic</span></a>
+  <a class="nav-item" href="../forms/validation.html"><span class="nav-text">Validation</span></a>
+  <a class="nav-item" href="../forms/wizard.html"><span class="nav-text">Wizard</span></a>
+  <a class="nav-item" href="../forms/editors.html"><span class="nav-text">Editors</span></a>
+  <a class="nav-item" href="../forms/upload.html"><span class="nav-text">Upload</span></a>
+  <a class="nav-item" href="../forms/pickers.html"><span class="nav-text">Pickers</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-table"></i></span>
+  <span class="nav-text">Tables</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../tables/basic.html"><span class="nav-text">Basic</span></a>
+  <a class="nav-item" href="../tables/datatables.html"><span class="nav-text">DataTables</span></a>
+  <a class="nav-item" href="../tables/gridjs.html"><span class="nav-text">Grid.js</span></a>
+  <a class="nav-item" href="../tables/tabulator.html"><span class="nav-text">Tabulator</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-chart-pie"></i></span>
+  <span class="nav-text">Charts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../charts/apexcharts.html"><span class="nav-text">ApexCharts</span></a>
+  <a class="nav-item" href="../charts/chartjs.html"><span class="nav-text">Chart.js</span></a>
+  <a class="nav-item" href="../charts/echarts.html"><span class="nav-text">ECharts</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-window-maximize"></i></span>
+  <span class="nav-text">Layouts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../layouts/horizontal.html"><span class="nav-text">Horizontal</span></a>
+  <a class="nav-item" href="../layouts/mini-sidebar.html"><span class="nav-text">Mini Sidebar</span></a>
+  <a class="nav-item" href="../layouts/boxed.html"><span class="nav-text">Boxed</span></a>
+  <a class="nav-item" href="../layouts/rtl.html"><span class="nav-text">RTL</span></a>
+</div>
+
+
+        <div class="nav-label">System</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-lock"></i></span>
+  <span class="nav-text">Auth</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../auth/login.html"><span class="nav-text">Login</span></a>
+  <a class="nav-item" href="../auth/register.html"><span class="nav-text">Register</span></a>
+  <a class="nav-item" href="../auth/forgot-password.html"><span class="nav-text">Forgot Password</span></a>
+  <a class="nav-item" href="../auth/reset-password.html"><span class="nav-text">Reset Password</span></a>
+  <a class="nav-item" href="../auth/two-factor.html"><span class="nav-text">Two Factor</span></a>
+  <a class="nav-item" href="../auth/lock-screen.html"><span class="nav-text">Lock Screen</span></a>
+  <a class="nav-item" href="../auth/otp-verification.html"><span class="nav-text">OTP Verify</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-exclamation-triangle"></i></span>
+  <span class="nav-text">Errors</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../errors/401.html"><span class="nav-text">401</span></a>
+  <a class="nav-item" href="../errors/403.html"><span class="nav-text">403</span></a>
+  <a class="nav-item" href="../errors/404.html"><span class="nav-text">404</span></a>
+  <a class="nav-item" href="../errors/500.html"><span class="nav-text">500</span></a>
+  <a class="nav-item" href="../errors/503.html"><span class="nav-text">503</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-ellipsis-h"></i></span>
+  <span class="nav-text">Extras</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../extras/pricing.html"><span class="nav-text">Pricing</span></a>
+  <a class="nav-item" href="../extras/faq.html"><span class="nav-text">FAQ</span></a>
+  <a class="nav-item" href="../extras/help-center.html"><span class="nav-text">Help Center</span></a>
+  <a class="nav-item" href="../extras/coming-soon.html"><span class="nav-text">Coming Soon</span></a>
+  <a class="nav-item" href="../extras/maintenance.html"><span class="nav-text">Maintenance</span></a>
+</div>
+
+      </nav>
+    </aside>
+
+    <div class="main-content">
+      <header class="navbar">
+        <div class="navbar-left">
+          <button class="nav-btn d-lg-none" data-sidebar-toggle="mobile" aria-label="Toggle sidebar"><i class="fas fa-bars"></i></button>
+          <button class="nav-btn d-none d-lg-flex" data-sidebar-toggle="collapse" aria-label="Collapse sidebar"><i class="fas fa-arrow-left"></i></button>
+          <div class="d-none d-sm-block"><div class="page-title" style="font-size:1rem;margin:0">Chat</div></div>
+        </div>
+        <div class="navbar-right">
+          <button class="nav-btn" data-modal="#searchModal" aria-label="Search"><i class="fas fa-search"></i></button>
+          <button class="nav-btn" data-theme-toggle aria-label="Toggle theme"><i class="fas fa-moon show-dark"></i><i class="fas fa-sun show-light"></i></button>
+          <button class="nav-btn d-none d-sm-flex" data-fullscreen aria-label="Fullscreen"><i class="fas fa-expand"></i></button>
+          <div style="position:relative">
+            <button class="nav-btn" data-dropdown="#notifDropdown" aria-label="Notifications"><i class="fas fa-bell"></i><span class="badge-count">5</span></button>
+            <div class="dropdown-menu notif-dropdown" id="notifDropdown">
+              <div class="dropdown-header">Notifications</div>
+              <div class="notif-list">
+                <a class="notif-item" href="#"><div class="notif-icon" style="background:var(--color-primary-light);color:var(--color-primary)"><i class="fas fa-shopping-cart"></i></div><div class="notif-content"><div class="notif-title">New order placed</div><div class="notif-desc">Order #ORD-2024-0042 placed.</div><div class="notif-time">2 min ago</div></div></a>
+                <a class="notif-item" href="#"><div class="notif-icon" style="background:var(--color-success-light);color:var(--color-success)"><i class="fas fa-user-plus"></i></div><div class="notif-content"><div class="notif-title">New user registered</div><div class="notif-desc">Sarah Chen created an account.</div><div class="notif-time">15 min ago</div></div></a>
+                <a class="notif-item" href="#"><div class="notif-icon" style="background:var(--color-warning-light);color:var(--color-warning)"><i class="fas fa-exclamation-triangle"></i></div><div class="notif-content"><div class="notif-title">Low stock warning</div><div class="notif-desc">Wireless Mouse has 3 units left.</div><div class="notif-time">1 hour ago</div></div></a>
+                <a class="notif-item" href="#"><div class="notif-icon" style="background:var(--color-info-light);color:var(--color-info)"><i class="fas fa-credit-card"></i></div><div class="notif-content"><div class="notif-title">Payment received</div><div class="notif-desc">$1,299.00 from Acme Corp.</div><div class="notif-time">3 hours ago</div></div></a>
+                <a class="notif-item" href="#"><div class="notif-icon" style="background:var(--color-danger-light);color:var(--color-danger)"><i class="fas fa-times-circle"></i></div><div class="notif-content"><div class="notif-title">Failed payment</div><div class="notif-desc">Invoice #INV-0231 failed.</div><div class="notif-time">5 hours ago</div></div></a>
+              </div>
+              <div style="padding:0.625rem;border-top:1px solid var(--color-border);text-align:center"><a href="#" style="font-size:0.813rem;color:var(--color-primary);font-weight:600;text-decoration:none">View all</a></div>
+            </div>
+          </div>
+          <div style="position:relative">
+            <button class="nav-btn" data-dropdown="#msgDropdown" aria-label="Messages"><i class="fas fa-envelope"></i><span class="badge-dot"></span></button>
+            <div class="dropdown-menu msg-dropdown" id="msgDropdown">
+              <div class="dropdown-header">Messages</div>
+              <div style="max-height:320px;overflow-y:auto">
+                <a class="msg-item" href="#"><div class="msg-avatar">JD</div><div class="msg-content"><div class="msg-name">John Doe</div><div class="msg-text">Review latest mockups?</div><div class="msg-time">5 min ago</div></div></a>
+                <a class="msg-item" href="#"><div class="msg-avatar">SC</div><div class="msg-content"><div class="msg-name">Sarah Chen</div><div class="msg-text">Quarterly report ready.</div><div class="msg-time">25 min ago</div></div></a>
+                <a class="msg-item" href="#"><div class="msg-avatar">MR</div><div class="msg-content"><div class="msg-name">Mike Rodriguez</div><div class="msg-text">API endpoints updated.</div><div class="msg-time">1 hour ago</div></div></a>
+                <a class="msg-item" href="#"><div class="msg-avatar">AL</div><div class="msg-content"><div class="msg-name">Alice Liu</div><div class="msg-text">Meeting at 3pm.</div><div class="msg-time">2 hours ago</div></div></a>
+              </div>
+              <div style="padding:0.625rem;border-top:1px solid var(--color-border);text-align:center"><a href="#" style="font-size:0.813rem;color:var(--color-primary);font-weight:600;text-decoration:none">View all</a></div>
+            </div>
+          </div>
+          <div style="position:relative">
+            <button class="user-dropdown" data-dropdown="#userDropdown">
+              <div class="user-avatar">AD</div>
+              <div class="user-info d-none d-md-block"><div class="user-name">Alex Durant</div><div class="user-role">Administrator</div></div>
+              <i class="fas fa-chevron-down" style="font-size:0.625rem;color:var(--color-text-tertiary)"></i>
+            </button>
+            <div class="dropdown-menu" id="userDropdown">
+              <a class="dropdown-item" href="#"><span class="icon"><i class="fas fa-user"></i></span> My Profile</a>
+              <a class="dropdown-item" href="#"><span class="icon"><i class="fas fa-cog"></i></span> Account Settings</a>
+              <a class="dropdown-item" href="#"><span class="icon"><i class="fas fa-credit-card"></i></span> Billing</a>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item" onclick="showToast('info','Signed out','You have been logged out.')"><span class="icon"><i class="fas fa-sign-out-alt"></i></span> Sign Out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="breadcrumb-wrapper">
+        <div>
+          <h1 class="page-title">Chat</h1>
+          <p class="page-subtitle">Real-time messaging with your team.</p>
+        </div>
+        <div class="breadcrumb">
+          <a href="../index.html">Home</a>
+          <span class="separator"><i class="fas fa-chevron-right"></i></span>
+          <span class="current">Chat</span>
+        </div>
+      </div>
+
+      <div class="content-area">
+        <div class="content-wrapper">
+
+          <div class="chat-layout">
+            <div class="chat-contacts">
+              <div class="chat-contacts-header">
+                <div class="chat-search-wrap">
+                  <i class="fas fa-search"></i>
+                  <input type="text" id="contactSearch" placeholder="Search contacts…">
+                </div>
+              </div>
+              <div class="contacts-list" id="contactsList">
+                <div class="contact-item active" data-contact="0" onclick="selectContact(0)">
+                  <div class="contact-avatar" style="background:#6366f1">JD<span class="status-dot online"></span></div>
+                  <div class="contact-info">
+                    <div class="contact-name">John Doe <span>12:30</span></div>
+                    <div class="contact-preview">Sure, I'll review the mockups now.</div>
+                  </div>
+                  <div class="contact-unread">3</div>
+                </div>
+                <div class="contact-item" data-contact="1" onclick="selectContact(1)">
+                  <div class="contact-avatar" style="background:#10b981">SC<span class="status-dot online"></span></div>
+                  <div class="contact-info">
+                    <div class="contact-name">Sarah Chen <span>11:45</span></div>
+                    <div class="contact-preview">The quarterly report is ready for review.</div>
+                  </div>
+                </div>
+                <div class="contact-item" data-contact="2" onclick="selectContact(2)">
+                  <div class="contact-avatar" style="background:#f59e0b">MR<span class="status-dot away"></span></div>
+                  <div class="contact-info">
+                    <div class="contact-name">Mike Rodriguez <span>10:30</span></div>
+                    <div class="contact-preview">API endpoints are updated and deployed.</div>
+                  </div>
+                  <div class="contact-unread">1</div>
+                </div>
+                <div class="contact-item" data-contact="3" onclick="selectContact(3)">
+                  <div class="contact-avatar" style="background:#3b82f6">AL<span class="status-dot online"></span></div>
+                  <div class="contact-info">
+                    <div class="contact-name">Alice Liu <span>09:15</span></div>
+                    <div class="contact-preview">Don't forget the team meeting at 3pm.</div>
+                  </div>
+                </div>
+                <div class="contact-item" data-contact="4" onclick="selectContact(4)">
+                  <div class="contact-avatar" style="background:#ef4444">RJ<span class="status-dot offline"></span></div>
+                  <div class="contact-info">
+                    <div class="contact-name">Robert Johnson <span>Yesterday</span></div>
+                    <div class="contact-preview">Can we reschedule the call?</div>
+                  </div>
+                </div>
+                <div class="contact-item" data-contact="5" onclick="selectContact(5)">
+                  <div class="contact-avatar" style="background:#8b5cf6">EM<span class="status-dot online"></span></div>
+                  <div class="contact-info">
+                    <div class="contact-name">Emma Wilson <span>Yesterday</span></div>
+                    <div class="contact-preview">Great work on the design system!</div>
+                  </div>
+                </div>
+                <div class="contact-item" data-contact="6" onclick="selectContact(6)">
+                  <div class="contact-avatar" style="background:#14b8a6">DK<span class="status-dot away"></span></div>
+                  <div class="contact-info">
+                    <div class="contact-name">David Kim <span>Yesterday</span></div>
+                    <div class="contact-preview">I've pushed the changes to dev branch.</div>
+                  </div>
+                </div>
+                <div class="contact-item" data-contact="7" onclick="selectContact(7)">
+                  <div class="contact-avatar" style="background:#ec4899">LG<span class="status-dot offline"></span></div>
+                  <div class="contact-info">
+                    <div class="contact-name">Lisa Garcia <span>2 days ago</span></div>
+                    <div class="contact-preview">Thanks for the feedback!</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="chat-area">
+              <div class="chat-header" id="chatHeader">
+                <div class="chat-header-info">
+                  <div class="contact-avatar" style="background:#6366f1;width:38px;height:38px;font-size:0.813rem">JD<span class="status-dot online"></span></div>
+                  <div>
+                    <div class="chat-header-name">John Doe</div>
+                    <div class="chat-header-status" id="chatStatus">Online</div>
+                  </div>
+                </div>
+                <div style="display:flex;gap:0.5rem">
+                  <button class="btn btn-sm btn-secondary" onclick="showToast('Call feature coming soon','info')"><i class="fas fa-phone"></i></button>
+                  <button class="btn btn-sm btn-secondary" onclick="showToast('Video call feature coming soon','info')"><i class="fas fa-video"></i></button>
+                  <button class="btn btn-sm btn-secondary" onclick="showToast('Info panel coming soon','info')"><i class="fas fa-info-circle"></i></button>
+                </div>
+              </div>
+
+              <div class="chat-messages" id="chatMessages">
+                <div class="message received">
+                  <div class="message-bubble">Hey Alex! I just finished the mockups for the new dashboard.</div>
+                  <div class="message-time">10:30 AM</div>
+                </div>
+                <div class="message sent">
+                  <div class="message-bubble">Great! Can you share them with me?</div>
+                  <div class="message-time">10:32 AM</div>
+                </div>
+                <div class="message received">
+                  <div class="message-bubble">Sure! I've uploaded them to the shared drive. Here's the link: <a href="#" style="color:#fff;text-decoration:underline">drive.google.com/mockups</a></div>
+                  <div class="message-time">10:35 AM</div>
+                </div>
+                <div class="message sent">
+                  <div class="message-bubble">They look amazing! Really clean design. I especially like the new chart components.</div>
+                  <div class="message-time">10:40 AM</div>
+                </div>
+                <div class="message received">
+                  <div class="message-bubble">Thanks! I tried to keep it consistent with the design system. Should we schedule a review with the team?</div>
+                  <div class="message-time">10:42 AM</div>
+                </div>
+                <div class="message sent">
+                  <div class="message-bubble">Absolutely. Let's do it tomorrow at 11am.</div>
+                  <div class="message-time">10:45 AM</div>
+                </div>
+                <div class="message received">
+                  <div class="message-bubble">Perfect, I'll send out the invite. Also, do you think we should add dark mode variants for the charts?</div>
+                  <div class="message-time">10:47 AM</div>
+                </div>
+                <div class="message sent">
+                  <div class="message-bubble">Good thinking. Yes, let's add them. I'll create a ticket for it.</div>
+                  <div class="message-time">10:50 AM</div>
+                </div>
+                <div class="message received">
+                  <div class="message-bubble">Sounds good. Talk to you tomorrow!</div>
+                  <div class="message-time">10:52 AM</div>
+                </div>
+              </div>
+
+              <div class="chat-input-area">
+                <button onclick="showToast('Emoji picker','info')"><i class="fas fa-smile"></i></button>
+                <button onclick="showToast('Attachment','info')"><i class="fas fa-paperclip"></i></button>
+                <input type="text" id="chatInput" placeholder="Type a message…" onkeypress="if(event.key==='Enter')sendMessage()">
+                <button class="send-btn" onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="footer">
+        <span>&copy; 2026 PanelPro. All rights reserved.</span>
+        <span style="display:flex;gap:1rem">
+          <a href="#" style="color:inherit;text-decoration:none">Privacy</a>
+          <a href="#" style="color:inherit;text-decoration:none">Terms</a>
+          <a href="#" style="color:inherit;text-decoration:none">Support</a>
+        </span>
+      </footer>
+    </div>
+  </div>
+
+  <button id="scroll-top" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></button>
+
+  <div class="modal-overlay" id="searchModal">
+    <div class="modal-content" style="max-width:600px">
+      <div class="modal-header"><span class="modal-title">Search</span><button class="modal-close" data-modal-close>&times;</button></div>
+      <div class="modal-body">
+        <div class="form-group" style="margin-bottom:1rem">
+          <div style="position:relative">
+            <i class="fas fa-search" style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--color-text-tertiary)"></i>
+            <input type="text" class="form-input" placeholder="Search messages…" style="padding-left:2.5rem" autofocus>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var contacts = [
+      { name:'John Doe', initials:'JD', color:'#6366f1', status:'online', lastMsg:'Sure, I\'ll review the mockups now.' },
+      { name:'Sarah Chen', initials:'SC', color:'#10b981', status:'online', lastMsg:'The quarterly report is ready for review.' },
+      { name:'Mike Rodriguez', initials:'MR', color:'#f59e0b', status:'away', lastMsg:'API endpoints are updated and deployed.' },
+      { name:'Alice Liu', initials:'AL', color:'#3b82f6', status:'online', lastMsg:'Don\'t forget the team meeting at 3pm.' },
+      { name:'Robert Johnson', initials:'RJ', color:'#ef4444', status:'offline', lastMsg:'Can we reschedule the call?' },
+      { name:'Emma Wilson', initials:'EM', color:'#8b5cf6', status:'online', lastMsg:'Great work on the design system!' },
+      { name:'David Kim', initials:'DK', color:'#14b8a6', status:'away', lastMsg:'I\'ve pushed the changes to dev branch.' },
+      { name:'Lisa Garcia', initials:'LG', color:'#ec4899', status:'offline', lastMsg:'Thanks for the feedback!' }
+    ];
+    var currentContact = 0;
+    var typingTimeout;
+
+    function selectContact(index) {
+      currentContact = index;
+      $('.contact-item').removeClass('active');
+      $('.contact-item[data-contact="'+index+'"]').addClass('active');
+      var c = contacts[index];
+      var statusText = c.status === 'online' ? 'Online' : c.status === 'away' ? 'Away' : 'Offline';
+      $('#chatHeader .contact-avatar').css('background',c.color).text(c.initials);
+      $('#chatHeader .contact-avatar .status-dot').removeClass('online offline away').addClass(c.status);
+      $('.chat-header-name').text(c.name);
+      $('#chatStatus').text(statusText).removeClass('typing');
+      $('.contact-unread').eq(index).fadeOut();
+    }
+
+    function sendMessage() {
+      var text = $('#chatInput').val().trim();
+      if (!text) return;
+      var now = new Date();
+      var timeStr = now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+      var html = '<div class="message sent"><div class="message-bubble">'+$('<span>').text(text).html()+'</div><div class="message-time">'+timeStr+'</div></div>';
+      $('#chatMessages').append(html);
+      $('#chatInput').val('');
+      $('#chatMessages').scrollTop($('#chatMessages')[0].scrollHeight);
+
+      setTimeout(function() {
+        var responses = [
+          'Great point! Let me look into that.',
+          'Sounds good! I\'ll get on it right away.',
+          'Thanks for letting me know!',
+          'I agree, that\'s the best approach.',
+          'Perfect timing! I was just thinking about that.',
+          'Sure, no problem at all.',
+          'Let me check and get back to you.',
+          'Awesome, thanks!'
+        ];
+        var reply = responses[Math.floor(Math.random()*responses.length)];
+        var replyTime = new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+        var c = contacts[currentContact];
+        var replyHtml = '<div class="message received"><div class="message-bubble">'+reply+'</div><div class="message-time">'+replyTime+'</div></div>';
+        $('#chatMessages').append(replyHtml);
+        $('#chatMessages').scrollTop($('#chatMessages')[0].scrollHeight);
+      }, 1000 + Math.random()*2000);
+    }
+
+    $('#contactSearch').on('input', function() {
+      var q = $(this).val().toLowerCase();
+      $('.contact-item').each(function() {
+        var name = contacts[$(this).data('contact')].name.toLowerCase();
+        $(this).toggle(name.includes(q));
+      });
+    });
+  </script>
+</body>
+</html>

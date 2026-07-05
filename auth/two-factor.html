@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Two-Factor Auth — PanelPro</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/app.js"></script>
+
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+
+  <style>
+    .tfa-gradient {
+      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    }
+    .qr-placeholder {
+      width: 180px;
+      height: 180px;
+      background: #f8f9fc;
+      border: 2px dashed #e2e8f0;
+      border-radius: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      transition: all 0.3s ease;
+    }
+    .dark .qr-placeholder {
+      background: #161824;
+      border-color: #1e293b;
+    }
+    .qr-placeholder:hover {
+      border-color: #6366f1;
+      background: #eef2ff;
+    }
+    .dark .qr-placeholder:hover {
+      border-color: #818cf8;
+      background: rgba(99, 102, 241, 0.1);
+    }
+    .recovery-code {
+      font-family: 'Inter', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      padding: 0.375rem 0.5rem;
+      background: #f8f9fc;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.375rem;
+      color: #334155;
+      text-align: center;
+      user-select: all;
+    }
+    .dark .recovery-code {
+      background: #161824;
+      border-color: #1e293b;
+      color: #c7cde0;
+    }
+  </style>
+</head>
+<body class="bg-[#f8f9fc] dark:bg-[#0f111a] min-h-screen flex items-center justify-center p-4">
+
+  <div class="loading-overlay">
+    <div style="text-align:center">
+      <div class="loading-spinner"></div>
+      <div class="loading-text">Loading PanelPro…</div>
+    </div>
+  </div>
+
+  <div class="w-full max-w-lg">
+
+    <div class="text-center mb-8">
+      <div class="inline-flex items-center gap-2">
+        <div class="w-10 h-10 rounded-xl bg-[#6366f1] flex items-center justify-center text-white font-bold">
+          <i class="fas fa-chart-pie"></i>
+        </div>
+        <span class="text-2xl font-bold text-gray-900 dark:text-white">PanelPro</span>
+      </div>
+    </div>
+
+    <div class="bg-white dark:bg-[#1c1e2e] rounded-2xl shadow-2xl border border-gray-100 dark:border-gray-800 overflow-hidden">
+
+      <div class="h-2 tfa-gradient"></div>
+
+      <div class="p-8 sm:p-10">
+        <div class="text-center mb-8">
+          <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center">
+            <i class="fas fa-shield-halved text-2xl text-[#6366f1] dark:text-[#818cf8]"></i>
+          </div>
+          <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Two-Factor Authentication</h1>
+          <p class="text-gray-500 dark:text-gray-400 text-sm mt-2 max-w-sm mx-auto">
+            Enhance your account security by enabling two-factor authentication
+          </p>
+        </div>
+
+        <!-- Step 1: Scan QR -->
+        <div class="mb-8">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="w-7 h-7 rounded-full bg-[#6366f1] text-white text-xs font-bold flex items-center justify-center">1</span>
+            <span class="font-semibold text-gray-900 dark:text-white">Scan QR Code</span>
+          </div>
+          <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">Scan this code with your authenticator app (Google Authenticator, Authy, etc.)</p>
+
+          <div class="qr-placeholder">
+            <div class="text-center">
+              <i class="fas fa-qrcode text-5xl text-gray-300 dark:text-gray-600"></i>
+              <div class="text-xs text-gray-400 dark:text-gray-500 mt-2">QR Code Placeholder</div>
+            </div>
+          </div>
+
+          <div class="mt-4 flex items-center justify-center gap-2 text-sm">
+            <span class="text-gray-500 dark:text-gray-400">Can't scan?</span>
+            <button class="text-[#6366f1] hover:text-[#4f46e5] dark:text-[#818cf8] font-medium" onclick="showToast('info','Setup Key','ABCD EFGH IJKL MNOP')">Show setup key</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Recovery Codes -->
+        <div class="mb-8">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="w-7 h-7 rounded-full bg-[#6366f1] text-white text-xs font-bold flex items-center justify-center">2</span>
+            <span class="font-semibold text-gray-900 dark:text-white">Save Recovery Codes</span>
+          </div>
+          <p class="text-sm text-gray-500 dark:text-gray-400 mb-3">Store these codes in a safe place. They can be used to access your account if you lose your device.</p>
+
+          <div class="grid grid-cols-3 gap-2" id="recoveryCodes">
+            <div class="recovery-code">ABCD-EFGH</div>
+            <div class="recovery-code">IJKL-MNOP</div>
+            <div class="recovery-code">QRST-UVWX</div>
+            <div class="recovery-code">YZ01-2345</div>
+            <div class="recovery-code">6789-ABCD</div>
+            <div class="recovery-code">EFGH-IJKL</div>
+            <div class="recovery-code">MNOP-QRST</div>
+            <div class="recovery-code">UVWX-YZ01</div>
+            <div class="recovery-code">2345-6789</div>
+          </div>
+
+          <button class="btn btn-outline btn-sm w-full mt-3" id="downloadCodesBtn">
+            <i class="fas fa-download"></i>
+            Download Recovery Codes
+          </button>
+        </div>
+
+        <!-- Enable Button -->
+        <button class="btn btn-primary btn-lg w-full" id="enable2faBtn">
+          <span class="btn-text"><i class="fas fa-shield-halved mr-1"></i> Enable Two-Factor Authentication</span>
+          <span class="btn-loader hidden"><i class="fas fa-circle-notch fa-spin"></i> Enabling…</span>
+        </button>
+
+        <div class="mt-6 text-center">
+          <a href="login.html" class="inline-flex items-center gap-2 text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-[#6366f1] dark:hover:text-[#818cf8] transition-colors">
+            <i class="fas fa-arrow-left text-xs"></i>
+            Back to Security Settings
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <p class="mt-6 text-center text-xs text-gray-400 dark:text-gray-500">
+      Already set up? <a href="login.html" class="font-medium text-[#6366f1] hover:text-[#4f46e5] dark:text-[#818cf8]">Sign in</a>
+    </p>
+
+  </div>
+
+  <script>
+    $(document).ready(function() {
+      $('#enable2faBtn').on('click', function() {
+        var $btn = $(this);
+        $btn.prop('disabled', true);
+        $btn.find('.btn-text').addClass('hidden');
+        $btn.find('.btn-loader').removeClass('hidden');
+        setTimeout(function() {
+          $btn.prop('disabled', false);
+          $btn.find('.btn-text').removeClass('hidden');
+          $btn.find('.btn-loader').addClass('hidden');
+          $btn.find('.btn-text').html('<i class="fas fa-check-circle mr-1"></i> Two-Factor Enabled');
+          showToast('success', '2FA Enabled', 'Your account is now more secure');
+        }, 2500);
+      });
+
+      $('#downloadCodesBtn').on('click', function() {
+        var codes = [];
+        $('#recoveryCodes .recovery-code').each(function() {
+          codes.push($(this).text().trim());
+        });
+        var blob = new Blob([
+          'PanelPro Recovery Codes\n',
+          '=======================\n',
+          'Keep these codes safe and secure.\n',
+          'Each code can only be used once.\n\n',
+          codes.join('\n'),
+          '\n\nGenerated: ' + new Date().toISOString().split('T')[0]
+        ], { type: 'text/plain' });
+        var link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = 'panelpro-recovery-codes.txt';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(link.href);
+        showToast('success', 'Downloaded', 'Recovery codes saved');
+      });
+    });
+  </script>
+
+</body>
+</html>

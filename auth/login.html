@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — PanelPro</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/app.js"></script>
+
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+
+  <style>
+    .auth-gradient { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    .dark .auth-gradient { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); }
+    .illustration-grid {
+      background-image:
+        linear-gradient(rgba(255,255,255,0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.07) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+    .shape-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.3;
+    }
+  </style>
+</head>
+<body class="bg-[#f8f9fc] dark:bg-[#0f111a] min-h-screen flex items-center justify-center p-4">
+
+  <div class="loading-overlay">
+    <div style="text-align:center">
+      <div class="loading-spinner"></div>
+      <div class="loading-text">Loading PanelPro…</div>
+    </div>
+  </div>
+
+  <div class="flex w-full max-w-5xl min-h-[600px] rounded-2xl shadow-2xl overflow-hidden bg-white dark:bg-[#1c1e2e]">
+
+    <!-- Left: Branding -->
+    <div class="hidden lg:flex lg:w-2/5 auth-gradient relative items-center justify-center p-10">
+      <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 50%, white 0%, transparent 50%), radial-gradient(circle at 80% 20%, white 0%, transparent 50%), radial-gradient(circle at 50% 80%, white 0%, transparent 50%)"></div>
+      <div class="relative z-10 text-center">
+        <div class="w-16 h-16 mx-auto mb-5 bg-white/10 backdrop-blur rounded-2xl flex items-center justify-center border border-white/20">
+          <i class="fas fa-chart-pie text-2xl text-white"></i>
+        </div>
+        <h2 class="text-2xl font-bold text-white mb-2">Welcome Back!</h2>
+        <p class="text-white/70 text-sm max-w-xs mx-auto">Sign in to access your dashboard, manage orders, and stay on top of your business.</p>
+        <div class="mt-8 space-y-3 text-left max-w-xs mx-auto">
+          <div class="flex items-center gap-3 text-white/80 text-sm">
+            <i class="fas fa-check-circle text-emerald-400"></i>
+            <span>Real-time analytics dashboard</span>
+          </div>
+          <div class="flex items-center gap-3 text-white/80 text-sm">
+            <i class="fas fa-check-circle text-emerald-400"></i>
+            <span>Manage orders & customers</span>
+          </div>
+          <div class="flex items-center gap-3 text-white/80 text-sm">
+            <i class="fas fa-check-circle text-emerald-400"></i>
+            <span>24/7 priority support access</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Form -->
+    <div class="w-full lg:w-3/5 flex items-center justify-center p-8 sm:p-10">
+      <div class="w-full max-w-sm">
+        <div class="mb-8 text-center lg:text-left">
+          <div class="flex items-center justify-center lg:justify-start gap-2 mb-2">
+            <div class="w-9 h-9 rounded-lg bg-[#6366f1] flex items-center justify-center text-white font-bold text-sm">
+              <i class="fas fa-chart-pie"></i>
+            </div>
+            <span class="text-xl font-bold text-gray-900 dark:text-white">PanelPro</span>
+          </div>
+          <h1 class="text-2xl font-bold text-gray-900 dark:text-white mt-4">Sign In</h1>
+          <p class="text-gray-500 dark:text-gray-400 text-sm mt-1">Enter your credentials to access your account</p>
+        </div>
+
+        <form id="loginForm" onsubmit="return false">
+          <div class="form-group">
+            <label class="form-label" for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" class="form-input" placeholder="you@example.com" autocomplete="email">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="loginPassword">Password</label>
+            <div class="password-field relative">
+              <input type="password" id="loginPassword" class="form-input pr-10" placeholder="Enter your password" autocomplete="current-password">
+              <button type="button" data-password-toggle class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
+                <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/><path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/></svg>
+                <svg class="w-5 h-5 hidden" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3.707 2.293a1 1 0 00-1.414 1.414l14 14a1 1 0 001.414-1.414l-1.473-1.473A10.014 10.014 0 0019.542 10C18.268 5.943 14.478 3 10 3a9.958 9.958 0 00-4.512 1.074l-1.78-1.781zm4.261 4.26l1.514 1.515a2.003 2.003 0 012.45 2.45l1.514 1.514a4 4 0 00-5.478-5.478z" clip-rule="evenodd"/><path d="M12.454 16.697L9.75 13.992a4 4 0 01-3.742-3.741L2.335 6.578A9.98 9.98 0 00.458 10c1.274 4.057 5.065 7 9.542 7 .847 0 1.669-.105 2.454-.303z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between mb-6">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" class="rounded border-gray-300 dark:border-gray-600 text-[#6366f1] focus:ring-[#6366f1]">
+              <span class="text-sm text-gray-600 dark:text-gray-400">Remember me</span>
+            </label>
+            <a href="forgot-password.html" class="text-sm font-medium text-[#6366f1] hover:text-[#4f46e5] dark:text-[#818cf8]">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg w-full" id="loginBtn">
+            <span class="btn-text">Sign In</span>
+            <span class="btn-loader hidden"><i class="fas fa-circle-notch fa-spin"></i> Signing in…</span>
+          </button>
+        </form>
+
+        <!-- Social Login -->
+        <div class="mt-6">
+          <div class="relative mb-6">
+            <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-gray-200 dark:border-gray-700"></div></div>
+            <div class="relative flex justify-center text-sm"><span class="px-3 bg-white dark:bg-[#1c1e2e] text-gray-500 dark:text-gray-400">Or continue with</span></div>
+          </div>
+          <div class="grid grid-cols-3 gap-3">
+            <button class="btn btn-outline btn-sm flex items-center justify-center gap-2 py-2.5">
+              <i class="fab fa-google text-red-500"></i>
+              <span class="hidden sm:inline">Google</span>
+            </button>
+            <button class="btn btn-outline btn-sm flex items-center justify-center gap-2 py-2.5">
+              <i class="fab fa-github text-gray-700 dark:text-gray-300"></i>
+              <span class="hidden sm:inline">GitHub</span>
+            </button>
+            <button class="btn btn-outline btn-sm flex items-center justify-center gap-2 py-2.5">
+              <i class="fab fa-microsoft text-blue-500"></i>
+              <span class="hidden sm:inline">Microsoft</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="mt-8 text-center text-sm text-gray-500 dark:text-gray-400">
+          Don't have an account?
+          <a href="register.html" class="font-medium text-[#6366f1] hover:text-[#4f46e5] dark:text-[#818cf8]">Create one</a>
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    $(document).ready(function() {
+      $('#loginForm').on('submit', function(e) {
+        e.preventDefault();
+        var $btn = $('#loginBtn');
+        $btn.prop('disabled', true);
+        $btn.find('.btn-text').addClass('hidden');
+        $btn.find('.btn-loader').removeClass('hidden');
+        setTimeout(function() {
+          $btn.prop('disabled', false);
+          $btn.find('.btn-text').removeClass('hidden');
+          $btn.find('.btn-loader').addClass('hidden');
+          showToast('success', 'Signed in', 'Welcome back! Redirecting…');
+        }, 2000);
+      });
+    });
+  </script>
+
+</body>
+</html>

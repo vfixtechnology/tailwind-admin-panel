@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compose — PanelPro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/app.js"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+  <style>
+    .compose-form { max-width:900px;margin:0 auto; }
+    .compose-field { display:flex;align-items:center;gap:0.75rem;padding:0.625rem 1.25rem;border-bottom:1px solid var(--border-color); }
+    .compose-field label { font-size:0.813rem;font-weight:600;color:var(--text-secondary);min-width:50px; }
+    .compose-field input { flex:1;border:none;background:none;font-size:0.875rem;color:var(--text-primary);outline:none;font-family:inherit;padding:0.25rem 0; }
+    .compose-field input::placeholder { color:var(--text-muted); }
+    .compose-field .toggle-link { font-size:0.75rem;color:var(--primary);cursor:pointer;font-weight:500; }
+    .compose-editor { padding:0; }
+    .compose-editor iframe { width:100%;min-height:400px;border:none; }
+    .compose-editor .editor-toolbar { display:flex;align-items:center;gap:0.25rem;padding:0.5rem 1.25rem;border-bottom:1px solid var(--border-color);flex-wrap:wrap; }
+    .compose-editor .editor-toolbar button { width:32px;height:32px;border:none;background:none;border-radius:4px;cursor:pointer;color:var(--text-secondary);font-size:0.875rem;display:flex;align-items:center;justify-content:center;transition:var(--transition); }
+    .compose-editor .editor-toolbar button:hover { background:var(--bg-body);color:var(--text-primary); }
+    .compose-editor .editor-body { padding:1.25rem;min-height:350px;outline:none;font-size:0.938rem;line-height:1.7;color:var(--text-primary); }
+    .compose-editor .editor-body:empty:before { content:'Write your message here…';color:var(--text-muted); }
+    .compose-attachments { padding:0.75rem 1.25rem;border-top:1px solid var(--border-color); }
+    .compose-attachments .upload-area { border:2px dashed var(--border-color);border-radius:var(--radius-xs);padding:1.5rem;text-align:center;cursor:pointer;transition:var(--transition); }
+    .compose-attachments .upload-area:hover { border-color:var(--primary);background:rgba(99,102,241,0.03); }
+    .compose-attachments .upload-area i { font-size:1.5rem;color:var(--text-muted);margin-bottom:0.5rem; }
+    .compose-attachments .upload-area p { font-size:0.813rem;color:var(--text-muted); }
+    .compose-footer { display:flex;align-items:center;gap:0.75rem;padding:1rem 1.25rem;border-top:1px solid var(--border-color); }
+    .tag-recipient { display:inline-flex;align-items:center;gap:4px;background:rgba(99,102,241,0.1);color:var(--primary);padding:2px 8px 2px 10px;border-radius:12px;font-size:0.75rem;font-weight:500;margin:2px; }
+    .tag-recipient .remove { cursor:pointer;font-size:0.75rem;opacity:0.7; }
+    .tag-recipient .remove:hover { opacity:1; }
+  </style>
+</head>
+<body>
+  <div class="loading-overlay">
+    <div style="text-align:center"><div class="loading-spinner"></div><div class="loading-text">Loading Compose…</div></div>
+  </div>
+  <div class="app-wrapper">
+            <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo"><i class="fas fa-chart-pie"></i></div>
+        <span class="brand-text">PanelPro</span>
+      </div>
+
+      <div class="sidebar-search">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" id="sidebarSearch" placeholder="Search menu…" autocomplete="off">
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-label">Main</div>
+        <a class="nav-item has-sub" href="#">
+  <span class="nav-icon"><i class="fas fa-th-large"></i></span>
+  <span class="nav-text">Dashboard</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../index.html"><span class="nav-text">Dashboard V1</span></a>
+  <a class="nav-item" href="../dashboard-2.html"><span class="nav-text">Dashboard V2</span></a>
+  <a class="nav-item" href="../dashboard-3.html"><span class="nav-text">Dashboard V3</span></a>
+</div>
+
+
+        <div class="nav-label">Apps</div>
+        <a class="nav-item" href="../calendar/calendar.html">
+  <span class="nav-icon"><i class="fas fa-calendar-alt"></i></span>
+  <span class="nav-text">Calendar</span>
+</a>
+
+        <a class="nav-item" href="../email/inbox.html">
+  <span class="nav-icon"><i class="fas fa-inbox"></i></span>
+  <span class="nav-text">Inbox</span>
+  <span class="nav-badge">12</span>
+</a>
+
+        <a class="nav-item" href="../chat/chat.html">
+  <span class="nav-icon"><i class="fas fa-comments"></i></span>
+  <span class="nav-text">Chat</span>
+</a>
+
+        <a class="nav-item" href="../kanban/kanban.html">
+  <span class="nav-icon"><i class="fas fa-columns"></i></span>
+  <span class="nav-text">Kanban</span>
+</a>
+
+        <a class="nav-item" href="../tasks/tasks.html">
+  <span class="nav-icon"><i class="fas fa-tasks"></i></span>
+  <span class="nav-text">Tasks</span>
+</a>
+
+        <a class="nav-item" href="../notes/notes.html">
+  <span class="nav-icon"><i class="fas fa-sticky-note"></i></span>
+  <span class="nav-text">Notes</span>
+</a>
+
+        <a class="nav-item" href="../file-manager/file-manager.html">
+  <span class="nav-icon"><i class="fas fa-folder"></i></span>
+  <span class="nav-text">File Manager</span>
+</a>
+
+
+        <div class="nav-label">Management</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-users"></i></span>
+  <span class="nav-text">Users</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../users/list.html"><span class="nav-text">User List</span></a>
+  <a class="nav-item" href="../users/detail.html"><span class="nav-text">User Detail</span></a>
+  <a class="nav-item" href="../users/create.html"><span class="nav-text">Create User</span></a>
+  <a class="nav-item" href="../users/edit.html"><span class="nav-text">Edit User</span></a>
+  <a class="nav-item" href="../users/roles.html"><span class="nav-text">Roles</span></a>
+  <a class="nav-item" href="../users/permissions.html"><span class="nav-text">Permissions</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-box"></i></span>
+  <span class="nav-text">Products</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../products/list.html"><span class="nav-text">Product List</span></a>
+  <a class="nav-item" href="../products/detail.html"><span class="nav-text">Product Detail</span></a>
+  <a class="nav-item" href="../products/create.html"><span class="nav-text">Create Product</span></a>
+  <a class="nav-item" href="../products/edit.html"><span class="nav-text">Edit Product</span></a>
+  <a class="nav-item" href="../products/categories.html"><span class="nav-text">Categories</span></a>
+  <a class="nav-item" href="../products/brands.html"><span class="nav-text">Brands</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-shopping-cart"></i></span>
+  <span class="nav-text">Orders</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../orders/orders.html"><span class="nav-text">Orders List</span></a>
+  <a class="nav-item" href="../orders/detail.html"><span class="nav-text">Order Detail</span></a>
+  <a class="nav-item" href="../orders/invoice.html"><span class="nav-text">Invoice</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-address-book"></i></span>
+  <span class="nav-text">Customers</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../customers/list.html"><span class="nav-text">Customer List</span></a>
+  <a class="nav-item" href="../customers/detail.html"><span class="nav-text">Customer Detail</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-newspaper"></i></span>
+  <span class="nav-text">Posts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../posts/posts.html"><span class="nav-text">All Posts</span></a>
+  <a class="nav-item" href="../posts/create.html"><span class="nav-text">Create Post</span></a>
+  <a class="nav-item" href="../posts/edit.html"><span class="nav-text">Edit Post</span></a>
+  <a class="nav-item" href="../posts/detail.html"><span class="nav-text">Post Detail</span></a>
+  <a class="nav-item" href="../posts/categories.html"><span class="nav-text">Categories</span></a>
+  <a class="nav-item" href="../posts/tags.html"><span class="nav-text">Tags</span></a>
+</div>
+
+
+        <div class="nav-label">Profile</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-id-card"></i></span>
+  <span class="nav-text">Profile</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../profile/profile.html"><span class="nav-text">Profile</span></a>
+  <a class="nav-item" href="../profile/edit.html"><span class="nav-text">Edit Profile</span></a>
+  <a class="nav-item" href="../profile/security.html"><span class="nav-text">Security</span></a>
+  <a class="nav-item" href="../profile/privacy.html"><span class="nav-text">Privacy</span></a>
+  <a class="nav-item" href="../profile/notifications.html"><span class="nav-text">Notifications</span></a>
+  <a class="nav-item" href="../profile/sessions.html"><span class="nav-text">Sessions</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-cog"></i></span>
+  <span class="nav-text">Settings</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../settings/settings.html"><span class="nav-text">General</span></a>
+  <a class="nav-item" href="../settings/api-tokens.html"><span class="nav-text">API Tokens</span></a>
+  <a class="nav-item" href="../settings/two-factor.html"><span class="nav-text">Two Factor</span></a>
+</div>
+
+
+        <div class="nav-label">UI Kit</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-puzzle-piece"></i></span>
+  <span class="nav-text">Components</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../components/buttons.html"><span class="nav-text">Buttons</span></a>
+  <a class="nav-item" href="../components/cards.html"><span class="nav-text">Cards</span></a>
+  <a class="nav-item" href="../components/alerts.html"><span class="nav-text">Alerts</span></a>
+  <a class="nav-item" href="../components/modals.html"><span class="nav-text">Modals</span></a>
+  <a class="nav-item" href="../components/tabs.html"><span class="nav-text">Tabs</span></a>
+  <a class="nav-item" href="../components/timeline.html"><span class="nav-text">Timeline</span></a>
+  <a class="nav-item" href="../components/pagination.html"><span class="nav-text">Pagination</span></a>
+  <a class="nav-item" href="../components/skeletons.html"><span class="nav-text">Skeletons</span></a>
+  <a class="nav-item" href="../components/empty-states.html"><span class="nav-text">Empty States</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-wpforms"></i></span>
+  <span class="nav-text">Forms</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../forms/basic.html"><span class="nav-text">Basic</span></a>
+  <a class="nav-item" href="../forms/validation.html"><span class="nav-text">Validation</span></a>
+  <a class="nav-item" href="../forms/wizard.html"><span class="nav-text">Wizard</span></a>
+  <a class="nav-item" href="../forms/editors.html"><span class="nav-text">Editors</span></a>
+  <a class="nav-item" href="../forms/upload.html"><span class="nav-text">Upload</span></a>
+  <a class="nav-item" href="../forms/pickers.html"><span class="nav-text">Pickers</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-table"></i></span>
+  <span class="nav-text">Tables</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../tables/basic.html"><span class="nav-text">Basic</span></a>
+  <a class="nav-item" href="../tables/datatables.html"><span class="nav-text">DataTables</span></a>
+  <a class="nav-item" href="../tables/gridjs.html"><span class="nav-text">Grid.js</span></a>
+  <a class="nav-item" href="../tables/tabulator.html"><span class="nav-text">Tabulator</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-chart-pie"></i></span>
+  <span class="nav-text">Charts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../charts/apexcharts.html"><span class="nav-text">ApexCharts</span></a>
+  <a class="nav-item" href="../charts/chartjs.html"><span class="nav-text">Chart.js</span></a>
+  <a class="nav-item" href="../charts/echarts.html"><span class="nav-text">ECharts</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-window-maximize"></i></span>
+  <span class="nav-text">Layouts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../layouts/horizontal.html"><span class="nav-text">Horizontal</span></a>
+  <a class="nav-item" href="../layouts/mini-sidebar.html"><span class="nav-text">Mini Sidebar</span></a>
+  <a class="nav-item" href="../layouts/boxed.html"><span class="nav-text">Boxed</span></a>
+  <a class="nav-item" href="../layouts/rtl.html"><span class="nav-text">RTL</span></a>
+</div>
+
+
+        <div class="nav-label">System</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-lock"></i></span>
+  <span class="nav-text">Auth</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../auth/login.html"><span class="nav-text">Login</span></a>
+  <a class="nav-item" href="../auth/register.html"><span class="nav-text">Register</span></a>
+  <a class="nav-item" href="../auth/forgot-password.html"><span class="nav-text">Forgot Password</span></a>
+  <a class="nav-item" href="../auth/reset-password.html"><span class="nav-text">Reset Password</span></a>
+  <a class="nav-item" href="../auth/two-factor.html"><span class="nav-text">Two Factor</span></a>
+  <a class="nav-item" href="../auth/lock-screen.html"><span class="nav-text">Lock Screen</span></a>
+  <a class="nav-item" href="../auth/otp-verification.html"><span class="nav-text">OTP Verify</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-exclamation-triangle"></i></span>
+  <span class="nav-text">Errors</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../errors/401.html"><span class="nav-text">401</span></a>
+  <a class="nav-item" href="../errors/403.html"><span class="nav-text">403</span></a>
+  <a class="nav-item" href="../errors/404.html"><span class="nav-text">404</span></a>
+  <a class="nav-item" href="../errors/500.html"><span class="nav-text">500</span></a>
+  <a class="nav-item" href="../errors/503.html"><span class="nav-text">503</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-ellipsis-h"></i></span>
+  <span class="nav-text">Extras</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../extras/pricing.html"><span class="nav-text">Pricing</span></a>
+  <a class="nav-item" href="../extras/faq.html"><span class="nav-text">FAQ</span></a>
+  <a class="nav-item" href="../extras/help-center.html"><span class="nav-text">Help Center</span></a>
+  <a class="nav-item" href="../extras/coming-soon.html"><span class="nav-text">Coming Soon</span></a>
+  <a class="nav-item" href="../extras/maintenance.html"><span class="nav-text">Maintenance</span></a>
+</div>
+
+      </nav>
+    </aside>
+
+    <div class="main-content">
+      <header class="navbar">
+        <div class="navbar-left">
+          <button class="nav-btn d-lg-none" data-sidebar-toggle="mobile" aria-label="Toggle sidebar"><i class="fas fa-bars"></i></button>
+          <button class="nav-btn d-none d-lg-flex" data-sidebar-toggle="collapse" aria-label="Collapse sidebar"><i class="fas fa-arrow-left"></i></button>
+          <div class="d-none d-sm-block"><div class="page-title" style="font-size:1rem;margin:0">Compose Email</div></div>
+        </div>
+        <div class="navbar-right">
+          <button class="nav-btn" data-modal="#searchModal" aria-label="Search"><i class="fas fa-search"></i></button>
+          <button class="nav-btn" data-theme-toggle aria-label="Toggle theme"><i class="fas fa-moon show-dark"></i><i class="fas fa-sun show-light"></i></button>
+          <button class="nav-btn d-none d-sm-flex" data-fullscreen aria-label="Fullscreen"><i class="fas fa-expand"></i></button>
+          <div style="position:relative">
+            <button class="nav-btn" data-dropdown="#notifDropdown" aria-label="Notifications"><i class="fas fa-bell"></i><span class="badge-count">5</span></button>
+            <div class="dropdown-menu notif-dropdown" id="notifDropdown">
+              <div class="dropdown-header">Notifications</div>
+              <div class="notif-list">
+                <a class="notif-item" href="#"><div class="notif-icon" style="background:var(--color-primary-light);color:var(--color-primary)"><i class="fas fa-shopping-cart"></i></div><div class="notif-content"><div class="notif-title">New order placed</div><div class="notif-desc">Order #ORD-2024-0042 placed.</div><div class="notif-time">2 min ago</div></div></a>
+                <a class="notif-item" href="#"><div class="notif-icon" style="background:var(--color-success-light);color:var(--color-success)"><i class="fas fa-user-plus"></i></div><div class="notif-content"><div class="notif-title">New user registered</div><div class="notif-desc">Sarah Chen created an account.</div><div class="notif-time">15 min ago</div></div></a>
+                <a class="notif-item" href="#"><div class="notif-icon" style="background:var(--color-warning-light);color:var(--color-warning)"><i class="fas fa-exclamation-triangle"></i></div><div class="notif-content"><div class="notif-title">Low stock warning</div><div class="notif-desc">Wireless Mouse has 3 units left.</div><div class="notif-time">1 hour ago</div></div></a>
+                <a class="notif-item" href="#"><div class="notif-icon" style="background:var(--color-info-light);color:var(--color-info)"><i class="fas fa-credit-card"></i></div><div class="notif-content"><div class="notif-title">Payment received</div><div class="notif-desc">$1,299.00 from Acme Corp.</div><div class="notif-time">3 hours ago</div></div></a>
+                <a class="notif-item" href="#"><div class="notif-icon" style="background:var(--color-danger-light);color:var(--color-danger)"><i class="fas fa-times-circle"></i></div><div class="notif-content"><div class="notif-title">Failed payment</div><div class="notif-desc">Invoice #INV-0231 failed.</div><div class="notif-time">5 hours ago</div></div></a>
+              </div>
+              <div style="padding:0.625rem;border-top:1px solid var(--color-border);text-align:center"><a href="#" style="font-size:0.813rem;color:var(--color-primary);font-weight:600;text-decoration:none">View all</a></div>
+            </div>
+          </div>
+          <div style="position:relative">
+            <button class="nav-btn" data-dropdown="#msgDropdown" aria-label="Messages"><i class="fas fa-envelope"></i><span class="badge-dot"></span></button>
+            <div class="dropdown-menu msg-dropdown" id="msgDropdown">
+              <div class="dropdown-header">Messages</div>
+              <div style="max-height:320px;overflow-y:auto">
+                <a class="msg-item" href="#"><div class="msg-avatar">JD</div><div class="msg-content"><div class="msg-name">John Doe</div><div class="msg-text">Review latest mockups?</div><div class="msg-time">5 min ago</div></div></a>
+                <a class="msg-item" href="#"><div class="msg-avatar">SC</div><div class="msg-content"><div class="msg-name">Sarah Chen</div><div class="msg-text">Quarterly report ready.</div><div class="msg-time">25 min ago</div></div></a>
+                <a class="msg-item" href="#"><div class="msg-avatar">MR</div><div class="msg-content"><div class="msg-name">Mike Rodriguez</div><div class="msg-text">API endpoints updated.</div><div class="msg-time">1 hour ago</div></div></a>
+                <a class="msg-item" href="#"><div class="msg-avatar">AL</div><div class="msg-content"><div class="msg-name">Alice Liu</div><div class="msg-text">Meeting at 3pm.</div><div class="msg-time">2 hours ago</div></div></a>
+              </div>
+              <div style="padding:0.625rem;border-top:1px solid var(--color-border);text-align:center"><a href="#" style="font-size:0.813rem;color:var(--color-primary);font-weight:600;text-decoration:none">View all</a></div>
+            </div>
+          </div>
+          <div style="position:relative">
+            <button class="user-dropdown" data-dropdown="#userDropdown">
+              <div class="user-avatar">AD</div>
+              <div class="user-info d-none d-md-block"><div class="user-name">Alex Durant</div><div class="user-role">Administrator</div></div>
+              <i class="fas fa-chevron-down" style="font-size:0.625rem;color:var(--color-text-tertiary)"></i>
+            </button>
+            <div class="dropdown-menu" id="userDropdown">
+              <a class="dropdown-item" href="#"><span class="icon"><i class="fas fa-user"></i></span> My Profile</a>
+              <a class="dropdown-item" href="#"><span class="icon"><i class="fas fa-cog"></i></span> Account Settings</a>
+              <a class="dropdown-item" href="#"><span class="icon"><i class="fas fa-credit-card"></i></span> Billing</a>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item" onclick="showToast('info','Signed out','You have been logged out.')"><span class="icon"><i class="fas fa-sign-out-alt"></i></span> Sign Out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="breadcrumb-wrapper">
+        <div>
+          <h1 class="page-title">Compose Email</h1>
+          <p class="page-subtitle">Send a new email message.</p>
+        </div>
+        <div class="breadcrumb">
+          <a href="../index.html">Home</a>
+          <span class="separator"><i class="fas fa-chevron-right"></i></span>
+          <a href="inbox.html">Inbox</a>
+          <span class="separator"><i class="fas fa-chevron-right"></i></span>
+          <span class="current">Compose</span>
+        </div>
+      </div>
+
+      <div class="content-area">
+        <div class="content-wrapper">
+          <div class="card">
+            <div class="compose-form">
+              <div class="compose-field">
+                <label>To:</label>
+                <div style="flex:1;display:flex;flex-wrap:wrap;gap:4px;padding:2px 0">
+                  <span class="tag-recipient">john.doe@company.com <span class="remove" onclick="this.parentElement.remove()">&times;</span></span>
+                  <span class="tag-recipient">sarah.chen@company.com <span class="remove" onclick="this.parentElement.remove()">&times;</span></span>
+                  <input type="text" placeholder="Add recipients…" style="border:none;background:none;outline:none;font-size:0.813rem;font-family:inherit;color:var(--text-primary);flex:1;min-width:120px;padding:2px 0">
+                </div>
+              </div>
+              <div class="compose-field" id="ccField" style="display:none">
+                <label>CC:</label>
+                <input type="text" placeholder="Add CC recipients…">
+              </div>
+              <div class="compose-field" id="bccField" style="display:none">
+                <label>BCC:</label>
+                <input type="text" placeholder="Add BCC recipients…">
+              </div>
+              <div class="compose-field">
+                <label></label>
+                <span class="toggle-link" onclick="$('#ccField').toggle();$('#bccField').toggle()">Show CC & BCC</span>
+                <span class="toggle-link" style="margin-left:1rem" onclick="showToast('Template selector','info')"><i class="fas fa-file-alt"></i> Templates</span>
+              </div>
+              <div class="compose-field">
+                <label>Subject:</label>
+                <input type="text" placeholder="Enter subject line…" id="emailSubject">
+              </div>
+              <div class="compose-editor">
+                <div class="editor-toolbar">
+                  <button onclick="execCmd('bold')"><i class="fas fa-bold"></i></button>
+                  <button onclick="execCmd('italic')"><i class="fas fa-italic"></i></button>
+                  <button onclick="execCmd('underline')"><i class="fas fa-underline"></i></button>
+                  <button onclick="execCmd('strikeThrough')"><i class="fas fa-strikethrough"></i></button>
+                  <span style="width:1px;height:20px;background:var(--border-color);margin:0 4px"></span>
+                  <button onclick="execCmd('insertUnorderedList')"><i class="fas fa-list-ul"></i></button>
+                  <button onclick="execCmd('insertOrderedList')"><i class="fas fa-list-ol"></i></button>
+                  <button onclick="execCmd('justifyLeft')"><i class="fas fa-align-left"></i></button>
+                  <button onclick="execCmd('justifyCenter')"><i class="fas fa-align-center"></i></button>
+                  <button onclick="execCmd('justifyRight')"><i class="fas fa-align-right"></i></button>
+                  <span style="width:1px;height:20px;background:var(--border-color);margin:0 4px"></span>
+                  <button onclick="execCmd('createLink','https://')"><i class="fas fa-link"></i></button>
+                  <button onclick="execCmd('insertImage','https://')"><i class="fas fa-image"></i></button>
+                  <button onclick="execCmd('formatBlock','<blockquote>')"><i class="fas fa-quote-right"></i></button>
+                  <button onclick="execCmd('formatBlock','<pre>')"><i class="fas fa-code"></i></button>
+                </div>
+                <div class="editor-body" id="editorBody" contenteditable="true"></div>
+              </div>
+              <div class="compose-attachments">
+                <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+                  <i class="fas fa-cloud-upload-alt"></i>
+                  <p><strong>Click to upload</strong> or drag and drop files here</p>
+                  <p style="font-size:0.688rem">Max file size: 25MB. Supported: PDF, DOC, DOCX, Images, ZIP</p>
+                  <input type="file" id="fileInput" multiple style="display:none" onchange="handleFiles(this)">
+                </div>
+                <div id="attachmentList" style="margin-top:0.75rem;display:flex;flex-direction:column;gap:0.5rem"></div>
+              </div>
+              <div class="compose-footer">
+                <button class="btn btn-primary" onclick="showToast('Email sent successfully!','success')"><i class="fas fa-paper-plane"></i> Send</button>
+                <button class="btn btn-secondary" onclick="showToast('Draft saved','info')"><i class="fas fa-save"></i> Save Draft</button>
+                <button class="btn btn-secondary" onclick="showToast('Template selector','info')"><i class="fas fa-file-alt"></i> Template</button>
+                <button class="btn btn-secondary" style="margin-left:auto;color:#ef4444" onclick="if(confirm('Discard this email?')){ showToast('Email discarded','info'); location.href='inbox.html'; }"><i class="fas fa-trash"></i> Discard</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <span>&copy; 2026 PanelPro. All rights reserved.</span>
+        <span style="display:flex;gap:1rem">
+          <a href="#" style="color:inherit;text-decoration:none">Privacy</a>
+          <a href="#" style="color:inherit;text-decoration:none">Terms</a>
+          <a href="#" style="color:inherit;text-decoration:none">Support</a>
+        </span>
+      </footer>
+    </div>
+  </div>
+
+  <button id="scroll-top" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></button>
+
+  <div class="modal-overlay" id="searchModal">
+    <div class="modal-content" style="max-width:600px">
+      <div class="modal-header"><span class="modal-title">Search</span><button class="modal-close" data-modal-close>&times;</button></div>
+      <div class="modal-body">
+        <div class="form-group" style="margin-bottom:1rem">
+          <div style="position:relative">
+            <i class="fas fa-search" style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--color-text-tertiary)"></i>
+            <input type="text" class="form-input" placeholder="Search…" style="padding-left:2.5rem" autofocus>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function execCmd(cmd, val) {
+      document.getElementById('editorBody').focus();
+      document.execCommand(cmd, false, val || null);
+    }
+
+    function handleFiles(input) {
+      var list = $('#attachmentList');
+      for (var i = 0; i < input.files.length; i++) {
+        var f = input.files[i];
+        var icon = 'fa-file';
+        if (f.type.includes('pdf')) icon = 'fa-file-pdf';
+        else if (f.type.includes('image')) icon = 'fa-file-image';
+        else if (f.type.includes('word')) icon = 'fa-file-alt';
+        else if (f.type.includes('zip')) icon = 'fa-file-archive';
+        list.append('<div style="display:flex;align-items:center;gap:0.75rem;padding:0.5rem 0.75rem;background:var(--bg-body);border-radius:var(--radius-xs)"><i class="fas ' + icon + '" style="color:var(--primary)"></i><span style="flex:1;font-size:0.813rem;color:var(--text-primary)">' + f.name + '</span><span style="font-size:0.688rem;color:var(--text-muted)">' + (f.size / 1024).toFixed(1) + ' KB</span><button class="btn btn-sm btn-secondary" onclick="this.parentElement.remove()"><i class="fas fa-times"></i></button></div>');
+      }
+      showToast(input.files.length + ' file(s) added','success');
+      input.value = '';
+    }
+  </script>
+</body>
+</html>

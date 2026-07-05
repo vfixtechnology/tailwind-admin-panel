@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product List — PanelPro</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+  <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-lite.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-lite.min.js"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/app.js"></script>
+
+  <style>
+    .product-card { transition: all 0.2s ease; }
+    .product-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+    .star-rating .star { color: #d1d5db; font-size: 0.75rem; }
+    .star-rating .star.active { color: #f59e0b; }
+    .view-btn.active { background: var(--color-primary); color: white; }
+    .product-image-placeholder {
+      width: 100%; height: 180px; background: var(--color-bg-tertiary);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--color-text-tertiary); font-size: 2.5rem;
+      border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
+    }
+    .list-view .product-image-placeholder { width: 60px; height: 60px; border-radius: var(--border-radius-md); font-size: 1.25rem; flex-shrink: 0; }
+    @media (max-width: 768px) { .list-view .product-image-placeholder { width: 48px; height: 48px; font-size: 1rem; } }
+    .grid-view { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem; }
+    .list-view { display: flex; flex-direction: column; }
+    .list-view .list-row { display: flex; align-items: center; gap: 1rem; padding: 0.875rem 1rem; border-bottom: 1px solid var(--color-border); transition: background 0.15s ease; }
+    .list-view .list-row:hover { background: var(--color-bg-tertiary); }
+    .list-view .list-row:last-child { border-bottom: none; }
+  </style>
+
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+</head>
+<body>
+
+  <div class="loading-overlay">
+    <div style="text-align:center">
+      <div class="loading-spinner"></div>
+      <div class="loading-text">Loading Products…</div>
+    </div>
+  </div>
+
+  <div class="app-wrapper">
+
+    <!-- ===================== SIDEBAR ===================== -->
+            <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo"><i class="fas fa-chart-pie"></i></div>
+        <span class="brand-text">PanelPro</span>
+      </div>
+
+      <div class="sidebar-search">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" id="sidebarSearch" placeholder="Search menu…" autocomplete="off">
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-label">Main</div>
+        <a class="nav-item has-sub" href="#">
+  <span class="nav-icon"><i class="fas fa-th-large"></i></span>
+  <span class="nav-text">Dashboard</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../index.html"><span class="nav-text">Dashboard V1</span></a>
+  <a class="nav-item" href="../dashboard-2.html"><span class="nav-text">Dashboard V2</span></a>
+  <a class="nav-item" href="../dashboard-3.html"><span class="nav-text">Dashboard V3</span></a>
+</div>
+
+
+        <div class="nav-label">Apps</div>
+        <a class="nav-item" href="../calendar/calendar.html">
+  <span class="nav-icon"><i class="fas fa-calendar-alt"></i></span>
+  <span class="nav-text">Calendar</span>
+</a>
+
+        <a class="nav-item" href="../email/inbox.html">
+  <span class="nav-icon"><i class="fas fa-inbox"></i></span>
+  <span class="nav-text">Inbox</span>
+  <span class="nav-badge">12</span>
+</a>
+
+        <a class="nav-item" href="../chat/chat.html">
+  <span class="nav-icon"><i class="fas fa-comments"></i></span>
+  <span class="nav-text">Chat</span>
+</a>
+
+        <a class="nav-item" href="../kanban/kanban.html">
+  <span class="nav-icon"><i class="fas fa-columns"></i></span>
+  <span class="nav-text">Kanban</span>
+</a>
+
+        <a class="nav-item" href="../tasks/tasks.html">
+  <span class="nav-icon"><i class="fas fa-tasks"></i></span>
+  <span class="nav-text">Tasks</span>
+</a>
+
+        <a class="nav-item" href="../notes/notes.html">
+  <span class="nav-icon"><i class="fas fa-sticky-note"></i></span>
+  <span class="nav-text">Notes</span>
+</a>
+
+        <a class="nav-item" href="../file-manager/file-manager.html">
+  <span class="nav-icon"><i class="fas fa-folder"></i></span>
+  <span class="nav-text">File Manager</span>
+</a>
+
+
+        <div class="nav-label">Management</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-users"></i></span>
+  <span class="nav-text">Users</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../users/list.html"><span class="nav-text">User List</span></a>
+  <a class="nav-item" href="../users/detail.html"><span class="nav-text">User Detail</span></a>
+  <a class="nav-item" href="../users/create.html"><span class="nav-text">Create User</span></a>
+  <a class="nav-item" href="../users/edit.html"><span class="nav-text">Edit User</span></a>
+  <a class="nav-item" href="../users/roles.html"><span class="nav-text">Roles</span></a>
+  <a class="nav-item" href="../users/permissions.html"><span class="nav-text">Permissions</span></a>
+</div>
+
+        <a class="nav-item has-sub active" href="../#">
+  <span class="nav-icon"><i class="fas fa-box"></i></span>
+  <span class="nav-text">Products</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav open">
+  <a class="nav-item active" href="../products/list.html"><span class="nav-text">Product List</span></a>
+  <a class="nav-item" href="../products/detail.html"><span class="nav-text">Product Detail</span></a>
+  <a class="nav-item" href="../products/create.html"><span class="nav-text">Create Product</span></a>
+  <a class="nav-item" href="../products/edit.html"><span class="nav-text">Edit Product</span></a>
+  <a class="nav-item" href="../products/categories.html"><span class="nav-text">Categories</span></a>
+  <a class="nav-item" href="../products/brands.html"><span class="nav-text">Brands</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-shopping-cart"></i></span>
+  <span class="nav-text">Orders</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../orders/orders.html"><span class="nav-text">Orders List</span></a>
+  <a class="nav-item" href="../orders/detail.html"><span class="nav-text">Order Detail</span></a>
+  <a class="nav-item" href="../orders/invoice.html"><span class="nav-text">Invoice</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-address-book"></i></span>
+  <span class="nav-text">Customers</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../customers/list.html"><span class="nav-text">Customer List</span></a>
+  <a class="nav-item" href="../customers/detail.html"><span class="nav-text">Customer Detail</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-newspaper"></i></span>
+  <span class="nav-text">Posts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../posts/posts.html"><span class="nav-text">All Posts</span></a>
+  <a class="nav-item" href="../posts/create.html"><span class="nav-text">Create Post</span></a>
+  <a class="nav-item" href="../posts/edit.html"><span class="nav-text">Edit Post</span></a>
+  <a class="nav-item" href="../posts/detail.html"><span class="nav-text">Post Detail</span></a>
+  <a class="nav-item" href="../posts/categories.html"><span class="nav-text">Categories</span></a>
+  <a class="nav-item" href="../posts/tags.html"><span class="nav-text">Tags</span></a>
+</div>
+
+
+        <div class="nav-label">Profile</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-id-card"></i></span>
+  <span class="nav-text">Profile</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../profile/profile.html"><span class="nav-text">Profile</span></a>
+  <a class="nav-item" href="../profile/edit.html"><span class="nav-text">Edit Profile</span></a>
+  <a class="nav-item" href="../profile/security.html"><span class="nav-text">Security</span></a>
+  <a class="nav-item" href="../profile/privacy.html"><span class="nav-text">Privacy</span></a>
+  <a class="nav-item" href="../profile/notifications.html"><span class="nav-text">Notifications</span></a>
+  <a class="nav-item" href="../profile/sessions.html"><span class="nav-text">Sessions</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-cog"></i></span>
+  <span class="nav-text">Settings</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../settings/settings.html"><span class="nav-text">General</span></a>
+  <a class="nav-item" href="../settings/api-tokens.html"><span class="nav-text">API Tokens</span></a>
+  <a class="nav-item" href="../settings/two-factor.html"><span class="nav-text">Two Factor</span></a>
+</div>
+
+
+        <div class="nav-label">UI Kit</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-puzzle-piece"></i></span>
+  <span class="nav-text">Components</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../components/buttons.html"><span class="nav-text">Buttons</span></a>
+  <a class="nav-item" href="../components/cards.html"><span class="nav-text">Cards</span></a>
+  <a class="nav-item" href="../components/alerts.html"><span class="nav-text">Alerts</span></a>
+  <a class="nav-item" href="../components/modals.html"><span class="nav-text">Modals</span></a>
+  <a class="nav-item" href="../components/tabs.html"><span class="nav-text">Tabs</span></a>
+  <a class="nav-item" href="../components/timeline.html"><span class="nav-text">Timeline</span></a>
+  <a class="nav-item" href="../components/pagination.html"><span class="nav-text">Pagination</span></a>
+  <a class="nav-item" href="../components/skeletons.html"><span class="nav-text">Skeletons</span></a>
+  <a class="nav-item" href="../components/empty-states.html"><span class="nav-text">Empty States</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-wpforms"></i></span>
+  <span class="nav-text">Forms</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../forms/basic.html"><span class="nav-text">Basic</span></a>
+  <a class="nav-item" href="../forms/validation.html"><span class="nav-text">Validation</span></a>
+  <a class="nav-item" href="../forms/wizard.html"><span class="nav-text">Wizard</span></a>
+  <a class="nav-item" href="../forms/editors.html"><span class="nav-text">Editors</span></a>
+  <a class="nav-item" href="../forms/upload.html"><span class="nav-text">Upload</span></a>
+  <a class="nav-item" href="../forms/pickers.html"><span class="nav-text">Pickers</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-table"></i></span>
+  <span class="nav-text">Tables</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../tables/basic.html"><span class="nav-text">Basic</span></a>
+  <a class="nav-item" href="../tables/datatables.html"><span class="nav-text">DataTables</span></a>
+  <a class="nav-item" href="../tables/gridjs.html"><span class="nav-text">Grid.js</span></a>
+  <a class="nav-item" href="../tables/tabulator.html"><span class="nav-text">Tabulator</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-chart-pie"></i></span>
+  <span class="nav-text">Charts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../charts/apexcharts.html"><span class="nav-text">ApexCharts</span></a>
+  <a class="nav-item" href="../charts/chartjs.html"><span class="nav-text">Chart.js</span></a>
+  <a class="nav-item" href="../charts/echarts.html"><span class="nav-text">ECharts</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-window-maximize"></i></span>
+  <span class="nav-text">Layouts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../layouts/horizontal.html"><span class="nav-text">Horizontal</span></a>
+  <a class="nav-item" href="../layouts/mini-sidebar.html"><span class="nav-text">Mini Sidebar</span></a>
+  <a class="nav-item" href="../layouts/boxed.html"><span class="nav-text">Boxed</span></a>
+  <a class="nav-item" href="../layouts/rtl.html"><span class="nav-text">RTL</span></a>
+</div>
+
+
+        <div class="nav-label">System</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-lock"></i></span>
+  <span class="nav-text">Auth</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../auth/login.html"><span class="nav-text">Login</span></a>
+  <a class="nav-item" href="../auth/register.html"><span class="nav-text">Register</span></a>
+  <a class="nav-item" href="../auth/forgot-password.html"><span class="nav-text">Forgot Password</span></a>
+  <a class="nav-item" href="../auth/reset-password.html"><span class="nav-text">Reset Password</span></a>
+  <a class="nav-item" href="../auth/two-factor.html"><span class="nav-text">Two Factor</span></a>
+  <a class="nav-item" href="../auth/lock-screen.html"><span class="nav-text">Lock Screen</span></a>
+  <a class="nav-item" href="../auth/otp-verification.html"><span class="nav-text">OTP Verify</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-exclamation-triangle"></i></span>
+  <span class="nav-text">Errors</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../errors/401.html"><span class="nav-text">401</span></a>
+  <a class="nav-item" href="../errors/403.html"><span class="nav-text">403</span></a>
+  <a class="nav-item" href="../errors/404.html"><span class="nav-text">404</span></a>
+  <a class="nav-item" href="../errors/500.html"><span class="nav-text">500</span></a>
+  <a class="nav-item" href="../errors/503.html"><span class="nav-text">503</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-ellipsis-h"></i></span>
+  <span class="nav-text">Extras</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../extras/pricing.html"><span class="nav-text">Pricing</span></a>
+  <a class="nav-item" href="../extras/faq.html"><span class="nav-text">FAQ</span></a>
+  <a class="nav-item" href="../extras/help-center.html"><span class="nav-text">Help Center</span></a>
+  <a class="nav-item" href="../extras/coming-soon.html"><span class="nav-text">Coming Soon</span></a>
+  <a class="nav-item" href="../extras/maintenance.html"><span class="nav-text">Maintenance</span></a>
+</div>
+
+      </nav>
+    </aside>
+
+    <!-- ===================== MAIN CONTENT ===================== -->
+    <div class="main-content">
+
+      <!-- Navbar -->
+      <header class="navbar">
+        <div class="navbar-left">
+          <button class="nav-btn d-lg-none" data-sidebar-toggle="mobile" aria-label="Toggle sidebar">
+            <i class="fas fa-bars"></i>
+          </button>
+          <button class="nav-btn d-none d-lg-flex" data-sidebar-toggle="collapse" aria-label="Collapse sidebar">
+            <i class="fas fa-arrow-left"></i>
+          </button>
+          <div class="d-none d-sm-block">
+            <div class="page-title" style="font-size:1rem;margin:0">Products</div>
+          </div>
+        </div>
+        <div class="navbar-right">
+          <button class="nav-btn" data-modal="#searchModal" aria-label="Search">
+            <i class="fas fa-search"></i>
+          </button>
+          <button class="nav-btn" data-theme-toggle aria-label="Toggle theme">
+            <i class="fas fa-moon show-dark"></i>
+            <i class="fas fa-sun show-light"></i>
+          </button>
+          <button class="nav-btn d-none d-sm-flex" data-fullscreen aria-label="Fullscreen">
+            <i class="fas fa-expand"></i>
+          </button>
+          <div style="position:relative">
+            <button class="nav-btn" data-dropdown="#notifDropdown" aria-label="Notifications">
+              <i class="fas fa-bell"></i>
+              <span class="badge-count">5</span>
+            </button>
+            <div class="dropdown-menu notif-dropdown" id="notifDropdown">
+              <div class="dropdown-header">Notifications</div>
+              <div class="notif-list">
+                <a class="notif-item" href="#">
+                  <div class="notif-icon" style="background:var(--color-primary-light);color:var(--color-primary)">
+                    <i class="fas fa-shopping-cart"></i>
+                  </div>
+                  <div class="notif-content">
+                    <div class="notif-title">New order placed</div>
+                    <div class="notif-desc">Order #ORD-2024-0042 has been placed.</div>
+                    <div class="notif-time">2 min ago</div>
+                  </div>
+                </a>
+                <a class="notif-item" href="#">
+                  <div class="notif-icon" style="background:var(--color-success-light);color:var(--color-success)">
+                    <i class="fas fa-user-plus"></i>
+                  </div>
+                  <div class="notif-content">
+                    <div class="notif-title">New user registered</div>
+                    <div class="notif-desc">Sarah Chen created an account.</div>
+                    <div class="notif-time">15 min ago</div>
+                  </div>
+                </a>
+                <a class="notif-item" href="#">
+                  <div class="notif-icon" style="background:var(--color-warning-light);color:var(--color-warning)">
+                    <i class="fas fa-exclamation-triangle"></i>
+                  </div>
+                  <div class="notif-content">
+                    <div class="notif-title">Low stock warning</div>
+                    <div class="notif-desc">"Wireless Mouse" has only 3 units left.</div>
+                    <div class="notif-time">1 hour ago</div>
+                  </div>
+                </a>
+                <a class="notif-item" href="#">
+                  <div class="notif-icon" style="background:var(--color-info-light);color:var(--color-info)">
+                    <i class="fas fa-credit-card"></i>
+                  </div>
+                  <div class="notif-content">
+                    <div class="notif-title">Payment received</div>
+                    <div class="notif-desc">Payment of $1,299.00 from Acme Corp.</div>
+                    <div class="notif-time">3 hours ago</div>
+                  </div>
+                </a>
+              </div>
+              <div style="padding:0.625rem;border-top:1px solid var(--color-border);text-align:center">
+                <a href="#" style="font-size:0.813rem;color:var(--color-primary);font-weight:600;text-decoration:none">View all</a>
+              </div>
+            </div>
+          </div>
+          <div style="position:relative">
+            <button class="nav-btn" data-dropdown="#msgDropdown" aria-label="Messages">
+              <i class="fas fa-envelope"></i>
+              <span class="badge-dot"></span>
+            </button>
+            <div class="dropdown-menu msg-dropdown" id="msgDropdown">
+              <div class="dropdown-header">Messages</div>
+              <div style="max-height:320px;overflow-y:auto">
+                <a class="msg-item" href="#">
+                  <div class="msg-avatar">JD</div>
+                  <div class="msg-content">
+                    <div class="msg-name">John Doe</div>
+                    <div class="msg-text">Hey, can you review the latest design mockups?</div>
+                    <div class="msg-time">5 min ago</div>
+                  </div>
+                </a>
+                <a class="msg-item" href="#">
+                  <div class="msg-avatar">SC</div>
+                  <div class="msg-content">
+                    <div class="msg-name">Sarah Chen</div>
+                    <div class="msg-text">The quarterly report is ready.</div>
+                    <div class="msg-time">25 min ago</div>
+                  </div>
+                </a>
+              </div>
+              <div style="padding:0.625rem;border-top:1px solid var(--color-border);text-align:center">
+                <a href="#" style="font-size:0.813rem;color:var(--color-primary);font-weight:600;text-decoration:none">View all</a>
+              </div>
+            </div>
+          </div>
+          <div style="position:relative">
+            <button class="user-dropdown" data-dropdown="#userDropdown">
+              <div class="user-avatar">AD</div>
+              <div class="user-info d-none d-md-block">
+                <div class="user-name">Alex Durant</div>
+                <div class="user-role">Administrator</div>
+              </div>
+              <i class="fas fa-chevron-down" style="font-size:0.625rem;color:var(--color-text-tertiary)"></i>
+            </button>
+            <div class="dropdown-menu" id="userDropdown">
+              <a class="dropdown-item" href="#">
+                <span class="icon"><i class="fas fa-user"></i></span>
+                My Profile
+              </a>
+              <a class="dropdown-item" href="#">
+                <span class="icon"><i class="fas fa-cog"></i></span>
+                Account Settings
+              </a>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item" onclick="showToast('info','Signed out','You have been logged out.')">
+                <span class="icon"><i class="fas fa-sign-out-alt"></i></span>
+                Sign Out
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Breadcrumb -->
+      <div class="breadcrumb-wrapper">
+        <div>
+          <h1 class="page-title">Products</h1>
+          <p class="page-subtitle">Manage your product catalog and inventory.</p>
+        </div>
+        <div class="breadcrumb">
+          <a href="../index.html">Home</a>
+          <span class="separator"><i class="fas fa-chevron-right"></i></span>
+          <span class="current">Products</span>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="content-area">
+        <div class="content-wrapper">
+
+          <!-- Stats Cards -->
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;margin-bottom:1.5rem">
+            <div class="stat-card">
+              <div style="display:flex;align-items:flex-start;justify-content:space-between">
+                <div>
+                  <div class="stat-value">1,284</div>
+                  <div class="stat-label">Total Products</div>
+                </div>
+                <div class="stat-icon" style="background:var(--color-primary-light);color:var(--color-primary)"><i class="fas fa-box"></i></div>
+              </div>
+              <div style="margin-top:0.75rem"><span class="stat-change up"><i class="fas fa-arrow-up"></i> 12.5%</span></div>
+            </div>
+            <div class="stat-card">
+              <div style="display:flex;align-items:flex-start;justify-content:space-between">
+                <div>
+                  <div class="stat-value">1,042</div>
+                  <div class="stat-label">Active</div>
+                </div>
+                <div class="stat-icon" style="background:var(--color-success-light);color:var(--color-success)"><i class="fas fa-check-circle"></i></div>
+              </div>
+              <div style="margin-top:0.75rem"><span class="stat-change up"><i class="fas fa-arrow-up"></i> 8.3%</span></div>
+            </div>
+            <div class="stat-card">
+              <div style="display:flex;align-items:flex-start;justify-content:space-between">
+                <div>
+                  <div class="stat-value">186</div>
+                  <div class="stat-label">Low Stock</div>
+                </div>
+                <div class="stat-icon" style="background:var(--color-warning-light);color:var(--color-warning)"><i class="fas fa-exclamation-triangle"></i></div>
+              </div>
+              <div style="margin-top:0.75rem"><span class="stat-change down"><i class="fas fa-arrow-down"></i> 3.2%</span></div>
+            </div>
+            <div class="stat-card">
+              <div style="display:flex;align-items:flex-start;justify-content:space-between">
+                <div>
+                  <div class="stat-value">$847.2K</div>
+                  <div class="stat-label">Total Revenue</div>
+                </div>
+                <div class="stat-icon" style="background:var(--color-info-light);color:var(--color-info)"><i class="fas fa-dollar-sign"></i></div>
+              </div>
+              <div style="margin-top:0.75rem"><span class="stat-change up"><i class="fas fa-arrow-up"></i> 21.7%</span></div>
+            </div>
+          </div>
+
+          <!-- Filters -->
+          <div class="card" style="margin-bottom:1.5rem">
+            <div class="card-body" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:1rem 1.5rem">
+              <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;flex:1">
+                <div style="position:relative;flex:1;min-width:200px">
+                  <i class="fas fa-search" style="position:absolute;left:0.875rem;top:50%;transform:translateY(-50%);color:var(--color-text-tertiary);font-size:0.875rem"></i>
+                  <input type="text" class="form-input" placeholder="Search products…" style="padding-left:2.25rem;width:100%">
+                </div>
+                <select class="form-select" style="width:140px">
+                  <option>All Categories</option>
+                  <option>Electronics</option>
+                  <option>Clothing</option>
+                  <option>Food & Drinks</option>
+                  <option>Home & Garden</option>
+                  <option>Sports</option>
+                </select>
+                <select class="form-select" style="width:140px">
+                  <option>All Brands</option>
+                  <option>TechPro</option>
+                  <option>AudioMax</option>
+                  <option>StyleWear</option>
+                  <option>HomeLux</option>
+                  <option>SportFit</option>
+                  <option>EcoGoods</option>
+                </select>
+                <select class="form-select" style="width:130px">
+                  <option>All Status</option>
+                  <option>Active</option>
+                  <option>Draft</option>
+                  <option>Archived</option>
+                </select>
+                <select class="form-select" style="width:150px">
+                  <option>Price: All</option>
+                  <option>Under $25</option>
+                  <option>$25 - $100</option>
+                  <option>$100 - $500</option>
+                  <option>$500+</option>
+                </select>
+                <button class="btn btn-primary btn-sm"><i class="fas fa-filter"></i> Filter</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:0.5rem">
+                <a href="create.html" class="btn btn-primary"><i class="fas fa-plus"></i> Add Product</a>
+                <button class="btn btn-secondary btn-sm"><i class="fas fa-download"></i> Import</button>
+                <button class="btn btn-secondary btn-sm"><i class="fas fa-file-export"></i> Export</button>
+                <div style="display:flex;align-items:center;gap:0.25rem;margin-left:0.5rem;border:1px solid var(--color-border);border-radius:var(--border-radius-md)">
+                  <button class="btn btn-sm view-btn active" id="gridViewBtn" style="border-radius:var(--border-radius-md) 0 0 var(--border-radius-md);border:none"><i class="fas fa-th"></i></button>
+                  <button class="btn btn-sm view-btn" id="listViewBtn" style="border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;border:none"><i class="fas fa-list"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Products Grid/List -->
+          <div class="card">
+            <div class="card-body" style="padding:1.25rem">
+
+              <!-- Grid View -->
+              <div id="productsGrid" class="grid-view">
+
+                <div class="product-card card" style="overflow:hidden;border:none;box-shadow:var(--shadow-card);cursor:pointer">
+                  <a href="detail.html?id=1" style="text-decoration:none;color:inherit">
+                    <div class="product-image-placeholder"><i class="fas fa-headphones"></i></div>
+                    <div style="padding:1rem">
+                      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.5rem">
+                        <span class="badge badge-primary">Electronics</span>
+                        <span class="badge badge-success">Active</span>
+                      </div>
+                      <div style="font-weight:600;color:var(--color-text-primary);font-size:0.938rem;margin-bottom:0.25rem">Wireless Bluetooth Headphones Pro</div>
+                      <div style="font-size:0.75rem;color:var(--color-text-tertiary);margin-bottom:0.5rem">SKU: WH-1000XM5-BLK</div>
+                      <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.5rem">
+                        <span style="font-size:1.125rem;font-weight:700;color:var(--color-text-primary)">$349.99</span>
+                        <span style="font-size:0.813rem;color:var(--color-text-tertiary);text-decoration:line-through">$449.99</span>
+                      </div>
+                      <div style="display:flex;align-items:center;justify-content:space-between">
+                        <span style="font-size:0.75rem;color:var(--color-success);font-weight:600"><i class="fas fa-circle" style="font-size:0.5rem;vertical-align:middle;margin-right:4px"></i>In Stock (45)</span>
+                        <div class="star-rating">
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star active"></i>
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+                <div class="product-card card" style="overflow:hidden;border:none;box-shadow:var(--shadow-card);cursor:pointer">
+                  <a href="detail.html?id=2" style="text-decoration:none;color:inherit">
+                    <div class="product-image-placeholder"><i class="fas fa-mobile-alt"></i></div>
+                    <div style="padding:1rem">
+                      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.5rem">
+                        <span class="badge badge-primary">Electronics</span>
+                        <span class="badge badge-success">Active</span>
+                      </div>
+                      <div style="font-weight:600;color:var(--color-text-primary);font-size:0.938rem;margin-bottom:0.25rem">Smartphone X15 5G 256GB</div>
+                      <div style="font-size:0.75rem;color:var(--color-text-tertiary);margin-bottom:0.5rem">SKU: SP-X15-5G-256</div>
+                      <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.5rem">
+                        <span style="font-size:1.125rem;font-weight:700;color:var(--color-text-primary)">$999.99</span>
+                        <span style="font-size:0.813rem;color:var(--color-text-tertiary);text-decoration:line-through">$1,199.99</span>
+                      </div>
+                      <div style="display:flex;align-items:center;justify-content:space-between">
+                        <span style="font-size:0.75rem;color:var(--color-success);font-weight:600"><i class="fas fa-circle" style="font-size:0.5rem;vertical-align:middle;margin-right:4px"></i>In Stock (120)</span>
+                        <div class="star-rating">
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star active"></i>
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+                <div class="product-card card" style="overflow:hidden;border:none;box-shadow:var(--shadow-card);cursor:pointer">
+                  <a href="detail.html?id=3" style="text-decoration:none;color:inherit">
+                    <div class="product-image-placeholder"><i class="fas fa-tshirt"></i></div>
+                    <div style="padding:1rem">
+                      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.5rem">
+                        <span class="badge badge-info">Clothing</span>
+                        <span class="badge badge-success">Active</span>
+                      </div>
+                      <div style="font-weight:600;color:var(--color-text-primary);font-size:0.938rem;margin-bottom:0.25rem">Classic Fit Cotton T-Shirt</div>
+                      <div style="font-size:0.75rem;color:var(--color-text-tertiary);margin-bottom:0.5rem">SKU: CF-TS-001-WHT</div>
+                      <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.5rem">
+                        <span style="font-size:1.125rem;font-weight:700;color:var(--color-text-primary)">$29.99</span>
+                      </div>
+                      <div style="display:flex;align-items:center;justify-content:space-between">
+                        <span style="font-size:0.75rem;color:var(--color-warning);font-weight:600"><i class="fas fa-circle" style="font-size:0.5rem;vertical-align:middle;margin-right:4px"></i>Low Stock (8)</span>
+                        <div class="star-rating">
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star"></i>
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+                <div class="product-card card" style="overflow:hidden;border:none;box-shadow:var(--shadow-card);cursor:pointer">
+                  <a href="detail.html?id=4" style="text-decoration:none;color:inherit">
+                    <div class="product-image-placeholder"><i class="fas fa-watch"></i></div>
+                    <div style="padding:1rem">
+                      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.5rem">
+                        <span class="badge badge-primary">Electronics</span>
+                        <span class="badge badge-gray">Draft</span>
+                      </div>
+                      <div style="font-weight:600;color:var(--color-text-primary);font-size:0.938rem;margin-bottom:0.25rem">Smart Watch Ultra 2</div>
+                      <div style="font-size:0.75rem;color:var(--color-text-tertiary);margin-bottom:0.5rem">SKU: SW-ULTRA-2-TI</div>
+                      <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.5rem">
+                        <span style="font-size:1.125rem;font-weight:700;color:var(--color-text-primary)">$599.99</span>
+                        <span style="font-size:0.813rem;color:var(--color-text-tertiary);text-decoration:line-through">$699.99</span>
+                      </div>
+                      <div style="display:flex;align-items:center;justify-content:space-between">
+                        <span style="font-size:0.75rem;color:var(--color-success);font-weight:600"><i class="fas fa-circle" style="font-size:0.5rem;vertical-align:middle;margin-right:4px"></i>In Stock (32)</span>
+                        <div class="star-rating">
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star active"></i>
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+                <div class="product-card card" style="overflow:hidden;border:none;box-shadow:var(--shadow-card);cursor:pointer">
+                  <a href="detail.html?id=5" style="text-decoration:none;color:inherit">
+                    <div class="product-image-placeholder"><i class="fas fa-utensils"></i></div>
+                    <div style="padding:1rem">
+                      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.5rem">
+                        <span class="badge badge-warning">Food & Drinks</span>
+                        <span class="badge badge-success">Active</span>
+                      </div>
+                      <div style="font-weight:600;color:var(--color-text-primary);font-size:0.938rem;margin-bottom:0.25rem">Organic Green Tea 50 Bags</div>
+                      <div style="font-size:0.75rem;color:var(--color-text-tertiary);margin-bottom:0.5rem">SKU: OGT-50-CASE</div>
+                      <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.5rem">
+                        <span style="font-size:1.125rem;font-weight:700;color:var(--color-text-primary)">$18.99</span>
+                      </div>
+                      <div style="display:flex;align-items:center;justify-content:space-between">
+                        <span style="font-size:0.75rem;color:var(--color-success);font-weight:600"><i class="fas fa-circle" style="font-size:0.5rem;vertical-align:middle;margin-right:4px"></i>In Stock (250)</span>
+                        <div class="star-rating">
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star"></i>
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+                <div class="product-card card" style="overflow:hidden;border:none;box-shadow:var(--shadow-card);cursor:pointer">
+                  <a href="detail.html?id=6" style="text-decoration:none;color:inherit">
+                    <div class="product-image-placeholder"><i class="fas fa-shoe-prints"></i></div>
+                    <div style="padding:1rem">
+                      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.5rem">
+                        <span class="badge badge-info">Clothing</span>
+                        <span class="badge badge-success">Active</span>
+                      </div>
+                      <div style="font-weight:600;color:var(--color-text-primary);font-size:0.938rem;margin-bottom:0.25rem">Running Sneakers Air Max</div>
+                      <div style="font-size:0.75rem;color:var(--color-text-tertiary);margin-bottom:0.5rem">SKU: RS-AIRMAX-42</div>
+                      <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.5rem">
+                        <span style="font-size:1.125rem;font-weight:700;color:var(--color-text-primary)">$129.99</span>
+                        <span style="font-size:0.813rem;color:var(--color-text-tertiary);text-decoration:line-through">$159.99</span>
+                      </div>
+                      <div style="display:flex;align-items:center;justify-content:space-between">
+                        <span style="font-size:0.75rem;color:var(--color-warning);font-weight:600"><i class="fas fa-circle" style="font-size:0.5rem;vertical-align:middle;margin-right:4px"></i>Low Stock (12)</span>
+                        <div class="star-rating">
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star active"></i>
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+                <div class="product-card card" style="overflow:hidden;border:none;box-shadow:var(--shadow-card);cursor:pointer">
+                  <a href="detail.html?id=7" style="text-decoration:none;color:inherit">
+                    <div class="product-image-placeholder"><i class="fas fa-couch"></i></div>
+                    <div style="padding:1rem">
+                      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.5rem">
+                        <span class="badge" style="background:var(--color-bg-tertiary);color:var(--color-text-secondary)">Home & Garden</span>
+                        <span class="badge badge-warning">Archived</span>
+                      </div>
+                      <div style="font-weight:600;color:var(--color-text-primary);font-size:0.938rem;margin-bottom:0.25rem">Modern Fabric Sofa 3-Seater</div>
+                      <div style="font-size:0.75rem;color:var(--color-text-tertiary);margin-bottom:0.5rem">SKU: MFS-3S-GRY</div>
+                      <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.5rem">
+                        <span style="font-size:1.125rem;font-weight:700;color:var(--color-text-primary)">$899.99</span>
+                      </div>
+                      <div style="display:flex;align-items:center;justify-content:space-between">
+                        <span style="font-size:0.75rem;color:var(--color-text-tertiary);font-weight:600"><i class="fas fa-circle" style="font-size:0.5rem;vertical-align:middle;margin-right:4px"></i>Out of Stock</span>
+                        <div class="star-rating">
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star"></i>
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+                <div class="product-card card" style="overflow:hidden;border:none;box-shadow:var(--shadow-card);cursor:pointer">
+                  <a href="detail.html?id=8" style="text-decoration:none;color:inherit">
+                    <div class="product-image-placeholder"><i class="fas fa-laptop"></i></div>
+                    <div style="padding:1rem">
+                      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.5rem">
+                        <span class="badge badge-primary">Electronics</span>
+                        <span class="badge badge-success">Active</span>
+                      </div>
+                      <div style="font-weight:600;color:var(--color-text-primary);font-size:0.938rem;margin-bottom:0.25rem">UltraBook Pro 16" M3</div>
+                      <div style="font-size:0.75rem;color:var(--color-text-tertiary);margin-bottom:0.5rem">SKU: UBP-16-M3-512</div>
+                      <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.5rem">
+                        <span style="font-size:1.125rem;font-weight:700;color:var(--color-text-primary)">$2,499.99</span>
+                      </div>
+                      <div style="display:flex;align-items:center;justify-content:space-between">
+                        <span style="font-size:0.75rem;color:var(--color-success);font-weight:600"><i class="fas fa-circle" style="font-size:0.5rem;vertical-align:middle;margin-right:4px"></i>In Stock (18)</span>
+                        <div class="star-rating">
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star active"></i>
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+                <div class="product-card card" style="overflow:hidden;border:none;box-shadow:var(--shadow-card);cursor:pointer">
+                  <a href="detail.html?id=9" style="text-decoration:none;color:inherit">
+                    <div class="product-image-placeholder"><i class="fas fa-apple-alt"></i></div>
+                    <div style="padding:1rem">
+                      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.5rem">
+                        <span class="badge badge-warning">Food & Drinks</span>
+                        <span class="badge badge-success">Active</span>
+                      </div>
+                      <div style="font-weight:600;color:var(--color-text-primary);font-size:0.938rem;margin-bottom:0.25rem">Organic Honey 500g Jar</div>
+                      <div style="font-size:0.75rem;color:var(--color-text-tertiary);margin-bottom:0.5rem">SKU: OH-500-NAT</div>
+                      <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.5rem">
+                        <span style="font-size:1.125rem;font-weight:700;color:var(--color-text-primary)">$14.99</span>
+                      </div>
+                      <div style="display:flex;align-items:center;justify-content:space-between">
+                        <span style="font-size:0.75rem;color:var(--color-success);font-weight:600"><i class="fas fa-circle" style="font-size:0.5rem;vertical-align:middle;margin-right:4px"></i>In Stock (430)</span>
+                        <div class="star-rating">
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star"></i>
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+                <div class="product-card card" style="overflow:hidden;border:none;box-shadow:var(--shadow-card);cursor:pointer">
+                  <a href="detail.html?id=10" style="text-decoration:none;color:inherit">
+                    <div class="product-image-placeholder"><i class="fas fa-chair"></i></div>
+                    <div style="padding:1rem">
+                      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.5rem">
+                        <span class="badge" style="background:var(--color-bg-tertiary);color:var(--color-text-secondary)">Home & Garden</span>
+                        <span class="badge badge-gray">Draft</span>
+                      </div>
+                      <div style="font-weight:600;color:var(--color-text-primary);font-size:0.938rem;margin-bottom:0.25rem">Ergonomic Office Chair Pro</div>
+                      <div style="font-size:0.75rem;color:var(--color-text-tertiary);margin-bottom:0.5rem">SKU: EOC-PRO-BLK</div>
+                      <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.5rem">
+                        <span style="font-size:1.125rem;font-weight:700;color:var(--color-text-primary)">$449.99</span>
+                        <span style="font-size:0.813rem;color:var(--color-text-tertiary);text-decoration:line-through">$549.99</span>
+                      </div>
+                      <div style="display:flex;align-items:center;justify-content:space-between">
+                        <span style="font-size:0.75rem;color:var(--color-warning);font-weight:600"><i class="fas fa-circle" style="font-size:0.5rem;vertical-align:middle;margin-right:4px"></i>Low Stock (5)</span>
+                        <div class="star-rating">
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star"></i>
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+                <div class="product-card card" style="overflow:hidden;border:none;box-shadow:var(--shadow-card);cursor:pointer">
+                  <a href="detail.html?id=11" style="text-decoration:none;color:inherit">
+                    <div class="product-image-placeholder"><i class="fas fa-dumbbell"></i></div>
+                    <div style="padding:1rem">
+                      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.5rem">
+                        <span class="badge" style="background:var(--color-info-light);color:var(--color-info)">Sports</span>
+                        <span class="badge badge-success">Active</span>
+                      </div>
+                      <div style="font-weight:600;color:var(--color-text-primary);font-size:0.938rem;margin-bottom:0.25rem">Adjustable Dumbbell Set 25kg</div>
+                      <div style="font-size:0.75rem;color:var(--color-text-tertiary);margin-bottom:0.5rem">SKU: AD-25KG-PRO</div>
+                      <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.5rem">
+                        <span style="font-size:1.125rem;font-weight:700;color:var(--color-text-primary)">$199.99</span>
+                      </div>
+                      <div style="display:flex;align-items:center;justify-content:space-between">
+                        <span style="font-size:0.75rem;color:var(--color-success);font-weight:600"><i class="fas fa-circle" style="font-size:0.5rem;vertical-align:middle;margin-right:4px"></i>In Stock (67)</span>
+                        <div class="star-rating">
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star active"></i>
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+                <div class="product-card card" style="overflow:hidden;border:none;box-shadow:var(--shadow-card);cursor:pointer">
+                  <a href="detail.html?id=12" style="text-decoration:none;color:inherit">
+                    <div class="product-image-placeholder"><i class="fas fa-bicycle"></i></div>
+                    <div style="padding:1rem">
+                      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.5rem">
+                        <span class="badge" style="background:var(--color-info-light);color:var(--color-info)">Sports</span>
+                        <span class="badge badge-success">Active</span>
+                      </div>
+                      <div style="font-weight:600;color:var(--color-text-primary);font-size:0.938rem;margin-bottom:0.25rem">Mountain Bike X-Trail 29"</div>
+                      <div style="font-size:0.75rem;color:var(--color-text-tertiary);margin-bottom:0.5rem">SKU: MTB-X29-DISC</div>
+                      <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.5rem">
+                        <span style="font-size:1.125rem;font-weight:700;color:var(--color-text-primary)">$1,299.99</span>
+                        <span style="font-size:0.813rem;color:var(--color-text-tertiary);text-decoration:line-through">$1,499.99</span>
+                      </div>
+                      <div style="display:flex;align-items:center;justify-content:space-between">
+                        <span style="font-size:0.75rem;color:var(--color-warning);font-weight:600"><i class="fas fa-circle" style="font-size:0.5rem;vertical-align:middle;margin-right:4px"></i>Low Stock (7)</span>
+                        <div class="star-rating">
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star active"></i>
+                          <i class="fas fa-star star"></i>
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+              </div>
+
+              <!-- List View (hidden by default) -->
+              <div id="productsList" class="list-view" style="display:none">
+                <div class="table-wrapper">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th style="width:40px"><input type="checkbox" data-select-all=".product-checkbox"></th>
+                        <th>Product</th>
+                        <th>SKU</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Status</th>
+                        <th>Rating</th>
+                        <th style="text-align:center">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><input type="checkbox" class="select-item product-checkbox"></td>
+                        <td>
+                          <div style="display:flex;align-items:center;gap:0.75rem">
+                            <div class="product-image-placeholder" style="width:48px;height:48px;font-size:1rem;border-radius:var(--border-radius-md)"><i class="fas fa-headphones"></i></div>
+                            <div style="font-weight:600;color:var(--color-text-primary);font-size:0.875rem">Wireless Bluetooth Headphones Pro</div>
+                          </div>
+                        </td>
+                        <td style="font-size:0.813rem">WH-1000XM5-BLK</td>
+                        <td><span class="badge badge-primary">Electronics</span></td>
+                        <td style="font-weight:600">$349.99</td>
+                        <td style="font-size:0.813rem"><span style="color:var(--color-success);font-weight:600">45</span></td>
+                        <td><span class="badge badge-success">Active</span></td>
+                        <td><div class="star-rating"><i class="fas fa-star star active"></i><i class="fas fa-star star active"></i><i class="fas fa-star star active"></i><i class="fas fa-star star active"></i><i class="fas fa-star star active"></i></div></td>
+                        <td><div class="table-action" style="justify-content:center"><a href="detail.html?id=1" data-tooltip="View"><i class="fas fa-eye"></i></a><a href="edit.html?id=1" data-tooltip="Edit"><i class="fas fa-edit"></i></a><button data-tooltip="Delete"><i class="fas fa-trash"></i></button></div></td>
+                      </tr>
+                      <tr>
+                        <td><input type="checkbox" class="select-item product-checkbox"></td>
+                        <td>
+                          <div style="display:flex;align-items:center;gap:0.75rem">
+                            <div class="product-image-placeholder" style="width:48px;height:48px;font-size:1rem;border-radius:var(--border-radius-md)"><i class="fas fa-mobile-alt"></i></div>
+                            <div style="font-weight:600;color:var(--color-text-primary);font-size:0.875rem">Smartphone X15 5G 256GB</div>
+                          </div>
+                        </td>
+                        <td style="font-size:0.813rem">SP-X15-5G-256</td>
+                        <td><span class="badge badge-primary">Electronics</span></td>
+                        <td style="font-weight:600">$999.99</td>
+                        <td style="font-size:0.813rem"><span style="color:var(--color-success);font-weight:600">120</span></td>
+                        <td><span class="badge badge-success">Active</span></td>
+                        <td><div class="star-rating"><i class="fas fa-star star active"></i><i class="fas fa-star star active"></i><i class="fas fa-star star active"></i><i class="fas fa-star star active"></i><i class="fas fa-star star active"></i></div></td>
+                        <td><div class="table-action" style="justify-content:center"><a href="detail.html?id=2" data-tooltip="View"><i class="fas fa-eye"></i></a><a href="edit.html?id=2" data-tooltip="Edit"><i class="fas fa-edit"></i></a><button data-tooltip="Delete"><i class="fas fa-trash"></i></button></div></td>
+                      </tr>
+                      <tr>
+                        <td><input type="checkbox" class="select-item product-checkbox"></td>
+                        <td>
+                          <div style="display:flex;align-items:center;gap:0.75rem">
+                            <div class="product-image-placeholder" style="width:48px;height:48px;font-size:1rem;border-radius:var(--border-radius-md)"><i class="fas fa-tshirt"></i></div>
+                            <div style="font-weight:600;color:var(--color-text-primary);font-size:0.875rem">Classic Fit Cotton T-Shirt</div>
+                          </div>
+                        </td>
+                        <td style="font-size:0.813rem">CF-TS-001-WHT</td>
+                        <td><span class="badge badge-info">Clothing</span></td>
+                        <td style="font-weight:600">$29.99</td>
+                        <td style="font-size:0.813rem"><span style="color:var(--color-warning);font-weight:600">8</span></td>
+                        <td><span class="badge badge-success">Active</span></td>
+                        <td><div class="star-rating"><i class="fas fa-star star active"></i><i class="fas fa-star star active"></i><i class="fas fa-star star active"></i><i class="fas fa-star star active"></i><i class="fas fa-star star"></i></div></td>
+                        <td><div class="table-action" style="justify-content:center"><a href="detail.html?id=3" data-tooltip="View"><i class="fas fa-eye"></i></a><a href="edit.html?id=3" data-tooltip="Edit"><i class="fas fa-edit"></i></a><button data-tooltip="Delete"><i class="fas fa-trash"></i></button></div></td>
+                      </tr>
+                      <tr>
+                        <td><input type="checkbox" class="select-item product-checkbox"></td>
+                        <td>
+                          <div style="display:flex;align-items:center;gap:0.75rem">
+                            <div class="product-image-placeholder" style="width:48px;height:48px;font-size:1rem;border-radius:var(--border-radius-md)"><i class="fas fa-watch"></i></div>
+                            <div style="font-weight:600;color:var(--color-text-primary);font-size:0.875rem">Smart Watch Ultra 2</div>
+                          </div>
+                        </td>
+                        <td style="font-size:0.813rem">SW-ULTRA-2-TI</td>
+                        <td><span class="badge badge-primary">Electronics</span></td>
+                        <td style="font-weight:600">$599.99</td>
+                        <td style="font-size:0.813rem"><span style="color:var(--color-success);font-weight:600">32</span></td>
+                        <td><span class="badge badge-gray">Draft</span></td>
+                        <td><div class="star-rating"><i class="fas fa-star star active"></i><i class="fas fa-star star active"></i><i class="fas fa-star star active"></i><i class="fas fa-star star active"></i><i class="fas fa-star star active"></i></div></td>
+                        <td><div class="table-action" style="justify-content:center"><a href="detail.html?id=4" data-tooltip="View"><i class="fas fa-eye"></i></a><a href="edit.html?id=4" data-tooltip="Edit"><i class="fas fa-edit"></i></a><button data-tooltip="Delete"><i class="fas fa-trash"></i></button></div></td>
+                      </tr>
+                      <tr>
+                        <td><input type="checkbox" class="select-item product-checkbox"></td>
+                        <td>
+                          <div style="display:flex;align-items:center;gap:0.75rem">
+                            <div class="product-image-placeholder" style="width:48px;height:48px;font-size:1rem;border-radius:var(--border-radius-md)"><i class="fas fa-utensils"></i></div>
+                            <div style="font-weight:600;color:var(--color-text-primary);font-size:0.875rem">Organic Green Tea 50 Bags</div>
+                          </div>
+                        </td>
+                        <td style="font-size:0.813rem">OGT-50-CASE</td>
+                        <td><span class="badge badge-warning">Food & Drinks</span></td>
+                        <td style="font-weight:600">$18.99</td>
+                        <td style="font-size:0.813rem"><span style="color:var(--color-success);font-weight:600">250</span></td>
+                        <td><span class="badge badge-success">Active</span></td>
+                        <td><div class="star-rating"><i class="fas fa-star star active"></i><i class="fas fa-star star active"></i><i class="fas fa-star star active"></i><i class="fas fa-star star active"></i><i class="fas fa-star star"></i></div></td>
+                        <td><div class="table-action" style="justify-content:center"><a href="detail.html?id=5" data-tooltip="View"><i class="fas fa-eye"></i></a><a href="edit.html?id=5" data-tooltip="Edit"><i class="fas fa-edit"></i></a><button data-tooltip="Delete"><i class="fas fa-trash"></i></button></div></td>
+                      </tr>
+                      <tr>
+                        <td><input type="checkbox" class="select-item product-checkbox"></td>
+                        <td>
+                          <div style="display:flex;align-items:center;gap:0.75rem">
+                            <div class="product-image-placeholder" style="width:48px;height:48px;font-size:1rem;border-radius:var(--border-radius-md)"><i class="fas fa-shoe-prints"></i></div>
+                            <div style="font-weight:600;color:var(--color-text-primary);font-size:0.875rem">Running Sneakers Air Max</div>
+                          </div>
+                        </td>
+                        <td style="font-size:0.813rem">RS-AIRMAX-42</td>
+                        <td><span class="badge badge-info">Clothing</span></td>
+                        <td style="font-weight:600">$129.99</td>
+                        <td style="font-size:0.813rem"><span style="color:var(--color-warning);font-weight:600">12</span></td>
+                        <td><span class="badge badge-success">Active</span></td>
+                        <td><div class="star-rating"><i class="fas fa-star star active"></i><i class="fas fa-star star active"></i><i class="fas fa-star star active"></i><i class="fas fa-star star active"></i><i class="fas fa-star star active"></i></div></td>
+                        <td><div class="table-action" style="justify-content:center"><a href="detail.html?id=6" data-tooltip="View"><i class="fas fa-eye"></i></a><a href="edit.html?id=6" data-tooltip="Edit"><i class="fas fa-edit"></i></a><button data-tooltip="Delete"><i class="fas fa-trash"></i></button></div></td>
+                      </tr>
+                      <tr>
+                        <td><input type="checkbox" class="select-item product-checkbox"></td>
+                        <td>
+                          <div style="display:flex;align-items:center;gap:0.75rem">
+                            <div class="product-image-placeholder" style="width:48px;height:48px;font-size:1rem;border-radius:var(--border-radius-md)"><i class="fas fa-couch"></i></div>
+                            <div style="font-weight:600;color:var(--color-text-primary);font-size:0.875rem">Modern Fabric Sofa 3-Seater</div>
+                          </div>
+                        </td>
+                        <td style="font-size:0.813rem">MFS-3S-GRY</td>
+                        <td><span class="badge" style="background:var(--color-bg-tertiary);color:var(--color-text-secondary)">Home & Garden</span></td>
+                        <td style="font-weight:600">$899.99</td>
+                        <td style="font-size:0.813rem"><span style="color:var(--color-text-tertiary)">0</span></td>
+                        <td><span class="badge badge-warning">Archived</span></td>
+                        <td><div class="star-rating"><i class="fas fa-star star active"></i><i class="fas fa-star star active"></i><i class="fas fa-star star active"></i><i class="fas fa-star star active"></i><i class="fas fa-star star"></i></div></td>
+                        <td><div class="table-action" style="justify-content:center"><a href="detail.html?id=7" data-tooltip="View"><i class="fas fa-eye"></i></a><a href="edit.html?id=7" data-tooltip="Edit"><i class="fas fa-edit"></i></a><button data-tooltip="Delete"><i class="fas fa-trash"></i></button></div></td>
+                      </tr>
+                      <tr>
+                        <td><input type="checkbox" class="select-item product-checkbox"></td>
+                        <td>
+                          <div style="display:flex;align-items:center;gap:0.75rem">
+                            <div class="product-image-placeholder" style="width:48px;height:48px;font-size:1rem;border-radius:var(--border-radius-md)"><i class="fas fa-laptop"></i></div>
+                            <div style="font-weight:600;color:var(--color-text-primary);font-size:0.875rem">UltraBook Pro 16" M3</div>
+                          </div>
+                        </td>
+                        <td style="font-size:0.813rem">UBP-16-M3-512</td>
+                        <td><span class="badge badge-primary">Electronics</span></td>
+                        <td style="font-weight:600">$2,499.99</td>
+                        <td style="font-size:0.813rem"><span style="color:var(--color-success);font-weight:600">18</span></td>
+                        <td><span class="badge badge-success">Active</span></td>
+                        <td><div class="star-rating"><i class="fas fa-star star active"></i><i class="fas fa-star star active"></i><i class="fas fa-star star active"></i><i class="fas fa-star star active"></i><i class="fas fa-star star active"></i></div></td>
+                        <td><div class="table-action" style="justify-content:center"><a href="detail.html?id=8" data-tooltip="View"><i class="fas fa-eye"></i></a><a href="edit.html?id=8" data-tooltip="Edit"><i class="fas fa-edit"></i></a><button data-tooltip="Delete"><i class="fas fa-trash"></i></button></div></td>
+                      </tr>
+                      <tr>
+                        <td><input type="checkbox" class="select-item product-checkbox"></td>
+                        <td>
+                          <div style="display:flex;align-items:center;gap:0.75rem">
+                            <div class="product-image-placeholder" style="width:48px;height:48px;font-size:1rem;border-radius:var(--border-radius-md)"><i class="fas fa-apple-alt"></i></div>
+                            <div style="font-weight:600;color:var(--color-text-primary);font-size:0.875rem">Organic Honey 500g Jar</div>
+                          </div>
+                        </td>
+                        <td style="font-size:0.813rem">OH-500-NAT</td>
+                        <td><span class="badge badge-warning">Food & Drinks</span></td>
+                        <td style="font-weight:600">$14.99</td>
+                        <td style="font-size:0.813rem"><span style="color:var(--color-success);font-weight:600">430</span></td>
+                        <td><span class="badge badge-success">Active</span></td>
+                        <td><div class="star-rating"><i class="fas fa-star star active"></i><i class="fas fa-star star active"></i><i class="fas fa-star star active"></i><i class="fas fa-star star active"></i><i class="fas fa-star star"></i></div></td>
+                        <td><div class="table-action" style="justify-content:center"><a href="detail.html?id=9" data-tooltip="View"><i class="fas fa-eye"></i></a><a href="edit.html?id=9" data-tooltip="Edit"><i class="fas fa-edit"></i></a><button data-tooltip="Delete"><i class="fas fa-trash"></i></button></div></td>
+                      </tr>
+                      <tr>
+                        <td><input type="checkbox" class="select-item product-checkbox"></td>
+                        <td>
+                          <div style="display:flex;align-items:center;gap:0.75rem">
+                            <div class="product-image-placeholder" style="width:48px;height:48px;font-size:1rem;border-radius:var(--border-radius-md)"><i class="fas fa-chair"></i></div>
+                            <div style="font-weight:600;color:var(--color-text-primary);font-size:0.875rem">Ergonomic Office Chair Pro</div>
+                          </div>
+                        </td>
+                        <td style="font-size:0.813rem">EOC-PRO-BLK</td>
+                        <td><span class="badge" style="background:var(--color-bg-tertiary);color:var(--color-text-secondary)">Home & Garden</span></td>
+                        <td style="font-weight:600">$449.99</td>
+                        <td style="font-size:0.813rem"><span style="color:var(--color-warning);font-weight:600">5</span></td>
+                        <td><span class="badge badge-gray">Draft</span></td>
+                        <td><div class="star-rating"><i class="fas fa-star star active"></i><i class="fas fa-star star active"></i><i class="fas fa-star star active"></i><i class="fas fa-star star active"></i><i class="fas fa-star star"></i></div></td>
+                        <td><div class="table-action" style="justify-content:center"><a href="detail.html?id=10" data-tooltip="View"><i class="fas fa-eye"></i></a><a href="edit.html?id=10" data-tooltip="Edit"><i class="fas fa-edit"></i></a><button data-tooltip="Delete"><i class="fas fa-trash"></i></button></div></td>
+                      </tr>
+                      <tr>
+                        <td><input type="checkbox" class="select-item product-checkbox"></td>
+                        <td>
+                          <div style="display:flex;align-items:center;gap:0.75rem">
+                            <div class="product-image-placeholder" style="width:48px;height:48px;font-size:1rem;border-radius:var(--border-radius-md)"><i class="fas fa-dumbbell"></i></div>
+                            <div style="font-weight:600;color:var(--color-text-primary);font-size:0.875rem">Adjustable Dumbbell Set 25kg</div>
+                          </div>
+                        </td>
+                        <td style="font-size:0.813rem">AD-25KG-PRO</td>
+                        <td><span class="badge badge-info">Sports</span></td>
+                        <td style="font-weight:600">$199.99</td>
+                        <td style="font-size:0.813rem"><span style="color:var(--color-success);font-weight:600">67</span></td>
+                        <td><span class="badge badge-success">Active</span></td>
+                        <td><div class="star-rating"><i class="fas fa-star star active"></i><i class="fas fa-star star active"></i><i class="fas fa-star star active"></i><i class="fas fa-star star active"></i><i class="fas fa-star star active"></i></div></td>
+                        <td><div class="table-action" style="justify-content:center"><a href="detail.html?id=11" data-tooltip="View"><i class="fas fa-eye"></i></a><a href="edit.html?id=11" data-tooltip="Edit"><i class="fas fa-edit"></i></a><button data-tooltip="Delete"><i class="fas fa-trash"></i></button></div></td>
+                      </tr>
+                      <tr>
+                        <td><input type="checkbox" class="select-item product-checkbox"></td>
+                        <td>
+                          <div style="display:flex;align-items:center;gap:0.75rem">
+                            <div class="product-image-placeholder" style="width:48px;height:48px;font-size:1rem;border-radius:var(--border-radius-md)"><i class="fas fa-bicycle"></i></div>
+                            <div style="font-weight:600;color:var(--color-text-primary);font-size:0.875rem">Mountain Bike X-Trail 29"</div>
+                          </div>
+                        </td>
+                        <td style="font-size:0.813rem">MTB-X29-DISC</td>
+                        <td><span class="badge badge-info">Sports</span></td>
+                        <td style="font-weight:600">$1,299.99</td>
+                        <td style="font-size:0.813rem"><span style="color:var(--color-warning);font-weight:600">7</span></td>
+                        <td><span class="badge badge-success">Active</span></td>
+                        <td><div class="star-rating"><i class="fas fa-star star active"></i><i class="fas fa-star star active"></i><i class="fas fa-star star active"></i><i class="fas fa-star star active"></i><i class="fas fa-star star"></i></div></td>
+                        <td><div class="table-action" style="justify-content:center"><a href="detail.html?id=12" data-tooltip="View"><i class="fas fa-eye"></i></a><a href="edit.html?id=12" data-tooltip="Edit"><i class="fas fa-edit"></i></a><button data-tooltip="Delete"><i class="fas fa-trash"></i></button></div></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Pagination -->
+            <div class="card-footer" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;padding:0.875rem 1.5rem">
+              <div style="font-size:0.813rem;color:var(--color-text-tertiary)">Showing 1–12 of 1,284 products</div>
+              <div class="pagination">
+                <button class="page-item disabled"><i class="fas fa-chevron-left"></i></button>
+                <button class="page-item active">1</button>
+                <button class="page-item">2</button>
+                <button class="page-item">3</button>
+                <span style="padding:0 0.25rem;color:var(--color-text-tertiary)">…</span>
+                <button class="page-item">107</button>
+                <button class="page-item"><i class="fas fa-chevron-right"></i></button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <span>&copy; 2026 PanelPro. All rights reserved.</span>
+        <span style="display:flex;gap:1rem">
+          <a href="#" style="color:inherit;text-decoration:none">Privacy</a>
+          <a href="#" style="color:inherit;text-decoration:none">Terms</a>
+          <a href="#" style="color:inherit;text-decoration:none">Support</a>
+        </span>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="modal-overlay" id="searchModal">
+    <div class="modal-content" style="max-width:600px">
+      <div class="modal-header">
+        <span class="modal-title">Search</span>
+        <button class="modal-close" data-modal-close>&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group" style="margin-bottom:1rem">
+          <div style="position:relative">
+            <i class="fas fa-search" style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--color-text-tertiary)"></i>
+            <input type="text" class="form-input" placeholder="Search products, orders, categories…" style="padding-left:2.5rem" autofocus>
+          </div>
+        </div>
+        <div style="font-size:0.75rem;color:var(--color-text-tertiary);font-weight:600;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.75rem">Quick Links</div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem">
+          <a href="create.html" style="padding:0.375rem 0.75rem;border-radius:var(--border-radius-md);background:var(--color-bg-tertiary);font-size:0.813rem;color:var(--color-text-secondary);text-decoration:none"><i class="fas fa-plus" style="margin-right:6px"></i>Add Product</a>
+          <a href="categories.html" style="padding:0.375rem 0.75rem;border-radius:var(--border-radius-md);background:var(--color-bg-tertiary);font-size:0.813rem;color:var(--color-text-secondary);text-decoration:none"><i class="fas fa-folder" style="margin-right:6px"></i>Categories</a>
+          <a href="brands.html" style="padding:0.375rem 0.75rem;border-radius:var(--border-radius-md);background:var(--color-bg-tertiary);font-size:0.813rem;color:var(--color-text-secondary);text-decoration:none"><i class="fas fa-tag" style="margin-right:6px"></i>Brands</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    $(document).ready(function() {
+      // Grid/List view toggle
+      $('#gridViewBtn').on('click', function() {
+        $('#productsGrid').show();
+        $('#productsList').hide();
+        $('.view-btn').removeClass('active');
+        $(this).addClass('active');
+      });
+      $('#listViewBtn').on('click', function() {
+        $('#productsGrid').hide();
+        $('#productsList').show();
+        $('.view-btn').removeClass('active');
+        $(this).addClass('active');
+      });
+    });
+  </script>
+
+</body>
+</html>

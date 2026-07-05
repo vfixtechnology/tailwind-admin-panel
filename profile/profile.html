@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Profile - Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<div id="loading-overlay">
+  <div class="loader"></div>
+</div>
+
+<div class="layout">
+
+  <!-- Sidebar -->
+          <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo"><i class="fas fa-chart-pie"></i></div>
+        <span class="brand-text">PanelPro</span>
+      </div>
+
+      <div class="sidebar-search">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" id="sidebarSearch" placeholder="Search menu…" autocomplete="off">
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-label">Main</div>
+        <a class="nav-item has-sub" href="#">
+  <span class="nav-icon"><i class="fas fa-th-large"></i></span>
+  <span class="nav-text">Dashboard</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../index.html"><span class="nav-text">Dashboard V1</span></a>
+  <a class="nav-item" href="../dashboard-2.html"><span class="nav-text">Dashboard V2</span></a>
+  <a class="nav-item" href="../dashboard-3.html"><span class="nav-text">Dashboard V3</span></a>
+</div>
+
+
+        <div class="nav-label">Apps</div>
+        <a class="nav-item" href="../calendar/calendar.html">
+  <span class="nav-icon"><i class="fas fa-calendar-alt"></i></span>
+  <span class="nav-text">Calendar</span>
+</a>
+
+        <a class="nav-item" href="../email/inbox.html">
+  <span class="nav-icon"><i class="fas fa-inbox"></i></span>
+  <span class="nav-text">Inbox</span>
+  <span class="nav-badge">12</span>
+</a>
+
+        <a class="nav-item" href="../chat/chat.html">
+  <span class="nav-icon"><i class="fas fa-comments"></i></span>
+  <span class="nav-text">Chat</span>
+</a>
+
+        <a class="nav-item" href="../kanban/kanban.html">
+  <span class="nav-icon"><i class="fas fa-columns"></i></span>
+  <span class="nav-text">Kanban</span>
+</a>
+
+        <a class="nav-item" href="../tasks/tasks.html">
+  <span class="nav-icon"><i class="fas fa-tasks"></i></span>
+  <span class="nav-text">Tasks</span>
+</a>
+
+        <a class="nav-item" href="../notes/notes.html">
+  <span class="nav-icon"><i class="fas fa-sticky-note"></i></span>
+  <span class="nav-text">Notes</span>
+</a>
+
+        <a class="nav-item" href="../file-manager/file-manager.html">
+  <span class="nav-icon"><i class="fas fa-folder"></i></span>
+  <span class="nav-text">File Manager</span>
+</a>
+
+
+        <div class="nav-label">Management</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-users"></i></span>
+  <span class="nav-text">Users</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../users/list.html"><span class="nav-text">User List</span></a>
+  <a class="nav-item" href="../users/detail.html"><span class="nav-text">User Detail</span></a>
+  <a class="nav-item" href="../users/create.html"><span class="nav-text">Create User</span></a>
+  <a class="nav-item" href="../users/edit.html"><span class="nav-text">Edit User</span></a>
+  <a class="nav-item" href="../users/roles.html"><span class="nav-text">Roles</span></a>
+  <a class="nav-item" href="../users/permissions.html"><span class="nav-text">Permissions</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-box"></i></span>
+  <span class="nav-text">Products</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../products/list.html"><span class="nav-text">Product List</span></a>
+  <a class="nav-item" href="../products/detail.html"><span class="nav-text">Product Detail</span></a>
+  <a class="nav-item" href="../products/create.html"><span class="nav-text">Create Product</span></a>
+  <a class="nav-item" href="../products/edit.html"><span class="nav-text">Edit Product</span></a>
+  <a class="nav-item" href="../products/categories.html"><span class="nav-text">Categories</span></a>
+  <a class="nav-item" href="../products/brands.html"><span class="nav-text">Brands</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-shopping-cart"></i></span>
+  <span class="nav-text">Orders</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../orders/orders.html"><span class="nav-text">Orders List</span></a>
+  <a class="nav-item" href="../orders/detail.html"><span class="nav-text">Order Detail</span></a>
+  <a class="nav-item" href="../orders/invoice.html"><span class="nav-text">Invoice</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-address-book"></i></span>
+  <span class="nav-text">Customers</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../customers/list.html"><span class="nav-text">Customer List</span></a>
+  <a class="nav-item" href="../customers/detail.html"><span class="nav-text">Customer Detail</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-newspaper"></i></span>
+  <span class="nav-text">Posts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../posts/posts.html"><span class="nav-text">All Posts</span></a>
+  <a class="nav-item" href="../posts/create.html"><span class="nav-text">Create Post</span></a>
+  <a class="nav-item" href="../posts/edit.html"><span class="nav-text">Edit Post</span></a>
+  <a class="nav-item" href="../posts/detail.html"><span class="nav-text">Post Detail</span></a>
+  <a class="nav-item" href="../posts/categories.html"><span class="nav-text">Categories</span></a>
+  <a class="nav-item" href="../posts/tags.html"><span class="nav-text">Tags</span></a>
+</div>
+
+
+        <div class="nav-label">Profile</div>
+        <a class="nav-item has-sub active" href="../#">
+  <span class="nav-icon"><i class="fas fa-id-card"></i></span>
+  <span class="nav-text">Profile</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav open">
+  <a class="nav-item active" href="../profile/profile.html"><span class="nav-text">Profile</span></a>
+  <a class="nav-item" href="../profile/edit.html"><span class="nav-text">Edit Profile</span></a>
+  <a class="nav-item" href="../profile/security.html"><span class="nav-text">Security</span></a>
+  <a class="nav-item" href="../profile/privacy.html"><span class="nav-text">Privacy</span></a>
+  <a class="nav-item" href="../profile/notifications.html"><span class="nav-text">Notifications</span></a>
+  <a class="nav-item" href="../profile/sessions.html"><span class="nav-text">Sessions</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-cog"></i></span>
+  <span class="nav-text">Settings</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../settings/settings.html"><span class="nav-text">General</span></a>
+  <a class="nav-item" href="../settings/api-tokens.html"><span class="nav-text">API Tokens</span></a>
+  <a class="nav-item" href="../settings/two-factor.html"><span class="nav-text">Two Factor</span></a>
+</div>
+
+
+        <div class="nav-label">UI Kit</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-puzzle-piece"></i></span>
+  <span class="nav-text">Components</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../components/buttons.html"><span class="nav-text">Buttons</span></a>
+  <a class="nav-item" href="../components/cards.html"><span class="nav-text">Cards</span></a>
+  <a class="nav-item" href="../components/alerts.html"><span class="nav-text">Alerts</span></a>
+  <a class="nav-item" href="../components/modals.html"><span class="nav-text">Modals</span></a>
+  <a class="nav-item" href="../components/tabs.html"><span class="nav-text">Tabs</span></a>
+  <a class="nav-item" href="../components/timeline.html"><span class="nav-text">Timeline</span></a>
+  <a class="nav-item" href="../components/pagination.html"><span class="nav-text">Pagination</span></a>
+  <a class="nav-item" href="../components/skeletons.html"><span class="nav-text">Skeletons</span></a>
+  <a class="nav-item" href="../components/empty-states.html"><span class="nav-text">Empty States</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-wpforms"></i></span>
+  <span class="nav-text">Forms</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../forms/basic.html"><span class="nav-text">Basic</span></a>
+  <a class="nav-item" href="../forms/validation.html"><span class="nav-text">Validation</span></a>
+  <a class="nav-item" href="../forms/wizard.html"><span class="nav-text">Wizard</span></a>
+  <a class="nav-item" href="../forms/editors.html"><span class="nav-text">Editors</span></a>
+  <a class="nav-item" href="../forms/upload.html"><span class="nav-text">Upload</span></a>
+  <a class="nav-item" href="../forms/pickers.html"><span class="nav-text">Pickers</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-table"></i></span>
+  <span class="nav-text">Tables</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../tables/basic.html"><span class="nav-text">Basic</span></a>
+  <a class="nav-item" href="../tables/datatables.html"><span class="nav-text">DataTables</span></a>
+  <a class="nav-item" href="../tables/gridjs.html"><span class="nav-text">Grid.js</span></a>
+  <a class="nav-item" href="../tables/tabulator.html"><span class="nav-text">Tabulator</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-chart-pie"></i></span>
+  <span class="nav-text">Charts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../charts/apexcharts.html"><span class="nav-text">ApexCharts</span></a>
+  <a class="nav-item" href="../charts/chartjs.html"><span class="nav-text">Chart.js</span></a>
+  <a class="nav-item" href="../charts/echarts.html"><span class="nav-text">ECharts</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-window-maximize"></i></span>
+  <span class="nav-text">Layouts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../layouts/horizontal.html"><span class="nav-text">Horizontal</span></a>
+  <a class="nav-item" href="../layouts/mini-sidebar.html"><span class="nav-text">Mini Sidebar</span></a>
+  <a class="nav-item" href="../layouts/boxed.html"><span class="nav-text">Boxed</span></a>
+  <a class="nav-item" href="../layouts/rtl.html"><span class="nav-text">RTL</span></a>
+</div>
+
+
+        <div class="nav-label">System</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-lock"></i></span>
+  <span class="nav-text">Auth</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../auth/login.html"><span class="nav-text">Login</span></a>
+  <a class="nav-item" href="../auth/register.html"><span class="nav-text">Register</span></a>
+  <a class="nav-item" href="../auth/forgot-password.html"><span class="nav-text">Forgot Password</span></a>
+  <a class="nav-item" href="../auth/reset-password.html"><span class="nav-text">Reset Password</span></a>
+  <a class="nav-item" href="../auth/two-factor.html"><span class="nav-text">Two Factor</span></a>
+  <a class="nav-item" href="../auth/lock-screen.html"><span class="nav-text">Lock Screen</span></a>
+  <a class="nav-item" href="../auth/otp-verification.html"><span class="nav-text">OTP Verify</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-exclamation-triangle"></i></span>
+  <span class="nav-text">Errors</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../errors/401.html"><span class="nav-text">401</span></a>
+  <a class="nav-item" href="../errors/403.html"><span class="nav-text">403</span></a>
+  <a class="nav-item" href="../errors/404.html"><span class="nav-text">404</span></a>
+  <a class="nav-item" href="../errors/500.html"><span class="nav-text">500</span></a>
+  <a class="nav-item" href="../errors/503.html"><span class="nav-text">503</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-ellipsis-h"></i></span>
+  <span class="nav-text">Extras</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../extras/pricing.html"><span class="nav-text">Pricing</span></a>
+  <a class="nav-item" href="../extras/faq.html"><span class="nav-text">FAQ</span></a>
+  <a class="nav-item" href="../extras/help-center.html"><span class="nav-text">Help Center</span></a>
+  <a class="nav-item" href="../extras/coming-soon.html"><span class="nav-text">Coming Soon</span></a>
+  <a class="nav-item" href="../extras/maintenance.html"><span class="nav-text">Maintenance</span></a>
+</div>
+
+      </nav>
+    </aside>
+
+  <!-- Main Content -->
+  <div class="main-content">
+
+    <!-- Navbar -->
+    <header class="navbar">
+      <button class="sidebar-toggle"><i class="fas fa-bars"></i></button>
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Search anything...">
+      </div>
+      <div class="nav-actions">
+        <button title="Toggle Dark Mode" class="dark-mode-toggle"><i class="fas fa-moon"></i></button>
+        <button title="Notifications" class="dropdown-btn">
+          <i class="fas fa-bell"></i>
+          <span class="notification-dot"></span>
+        </button>
+        <button title="Fullscreen" onclick="document.documentElement.requestFullscreen?.()"><i class="fas fa-expand"></i></button>
+        <div class="dropdown">
+          <button class="user-dropdown-btn dropdown-btn">
+            <img src="https://ui-avatars.com/api/?name=Alex+Morgan&background=6366f1&color=fff&size=64" alt="Avatar">
+            <span class="user-name">Alex</span>
+            <i class="fas fa-chevron-down" style="font-size:12px;color:var(--text-muted)"></i>
+          </button>
+          <div class="dropdown-menu">
+            <a href="../profile/profile.html"><i class="fas fa-user"></i> My Profile</a>
+            <a href="../profile/edit.html"><i class="fas fa-edit"></i> Edit Profile</a>
+            <div class="divider"></div>
+            <a href="../settings/settings.html"><i class="fas fa-cog"></i> Settings</a>
+            <a href="#"><i class="fas fa-sign-out-alt"></i> Sign Out</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="#">Home</a> <i class="fas fa-chevron-right" style="font-size:10px;margin:0 8px;opacity:0.5"></i>
+      <a href="#">Profile</a> <i class="fas fa-chevron-right" style="font-size:10px;margin:0 8px;opacity:0.5"></i>
+      <span>User Profile</span>
+    </div>
+
+    <!-- Page Content -->
+    <div class="page-content">
+
+      <!-- Profile Header -->
+      <div class="card" style="overflow:visible">
+        <div class="cover-image"></div>
+        <div class="avatar-on-cover">
+          <img src="https://ui-avatars.com/api/?name=Alex+Morgan&background=6366f1&color=fff&size=240" class="avatar avatar-xl" alt="Avatar">
+          <div style="flex:1;padding-top:60px">
+            <h2 class="section-title" style="margin-bottom:2px">Alex Morgan</h2>
+            <p style="color:var(--text-secondary);font-size:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+              <span><i class="fas fa-shield-alt" style="color:var(--primary);width:16px"></i> Administrator</span>
+              <span><i class="fas fa-map-marker-alt" style="color:var(--primary);width:16px"></i> San Francisco, CA</span>
+              <span><i class="far fa-calendar-alt" style="color:var(--primary);width:16px"></i> Member since Jan 2022</span>
+            </p>
+          </div>
+          <div style="padding-top:60px;display:flex;gap:8px">
+            <button class="btn btn-primary btn-sm" onclick="showToast('Profile link copied!','success')"><i class="fas fa-share-alt"></i> Share</button>
+            <a href="edit.html" class="btn btn-secondary btn-sm"><i class="fas fa-edit"></i> Edit</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid-3" style="margin-top:24px">
+        <div class="stat-card"><div class="stat-value">486</div><div class="stat-label">Posts</div></div>
+        <div class="stat-card"><div class="stat-value">12.4k</div><div class="stat-label">Followers</div></div>
+        <div class="stat-card"><div class="stat-value">890</div><div class="stat-label">Following</div></div>
+      </div>
+
+      <!-- Tabs Card -->
+      <div class="card" style="margin-top:24px">
+        <div class="tabs">
+          <button class="tab active" data-tab="about"><i class="fas fa-info-circle"></i> About</button>
+          <button class="tab" data-tab="activity"><i class="fas fa-bolt"></i> Activity</button>
+          <button class="tab" data-tab="projects"><i class="fas fa-folder"></i> Projects</button>
+          <button class="tab" data-tab="friends"><i class="fas fa-user-friends"></i> Friends</button>
+        </div>
+
+        <!-- About Tab -->
+        <div class="tab-content" data-tab="about" style="padding:24px">
+          <div class="section-title" style="font-size:16px;margin-bottom:4px">About</div>
+          <p style="color:var(--text-secondary);font-size:14px;line-height:1.7;margin-bottom:24px">
+            Senior full-stack developer passionate about building beautiful, scalable web applications.
+            Currently leading the engineering team at TechCorp. Open source contributor and tech speaker.
+          </p>
+          <div class="section-title" style="font-size:16px;margin-bottom:16px">Personal Details</div>
+          <div class="grid-2">
+            <div><label style="font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px">Full Name</label><p style="font-weight:500;margin-top:2px">Alex Morgan</p></div>
+            <div><label style="font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px">Email</label><p style="font-weight:500;margin-top:2px">alex@example.com</p></div>
+            <div><label style="font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px">Phone</label><p style="font-weight:500;margin-top:2px">+1 (555) 123-4567</p></div>
+            <div><label style="font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px">Location</label><p style="font-weight:500;margin-top:2px">San Francisco, CA</p></div>
+            <div><label style="font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px">Department</label><p style="font-weight:500;margin-top:2px">Engineering</p></div>
+            <div><label style="font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px">Member Since</label><p style="font-weight:500;margin-top:2px">January 15, 2022</p></div>
+          </div>
+          <div class="section-title" style="font-size:16px;margin:24px 0 12px">Social Links</div>
+          <div style="display:flex;gap:12px">
+            <a href="#" style="width:40px;height:40px;border-radius:50%;background:rgba(99,102,241,0.1);color:var(--primary);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:var(--transition)" title="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" style="width:40px;height:40px;border-radius:50%;background:rgba(99,102,241,0.1);color:var(--primary);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:var(--transition)" title="GitHub"><i class="fab fa-github"></i></a>
+            <a href="#" style="width:40px;height:40px;border-radius:50%;background:rgba(99,102,241,0.1);color:var(--primary);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:var(--transition)" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" style="width:40px;height:40px;border-radius:50%;background:rgba(99,102,241,0.1);color:var(--primary);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:var(--transition)" title="Website"><i class="fas fa-globe"></i></a>
+          </div>
+        </div>
+
+        <!-- Activity Tab -->
+        <div class="tab-content hidden" data-tab="activity" style="padding:24px">
+          <div class="section-title" style="font-size:16px;margin-bottom:16px">Recent Activity</div>
+          <div class="activity-item">
+            <div class="activity-icon" style="background:rgba(99,102,241,0.1);color:var(--primary)"><i class="fas fa-code-branch"></i></div>
+            <div class="activity-content">
+              <p><strong>Pushed 3 commits</strong> to <strong>main</strong> in <strong>project-dashboard</strong></p>
+              <div class="activity-time"><i class="far fa-clock"></i> 12 minutes ago</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon" style="background:rgba(34,197,94,0.1);color:#16a34a"><i class="fas fa-check-circle"></i></div>
+            <div class="activity-content">
+              <p>Completed task <strong>"Implement user authentication"</strong></p>
+              <div class="activity-time"><i class="far fa-clock"></i> 2 hours ago</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon" style="background:rgba(245,158,11,0.1);color:#d97706"><i class="fas fa-star"></i></div>
+            <div class="activity-content">
+              <p>Received <strong>5 stars</strong> on pull request <strong>#342</strong></p>
+              <div class="activity-time"><i class="far fa-clock"></i> Yesterday at 4:32 PM</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon" style="background:rgba(239,68,68,0.1);color:#dc2626"><i class="fas fa-exclamation-circle"></i></div>
+            <div class="activity-content">
+              <p>Fixed critical bug in <strong>payment-service</strong></p>
+              <div class="activity-time"><i class="far fa-clock"></i> Yesterday at 11:15 AM</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon" style="background:rgba(99,102,241,0.1);color:var(--primary)"><i class="fas fa-user-plus"></i></div>
+            <div class="activity-content">
+              <p><strong>Sarah Chen</strong> started following you</p>
+              <div class="activity-time"><i class="far fa-clock"></i> 2 days ago</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon" style="background:rgba(34,197,94,0.1);color:#16a34a"><i class="fas fa-comment"></i></div>
+            <div class="activity-content">
+              <p>Commented on <strong>"Design System v2"</strong> pull request</p>
+              <div class="activity-time"><i class="far fa-clock"></i> 3 days ago</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Projects Tab -->
+        <div class="tab-content hidden" data-tab="projects" style="padding:24px">
+          <div class="section-title" style="font-size:16px;margin-bottom:16px">Projects</div>
+          <div class="grid-2">
+            <div class="card" style="box-shadow:none;border:1px solid var(--border-color)">
+              <div class="card-body">
+                <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+                  <div style="width:44px;height:44px;border-radius:var(--radius-xs);background:linear-gradient(135deg,#6366f1,#a855f7);display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px"><i class="fas fa-chart-bar"></i></div>
+                  <div>
+                    <h4 style="font-weight:600;font-size:14px">Dashboard Pro</h4>
+                    <p style="font-size:12px;color:var(--text-muted)">Updated 2 days ago</p>
+                  </div>
+                  <span class="badge badge-success" style="margin-left:auto">Active</span>
+                </div>
+                <p style="font-size:13px;color:var(--text-secondary);line-height:1.6">Advanced analytics dashboard with real-time data visualization and reporting.</p>
+              </div>
+            </div>
+            <div class="card" style="box-shadow:none;border:1px solid var(--border-color)">
+              <div class="card-body">
+                <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+                  <div style="width:44px;height:44px;border-radius:var(--radius-xs);background:linear-gradient(135deg,#22c55e,#16a34a);display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px"><i class="fas fa-shopping-cart"></i></div>
+                  <div>
+                    <h4 style="font-weight:600;font-size:14px">E-Commerce API</h4>
+                    <p style="font-size:12px;color:var(--text-muted)">Updated 5 days ago</p>
+                  </div>
+                  <span class="badge badge-primary" style="margin-left:auto">In Dev</span>
+                </div>
+                <p style="font-size:13px;color:var(--text-secondary);line-height:1.6">RESTful API service for product management, orders, and payment processing.</p>
+              </div>
+            </div>
+            <div class="card" style="box-shadow:none;border:1px solid var(--border-color)">
+              <div class="card-body">
+                <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+                  <div style="width:44px;height:44px;border-radius:var(--radius-xs);background:linear-gradient(135deg,#f59e0b,#d97706);display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px"><i class="fas fa-mobile-alt"></i></div>
+                  <div>
+                    <h4 style="font-weight:600;font-size:14px">Mobile App v2</h4>
+                    <p style="font-size:12px;color:var(--text-muted)">Updated 1 week ago</p>
+                  </div>
+                  <span class="badge badge-warning" style="margin-left:auto">Review</span>
+                </div>
+                <p style="font-size:13px;color:var(--text-secondary);line-height:1.6">Cross-platform mobile application built with React Native and Node.js.</p>
+              </div>
+            </div>
+            <div class="card" style="box-shadow:none;border:1px solid var(--border-color)">
+              <div class="card-body">
+                <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+                  <div style="width:44px;height:44px;border-radius:var(--radius-xs);background:linear-gradient(135deg,#ec4899,#db2777);display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px"><i class="fas fa-robot"></i></div>
+                  <div>
+                    <h4 style="font-weight:600;font-size:14px">AI Chatbot</h4>
+                    <p style="font-size:12px;color:var(--text-muted)">Updated 2 weeks ago</p>
+                  </div>
+                  <span class="badge badge-success" style="margin-left:auto">Active</span>
+                </div>
+                <p style="font-size:13px;color:var(--text-secondary);line-height:1.6">Intelligent customer support chatbot powered by GPT with context awareness.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Friends Tab -->
+        <div class="tab-content hidden" data-tab="friends" style="padding:24px">
+          <div class="section-title" style="font-size:16px;margin-bottom:16px">Friends (12)</div>
+          <div class="grid-3">
+            <div class="card" style="box-shadow:none;border:1px solid var(--border-color);text-align:center;padding:20px">
+              <img src="https://ui-avatars.com/api/?name=Sarah+Chen&background=22c55e&color=fff&size=96" class="avatar avatar-lg" style="margin:0 auto 12px">
+              <h4 style="font-weight:600;font-size:14px">Sarah Chen</h4>
+              <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px">Product Designer</p>
+              <button class="btn btn-primary btn-sm" style="width:100%"><i class="fas fa-user-check"></i> Following</button>
+            </div>
+            <div class="card" style="box-shadow:none;border:1px solid var(--border-color);text-align:center;padding:20px">
+              <img src="https://ui-avatars.com/api/?name=Mike+Johnson&background=f59e0b&color=fff&size=96" class="avatar avatar-lg" style="margin:0 auto 12px">
+              <h4 style="font-weight:600;font-size:14px">Mike Johnson</h4>
+              <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px">Backend Developer</p>
+              <button class="btn btn-primary btn-sm" style="width:100%"><i class="fas fa-user-check"></i> Following</button>
+            </div>
+            <div class="card" style="box-shadow:none;border:1px solid var(--border-color);text-align:center;padding:20px">
+              <img src="https://ui-avatars.com/api/?name=Emily+Davis&background=ec4899&color=fff&size=96" class="avatar avatar-lg" style="margin:0 auto 12px">
+              <h4 style="font-weight:600;font-size:14px">Emily Davis</h4>
+              <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px">UX Researcher</p>
+              <button class="btn btn-secondary btn-sm" style="width:100%"><i class="fas fa-user-plus"></i> Follow</button>
+            </div>
+            <div class="card" style="box-shadow:none;border:1px solid var(--border-color);text-align:center;padding:20px">
+              <img src="https://ui-avatars.com/api/?name=James+Wilson&background=6366f1&color=fff&size=96" class="avatar avatar-lg" style="margin:0 auto 12px">
+              <h4 style="font-weight:600;font-size:14px">James Wilson</h4>
+              <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px">DevOps Engineer</p>
+              <button class="btn btn-primary btn-sm" style="width:100%"><i class="fas fa-user-check"></i> Following</button>
+            </div>
+            <div class="card" style="box-shadow:none;border:1px solid var(--border-color);text-align:center;padding:20px">
+              <img src="https://ui-avatars.com/api/?name=Lisa+Brown&background=22c55e&color=fff&size=96" class="avatar avatar-lg" style="margin:0 auto 12px">
+              <h4 style="font-weight:600;font-size:14px">Lisa Brown</h4>
+              <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px">Frontend Lead</p>
+              <button class="btn btn-secondary btn-sm" style="width:100%"><i class="fas fa-user-plus"></i> Follow</button>
+            </div>
+            <div class="card" style="box-shadow:none;border:1px solid var(--border-color);text-align:center;padding:20px">
+              <img src="https://ui-avatars.com/api/?name=David+Lee&background=f59e0b&color=fff&size=96" class="avatar avatar-lg" style="margin:0 auto 12px">
+              <h4 style="font-weight:600;font-size:14px">David Lee</h4>
+              <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px">Data Scientist</p>
+              <button class="btn btn-primary btn-sm" style="width:100%"><i class="fas fa-user-check"></i> Following</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      &copy; 2026 AdminPanel. All rights reserved. Made with <i class="fas fa-heart" style="color:#ef4444"></i>
+    </footer>
+
+  </div>
+
+</div>
+
+<button id="scroll-top" title="Scroll to top"><i class="fas fa-arrow-up"></i></button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders — PanelPro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/app.js"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+</head>
+<body>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay">
+    <div style="text-align:center">
+      <div class="loading-spinner"></div>
+      <div class="loading-text">Loading PanelPro…</div>
+    </div>
+  </div>
+
+  <!-- App Wrapper -->
+  <div class="app-wrapper">
+
+    <!-- ===================== SIDEBAR ===================== -->
+            <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo"><i class="fas fa-chart-pie"></i></div>
+        <span class="brand-text">PanelPro</span>
+      </div>
+
+      <div class="sidebar-search">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" id="sidebarSearch" placeholder="Search menu…" autocomplete="off">
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-label">Main</div>
+        <a class="nav-item has-sub" href="#">
+  <span class="nav-icon"><i class="fas fa-th-large"></i></span>
+  <span class="nav-text">Dashboard</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../index.html"><span class="nav-text">Dashboard V1</span></a>
+  <a class="nav-item" href="../dashboard-2.html"><span class="nav-text">Dashboard V2</span></a>
+  <a class="nav-item" href="../dashboard-3.html"><span class="nav-text">Dashboard V3</span></a>
+</div>
+
+
+        <div class="nav-label">Apps</div>
+        <a class="nav-item" href="../calendar/calendar.html">
+  <span class="nav-icon"><i class="fas fa-calendar-alt"></i></span>
+  <span class="nav-text">Calendar</span>
+</a>
+
+        <a class="nav-item" href="../email/inbox.html">
+  <span class="nav-icon"><i class="fas fa-inbox"></i></span>
+  <span class="nav-text">Inbox</span>
+  <span class="nav-badge">12</span>
+</a>
+
+        <a class="nav-item" href="../chat/chat.html">
+  <span class="nav-icon"><i class="fas fa-comments"></i></span>
+  <span class="nav-text">Chat</span>
+</a>
+
+        <a class="nav-item" href="../kanban/kanban.html">
+  <span class="nav-icon"><i class="fas fa-columns"></i></span>
+  <span class="nav-text">Kanban</span>
+</a>
+
+        <a class="nav-item" href="../tasks/tasks.html">
+  <span class="nav-icon"><i class="fas fa-tasks"></i></span>
+  <span class="nav-text">Tasks</span>
+</a>
+
+        <a class="nav-item" href="../notes/notes.html">
+  <span class="nav-icon"><i class="fas fa-sticky-note"></i></span>
+  <span class="nav-text">Notes</span>
+</a>
+
+        <a class="nav-item" href="../file-manager/file-manager.html">
+  <span class="nav-icon"><i class="fas fa-folder"></i></span>
+  <span class="nav-text">File Manager</span>
+</a>
+
+
+        <div class="nav-label">Management</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-users"></i></span>
+  <span class="nav-text">Users</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../users/list.html"><span class="nav-text">User List</span></a>
+  <a class="nav-item" href="../users/detail.html"><span class="nav-text">User Detail</span></a>
+  <a class="nav-item" href="../users/create.html"><span class="nav-text">Create User</span></a>
+  <a class="nav-item" href="../users/edit.html"><span class="nav-text">Edit User</span></a>
+  <a class="nav-item" href="../users/roles.html"><span class="nav-text">Roles</span></a>
+  <a class="nav-item" href="../users/permissions.html"><span class="nav-text">Permissions</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-box"></i></span>
+  <span class="nav-text">Products</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../products/list.html"><span class="nav-text">Product List</span></a>
+  <a class="nav-item" href="../products/detail.html"><span class="nav-text">Product Detail</span></a>
+  <a class="nav-item" href="../products/create.html"><span class="nav-text">Create Product</span></a>
+  <a class="nav-item" href="../products/edit.html"><span class="nav-text">Edit Product</span></a>
+  <a class="nav-item" href="../products/categories.html"><span class="nav-text">Categories</span></a>
+  <a class="nav-item" href="../products/brands.html"><span class="nav-text">Brands</span></a>
+</div>
+
+        <a class="nav-item has-sub active" href="../#">
+  <span class="nav-icon"><i class="fas fa-shopping-cart"></i></span>
+  <span class="nav-text">Orders</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav open">
+  <a class="nav-item active" href="../orders/orders.html"><span class="nav-text">Orders List</span></a>
+  <a class="nav-item" href="../orders/detail.html"><span class="nav-text">Order Detail</span></a>
+  <a class="nav-item" href="../orders/invoice.html"><span class="nav-text">Invoice</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-address-book"></i></span>
+  <span class="nav-text">Customers</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../customers/list.html"><span class="nav-text">Customer List</span></a>
+  <a class="nav-item" href="../customers/detail.html"><span class="nav-text">Customer Detail</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-newspaper"></i></span>
+  <span class="nav-text">Posts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../posts/posts.html"><span class="nav-text">All Posts</span></a>
+  <a class="nav-item" href="../posts/create.html"><span class="nav-text">Create Post</span></a>
+  <a class="nav-item" href="../posts/edit.html"><span class="nav-text">Edit Post</span></a>
+  <a class="nav-item" href="../posts/detail.html"><span class="nav-text">Post Detail</span></a>
+  <a class="nav-item" href="../posts/categories.html"><span class="nav-text">Categories</span></a>
+  <a class="nav-item" href="../posts/tags.html"><span class="nav-text">Tags</span></a>
+</div>
+
+
+        <div class="nav-label">Profile</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-id-card"></i></span>
+  <span class="nav-text">Profile</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../profile/profile.html"><span class="nav-text">Profile</span></a>
+  <a class="nav-item" href="../profile/edit.html"><span class="nav-text">Edit Profile</span></a>
+  <a class="nav-item" href="../profile/security.html"><span class="nav-text">Security</span></a>
+  <a class="nav-item" href="../profile/privacy.html"><span class="nav-text">Privacy</span></a>
+  <a class="nav-item" href="../profile/notifications.html"><span class="nav-text">Notifications</span></a>
+  <a class="nav-item" href="../profile/sessions.html"><span class="nav-text">Sessions</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-cog"></i></span>
+  <span class="nav-text">Settings</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../settings/settings.html"><span class="nav-text">General</span></a>
+  <a class="nav-item" href="../settings/api-tokens.html"><span class="nav-text">API Tokens</span></a>
+  <a class="nav-item" href="../settings/two-factor.html"><span class="nav-text">Two Factor</span></a>
+</div>
+
+
+        <div class="nav-label">UI Kit</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-puzzle-piece"></i></span>
+  <span class="nav-text">Components</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../components/buttons.html"><span class="nav-text">Buttons</span></a>
+  <a class="nav-item" href="../components/cards.html"><span class="nav-text">Cards</span></a>
+  <a class="nav-item" href="../components/alerts.html"><span class="nav-text">Alerts</span></a>
+  <a class="nav-item" href="../components/modals.html"><span class="nav-text">Modals</span></a>
+  <a class="nav-item" href="../components/tabs.html"><span class="nav-text">Tabs</span></a>
+  <a class="nav-item" href="../components/timeline.html"><span class="nav-text">Timeline</span></a>
+  <a class="nav-item" href="../components/pagination.html"><span class="nav-text">Pagination</span></a>
+  <a class="nav-item" href="../components/skeletons.html"><span class="nav-text">Skeletons</span></a>
+  <a class="nav-item" href="../components/empty-states.html"><span class="nav-text">Empty States</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-wpforms"></i></span>
+  <span class="nav-text">Forms</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../forms/basic.html"><span class="nav-text">Basic</span></a>
+  <a class="nav-item" href="../forms/validation.html"><span class="nav-text">Validation</span></a>
+  <a class="nav-item" href="../forms/wizard.html"><span class="nav-text">Wizard</span></a>
+  <a class="nav-item" href="../forms/editors.html"><span class="nav-text">Editors</span></a>
+  <a class="nav-item" href="../forms/upload.html"><span class="nav-text">Upload</span></a>
+  <a class="nav-item" href="../forms/pickers.html"><span class="nav-text">Pickers</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-table"></i></span>
+  <span class="nav-text">Tables</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../tables/basic.html"><span class="nav-text">Basic</span></a>
+  <a class="nav-item" href="../tables/datatables.html"><span class="nav-text">DataTables</span></a>
+  <a class="nav-item" href="../tables/gridjs.html"><span class="nav-text">Grid.js</span></a>
+  <a class="nav-item" href="../tables/tabulator.html"><span class="nav-text">Tabulator</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-chart-pie"></i></span>
+  <span class="nav-text">Charts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../charts/apexcharts.html"><span class="nav-text">ApexCharts</span></a>
+  <a class="nav-item" href="../charts/chartjs.html"><span class="nav-text">Chart.js</span></a>
+  <a class="nav-item" href="../charts/echarts.html"><span class="nav-text">ECharts</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-window-maximize"></i></span>
+  <span class="nav-text">Layouts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../layouts/horizontal.html"><span class="nav-text">Horizontal</span></a>
+  <a class="nav-item" href="../layouts/mini-sidebar.html"><span class="nav-text">Mini Sidebar</span></a>
+  <a class="nav-item" href="../layouts/boxed.html"><span class="nav-text">Boxed</span></a>
+  <a class="nav-item" href="../layouts/rtl.html"><span class="nav-text">RTL</span></a>
+</div>
+
+
+        <div class="nav-label">System</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-lock"></i></span>
+  <span class="nav-text">Auth</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../auth/login.html"><span class="nav-text">Login</span></a>
+  <a class="nav-item" href="../auth/register.html"><span class="nav-text">Register</span></a>
+  <a class="nav-item" href="../auth/forgot-password.html"><span class="nav-text">Forgot Password</span></a>
+  <a class="nav-item" href="../auth/reset-password.html"><span class="nav-text">Reset Password</span></a>
+  <a class="nav-item" href="../auth/two-factor.html"><span class="nav-text">Two Factor</span></a>
+  <a class="nav-item" href="../auth/lock-screen.html"><span class="nav-text">Lock Screen</span></a>
+  <a class="nav-item" href="../auth/otp-verification.html"><span class="nav-text">OTP Verify</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-exclamation-triangle"></i></span>
+  <span class="nav-text">Errors</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../errors/401.html"><span class="nav-text">401</span></a>
+  <a class="nav-item" href="../errors/403.html"><span class="nav-text">403</span></a>
+  <a class="nav-item" href="../errors/404.html"><span class="nav-text">404</span></a>
+  <a class="nav-item" href="../errors/500.html"><span class="nav-text">500</span></a>
+  <a class="nav-item" href="../errors/503.html"><span class="nav-text">503</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-ellipsis-h"></i></span>
+  <span class="nav-text">Extras</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../extras/pricing.html"><span class="nav-text">Pricing</span></a>
+  <a class="nav-item" href="../extras/faq.html"><span class="nav-text">FAQ</span></a>
+  <a class="nav-item" href="../extras/help-center.html"><span class="nav-text">Help Center</span></a>
+  <a class="nav-item" href="../extras/coming-soon.html"><span class="nav-text">Coming Soon</span></a>
+  <a class="nav-item" href="../extras/maintenance.html"><span class="nav-text">Maintenance</span></a>
+</div>
+
+      </nav>
+    </aside>
+
+    <!-- ===================== MAIN CONTENT ===================== -->
+    <div class="main-content">
+
+      <!-- Navbar -->
+      <header class="navbar">
+        <div class="navbar-left">
+          <button class="nav-btn d-lg-none" data-sidebar-toggle="mobile" aria-label="Toggle sidebar">
+            <i class="fas fa-bars"></i>
+          </button>
+          <button class="nav-btn d-none d-lg-flex" data-sidebar-toggle="collapse" aria-label="Collapse sidebar">
+            <i class="fas fa-arrow-left"></i>
+          </button>
+          <div class="d-none d-sm-block">
+            <div class="page-title" style="font-size:1rem;margin:0">Orders</div>
+          </div>
+        </div>
+        <div class="navbar-right">
+          <button class="nav-btn" data-modal="#searchModal" aria-label="Search">
+            <i class="fas fa-search"></i>
+          </button>
+          <button class="nav-btn" data-theme-toggle aria-label="Toggle theme">
+            <i class="fas fa-moon show-dark"></i>
+            <i class="fas fa-sun show-light"></i>
+          </button>
+          <button class="nav-btn d-none d-sm-flex" data-fullscreen aria-label="Fullscreen">
+            <i class="fas fa-expand"></i>
+          </button>
+          <div style="position:relative">
+            <button class="nav-btn" data-dropdown="#notifDropdown" aria-label="Notifications">
+              <i class="fas fa-bell"></i>
+              <span class="badge-count">5</span>
+            </button>
+            <div class="dropdown-menu notif-dropdown" id="notifDropdown">
+              <div class="dropdown-header">Notifications</div>
+              <div class="notif-list">
+                <a class="notif-item" href="#">
+                  <div class="notif-icon" style="background:var(--color-primary-light);color:var(--color-primary)">
+                    <i class="fas fa-shopping-cart"></i>
+                  </div>
+                  <div class="notif-content">
+                    <div class="notif-title">New order placed</div>
+                    <div class="notif-desc">Order #ORD-2024-0042 has been placed.</div>
+                    <div class="notif-time">2 min ago</div>
+                  </div>
+                </a>
+                <a class="notif-item" href="#">
+                  <div class="notif-icon" style="background:var(--color-success-light);color:var(--color-success)">
+                    <i class="fas fa-user-plus"></i>
+                  </div>
+                  <div class="notif-content">
+                    <div class="notif-title">New user registered</div>
+                    <div class="notif-desc">Sarah Chen created an account.</div>
+                    <div class="notif-time">15 min ago</div>
+                  </div>
+                </a>
+                <a class="notif-item" href="#">
+                  <div class="notif-icon" style="background:var(--color-warning-light);color:var(--color-warning)">
+                    <i class="fas fa-exclamation-triangle"></i>
+                  </div>
+                  <div class="notif-content">
+                    <div class="notif-title">Low stock warning</div>
+                    <div class="notif-desc">"Wireless Mouse" has only 3 units left.</div>
+                    <div class="notif-time">1 hour ago</div>
+                  </div>
+                </a>
+                <a class="notif-item" href="#">
+                  <div class="notif-icon" style="background:var(--color-info-light);color:var(--color-info)">
+                    <i class="fas fa-credit-card"></i>
+                  </div>
+                  <div class="notif-content">
+                    <div class="notif-title">Payment received</div>
+                    <div class="notif-desc">Payment of $1,299.00 from Acme Corp.</div>
+                    <div class="notif-time">3 hours ago</div>
+                  </div>
+                </a>
+                <a class="notif-item" href="#">
+                  <div class="notif-icon" style="background:var(--color-danger-light);color:var(--color-danger)">
+                    <i class="fas fa-times-circle"></i>
+                  </div>
+                  <div class="notif-content">
+                    <div class="notif-title">Failed payment</div>
+                    <div class="notif-desc">Payment for invoice #INV-0231 failed.</div>
+                    <div class="notif-time">5 hours ago</div>
+                  </div>
+                </a>
+              </div>
+              <div style="padding:0.625rem;border-top:1px solid var(--color-border);text-align:center">
+                <a href="#" style="font-size:0.813rem;color:var(--color-primary);font-weight:600;text-decoration:none">View all</a>
+              </div>
+            </div>
+          </div>
+          <div style="position:relative">
+            <button class="nav-btn" data-dropdown="#msgDropdown" aria-label="Messages">
+              <i class="fas fa-envelope"></i>
+              <span class="badge-dot"></span>
+            </button>
+            <div class="dropdown-menu msg-dropdown" id="msgDropdown">
+              <div class="dropdown-header">Messages</div>
+              <div style="max-height:320px;overflow-y:auto">
+                <a class="msg-item" href="#">
+                  <div class="msg-avatar">JD</div>
+                  <div class="msg-content">
+                    <div class="msg-name">John Doe</div>
+                    <div class="msg-text">Hey, can you review the latest design mockups?</div>
+                    <div class="msg-time">5 min ago</div>
+                  </div>
+                </a>
+                <a class="msg-item" href="#">
+                  <div class="msg-avatar">SC</div>
+                  <div class="msg-content">
+                    <div class="msg-name">Sarah Chen</div>
+                    <div class="msg-text">The quarterly report is ready for your review.</div>
+                    <div class="msg-time">25 min ago</div>
+                  </div>
+                </a>
+                <a class="msg-item" href="#">
+                  <div class="msg-avatar">MR</div>
+                  <div class="msg-content">
+                    <div class="msg-name">Mike Rodriguez</div>
+                    <div class="msg-text">Updated the API endpoints as discussed.</div>
+                    <div class="msg-time">1 hour ago</div>
+                  </div>
+                </a>
+              </div>
+              <div style="padding:0.625rem;border-top:1px solid var(--color-border);text-align:center">
+                <a href="#" style="font-size:0.813rem;color:var(--color-primary);font-weight:600;text-decoration:none">View all</a>
+              </div>
+            </div>
+          </div>
+          <div style="position:relative">
+            <button class="user-dropdown" data-dropdown="#userDropdown">
+              <div class="user-avatar">AD</div>
+              <div class="user-info d-none d-md-block">
+                <div class="user-name">Alex Durant</div>
+                <div class="user-role">Administrator</div>
+              </div>
+              <i class="fas fa-chevron-down" style="font-size:0.625rem;color:var(--color-text-tertiary)"></i>
+            </button>
+            <div class="dropdown-menu" id="userDropdown">
+              <a class="dropdown-item" href="#"><span class="icon"><i class="fas fa-user"></i></span>My Profile</a>
+              <a class="dropdown-item" href="#"><span class="icon"><i class="fas fa-cog"></i></span>Account Settings</a>
+              <a class="dropdown-item" href="#"><span class="icon"><i class="fas fa-credit-card"></i></span>Billing</a>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item" onclick="showToast('info','Signed out','You have been logged out successfully.')">
+                <span class="icon"><i class="fas fa-sign-out-alt"></i></span>Sign Out
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Breadcrumb -->
+      <div class="breadcrumb-wrapper">
+        <div>
+          <h1 class="page-title">Orders</h1>
+          <p class="page-subtitle">Manage and track all customer orders</p>
+        </div>
+        <div class="breadcrumb">
+          <a href="../index.html">Home</a>
+          <span class="separator"><i class="fas fa-chevron-right"></i></span>
+          <span class="current">Orders</span>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="content-area">
+        <div class="content-wrapper">
+
+          <!-- Header Actions -->
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;margin-bottom:1.25rem">
+            <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap">
+              <div style="position:relative">
+                <i class="fas fa-search" style="position:absolute;left:0.875rem;top:50%;transform:translateY(-50%);color:var(--color-text-tertiary);font-size:0.875rem"></i>
+                <input type="text" class="form-input" id="orderSearch" placeholder="Search by Order ID or Customer…" style="padding-left:2.5rem;width:320px;max-width:100%">
+              </div>
+              <div style="display:flex;gap:0.5rem">
+                <select class="form-select" style="width:auto;min-width:150px">
+                  <option>Date Range</option>
+                  <option>Today</option>
+                  <option>This Week</option>
+                  <option>This Month</option>
+                  <option>This Year</option>
+                  <option>Custom</option>
+                </select>
+                <select class="form-select" style="width:auto;min-width:140px">
+                  <option>Payment Status</option>
+                  <option>Paid</option>
+                  <option>Unpaid</option>
+                  <option>Refunded</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:flex;gap:0.5rem">
+              <button class="btn btn-secondary btn-sm"><i class="fas fa-download"></i> Export</button>
+              <button class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> Add Order</button>
+            </div>
+          </div>
+
+          <!-- Status Filter Tabs -->
+          <div class="tabs-nav" style="border-bottom:1px solid var(--color-border);margin-bottom:1.25rem">
+            <button class="tab-item active" data-tab="#allOrders">All <span class="badge badge-gray" style="margin-left:6px">42</span></button>
+            <button class="tab-item" data-tab="#pendingOrders">Pending <span class="badge badge-warning" style="margin-left:6px">6</span></button>
+            <button class="tab-item" data-tab="#processingOrders">Processing <span class="badge badge-info" style="margin-left:6px">8</span></button>
+            <button class="tab-item" data-tab="#shippedOrders">Shipped <span class="badge" style="margin-left:6px;background:var(--color-primary-light);color:var(--color-primary)">5</span></button>
+            <button class="tab-item" data-tab="#deliveredOrders">Delivered <span class="badge badge-success" style="margin-left:6px">18</span></button>
+            <button class="tab-item" data-tab="#cancelledOrders">Cancelled <span class="badge badge-danger" style="margin-left:6px">5</span></button>
+          </div>
+
+          <!-- Bulk Actions -->
+          <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:1rem">
+            <div style="display:flex;align-items:center;gap:0.5rem">
+              <input type="checkbox" data-select-all=".order-checkbox" class="form-input" style="width:16px;height:16px;padding:0;cursor:pointer">
+              <span style="font-size:0.813rem;color:var(--color-text-tertiary)">Select All</span>
+            </div>
+            <select class="form-select" style="width:auto;min-width:140px;font-size:0.813rem;padding:0.375rem 0.75rem">
+              <option>Bulk Actions</option>
+              <option>Mark as Processing</option>
+              <option>Mark as Shipped</option>
+              <option>Mark as Delivered</option>
+              <option>Cancel Selected</option>
+              <option>Delete Selected</option>
+            </select>
+            <button class="btn btn-secondary btn-sm">Apply</button>
+          </div>
+
+          <!-- Orders Table -->
+          <div class="card">
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width:32px"><input type="checkbox" data-select-all=".order-checkbox" style="width:16px;height:16px;cursor:pointer"></th>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Product</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Payment</th>
+                    <th>Date</th>
+                    <th style="text-align:center">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><input type="checkbox" class="order-checkbox select-item" style="width:16px;height:16px;cursor:pointer"></td>
+                    <td style="font-weight:600;color:var(--color-text-primary)"><a href="detail.html" style="color:var(--color-primary);text-decoration:none">#ORD-24105</a></td>
+                    <td>
+                      <div style="display:flex;align-items:center;gap:0.625rem">
+                        <div class="user-avatar" style="width:32px;height:32px;font-size:0.688rem">EJ</div>
+                        <span style="font-weight:500;color:var(--color-text-primary);white-space:nowrap">Emily Johnson</span>
+                      </div>
+                    </td>
+                    <td>MacBook Pro 14"</td>
+                    <td style="font-weight:600;color:var(--color-text-primary)">$2,499.00</td>
+                    <td><span class="badge badge-success">Delivered</span></td>
+                    <td><span class="badge badge-success">Paid</span></td>
+                    <td style="white-space:nowrap">Jun 30, 2026</td>
+                    <td>
+                      <div class="table-action" style="justify-content:center">
+                        <a href="detail.html" data-tooltip="View"><i class="fas fa-eye"></i></a>
+                        <button data-tooltip="Edit"><i class="fas fa-edit"></i></button>
+                        <a href="invoice.html" data-tooltip="Invoice"><i class="fas fa-file-invoice"></i></a>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><input type="checkbox" class="order-checkbox select-item" style="width:16px;height:16px;cursor:pointer"></td>
+                    <td style="font-weight:600;color:var(--color-text-primary)"><a href="detail.html" style="color:var(--color-primary);text-decoration:none">#ORD-24104</a></td>
+                    <td>
+                      <div style="display:flex;align-items:center;gap:0.625rem">
+                        <div class="user-avatar" style="width:32px;height:32px;font-size:0.688rem">MT</div>
+                        <span style="font-weight:500;color:var(--color-text-primary);white-space:nowrap">Michael Torres</span>
+                      </div>
+                    </td>
+                    <td>Sony WH-1000XM6</td>
+                    <td style="font-weight:600;color:var(--color-text-primary)">$349.99</td>
+                    <td><span class="badge badge-info">Processing</span></td>
+                    <td><span class="badge badge-success">Paid</span></td>
+                    <td style="white-space:nowrap">Jun 29, 2026</td>
+                    <td>
+                      <div class="table-action" style="justify-content:center">
+                        <a href="detail.html" data-tooltip="View"><i class="fas fa-eye"></i></a>
+                        <button data-tooltip="Edit"><i class="fas fa-edit"></i></button>
+                        <a href="invoice.html" data-tooltip="Invoice"><i class="fas fa-file-invoice"></i></a>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><input type="checkbox" class="order-checkbox select-item" style="width:16px;height:16px;cursor:pointer"></td>
+                    <td style="font-weight:600;color:var(--color-text-primary)"><a href="detail.html" style="color:var(--color-primary);text-decoration:none">#ORD-24103</a></td>
+                    <td>
+                      <div style="display:flex;align-items:center;gap:0.625rem">
+                        <div class="user-avatar" style="width:32px;height:32px;font-size:0.688rem">SL</div>
+                        <span style="font-weight:500;color:var(--color-text-primary);white-space:nowrap">Sophia Lee</span>
+                      </div>
+                    </td>
+                    <td>Ergonomic Keyboard</td>
+                    <td style="font-weight:600;color:var(--color-text-primary)">$189.50</td>
+                    <td><span class="badge badge-success">Delivered</span></td>
+                    <td><span class="badge badge-success">Paid</span></td>
+                    <td style="white-space:nowrap">Jun 29, 2026</td>
+                    <td>
+                      <div class="table-action" style="justify-content:center">
+                        <a href="detail.html" data-tooltip="View"><i class="fas fa-eye"></i></a>
+                        <button data-tooltip="Edit"><i class="fas fa-edit"></i></button>
+                        <a href="invoice.html" data-tooltip="Invoice"><i class="fas fa-file-invoice"></i></a>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><input type="checkbox" class="order-checkbox select-item" style="width:16px;height:16px;cursor:pointer"></td>
+                    <td style="font-weight:600;color:var(--color-text-primary)"><a href="detail.html" style="color:var(--color-primary);text-decoration:none">#ORD-24102</a></td>
+                    <td>
+                      <div style="display:flex;align-items:center;gap:0.625rem">
+                        <div class="user-avatar" style="width:32px;height:32px;font-size:0.688rem">JW</div>
+                        <span style="font-weight:500;color:var(--color-text-primary);white-space:nowrap">James Wilson</span>
+                      </div>
+                    </td>
+                    <td>4K Monitor 27"</td>
+                    <td style="font-weight:600;color:var(--color-text-primary)">$799.00</td>
+                    <td><span class="badge badge-danger">Cancelled</span></td>
+                    <td><span class="badge badge-danger">Unpaid</span></td>
+                    <td style="white-space:nowrap">Jun 28, 2026</td>
+                    <td>
+                      <div class="table-action" style="justify-content:center">
+                        <a href="detail.html" data-tooltip="View"><i class="fas fa-eye"></i></a>
+                        <button data-tooltip="Edit"><i class="fas fa-edit"></i></button>
+                        <a href="invoice.html" data-tooltip="Invoice"><i class="fas fa-file-invoice"></i></a>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><input type="checkbox" class="order-checkbox select-item" style="width:16px;height:16px;cursor:pointer"></td>
+                    <td style="font-weight:600;color:var(--color-text-primary)"><a href="detail.html" style="color:var(--color-primary);text-decoration:none">#ORD-24101</a></td>
+                    <td>
+                      <div style="display:flex;align-items:center;gap:0.625rem">
+                        <div class="user-avatar" style="width:32px;height:32px;font-size:0.688rem">OM</div>
+                        <span style="font-weight:500;color:var(--color-text-primary);white-space:nowrap">Olivia Martinez</span>
+                      </div>
+                    </td>
+                    <td>USB-C Hub Pro</td>
+                    <td style="font-weight:600;color:var(--color-text-primary)">$79.99</td>
+                    <td><span class="badge badge-warning">Pending</span></td>
+                    <td><span class="badge badge-warning">Refunded</span></td>
+                    <td style="white-space:nowrap">Jun 28, 2026</td>
+                    <td>
+                      <div class="table-action" style="justify-content:center">
+                        <a href="detail.html" data-tooltip="View"><i class="fas fa-eye"></i></a>
+                        <button data-tooltip="Edit"><i class="fas fa-edit"></i></button>
+                        <a href="invoice.html" data-tooltip="Invoice"><i class="fas fa-file-invoice"></i></a>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><input type="checkbox" class="order-checkbox select-item" style="width:16px;height:16px;cursor:pointer"></td>
+                    <td style="font-weight:600;color:var(--color-text-primary)"><a href="detail.html" style="color:var(--color-primary);text-decoration:none">#ORD-24100</a></td>
+                    <td>
+                      <div style="display:flex;align-items:center;gap:0.625rem">
+                        <div class="user-avatar" style="width:32px;height:32px;font-size:0.688rem">DK</div>
+                        <span style="font-weight:500;color:var(--color-text-primary);white-space:nowrap">Daniel Kim</span>
+                      </div>
+                    </td>
+                    <td>Smartwatch Pro X</td>
+                    <td style="font-weight:600;color:var(--color-text-primary)">$449.00</td>
+                    <td><span class="badge" style="background:var(--color-primary-light);color:var(--color-primary)">Shipped</span></td>
+                    <td><span class="badge badge-success">Paid</span></td>
+                    <td style="white-space:nowrap">Jun 27, 2026</td>
+                    <td>
+                      <div class="table-action" style="justify-content:center">
+                        <a href="detail.html" data-tooltip="View"><i class="fas fa-eye"></i></a>
+                        <button data-tooltip="Edit"><i class="fas fa-edit"></i></button>
+                        <a href="invoice.html" data-tooltip="Invoice"><i class="fas fa-file-invoice"></i></a>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><input type="checkbox" class="order-checkbox select-item" style="width:16px;height:16px;cursor:pointer"></td>
+                    <td style="font-weight:600;color:var(--color-text-primary)"><a href="detail.html" style="color:var(--color-primary);text-decoration:none">#ORD-24099</a></td>
+                    <td>
+                      <div style="display:flex;align-items:center;gap:0.625rem">
+                        <div class="user-avatar" style="width:32px;height:32px;font-size:0.688rem">AT</div>
+                        <span style="font-weight:500;color:var(--color-text-primary);white-space:nowrap">Ava Thompson</span>
+                      </div>
+                    </td>
+                    <td>Bluetooth Speaker</td>
+                    <td style="font-weight:600;color:var(--color-text-primary)">$129.95</td>
+                    <td><span class="badge badge-info">Processing</span></td>
+                    <td><span class="badge badge-success">Paid</span></td>
+                    <td style="white-space:nowrap">Jun 27, 2026</td>
+                    <td>
+                      <div class="table-action" style="justify-content:center">
+                        <a href="detail.html" data-tooltip="View"><i class="fas fa-eye"></i></a>
+                        <button data-tooltip="Edit"><i class="fas fa-edit"></i></button>
+                        <a href="invoice.html" data-tooltip="Invoice"><i class="fas fa-file-invoice"></i></a>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><input type="checkbox" class="order-checkbox select-item" style="width:16px;height:16px;cursor:pointer"></td>
+                    <td style="font-weight:600;color:var(--color-text-primary)"><a href="detail.html" style="color:var(--color-primary);text-decoration:none">#ORD-24098</a></td>
+                    <td>
+                      <div style="display:flex;align-items:center;gap:0.625rem">
+                        <div class="user-avatar" style="width:32px;height:32px;font-size:0.688rem">WB</div>
+                        <span style="font-weight:500;color:var(--color-text-primary);white-space:nowrap">William Brown</span>
+                      </div>
+                    </td>
+                    <td>Webcam HD 4K</td>
+                    <td style="font-weight:600;color:var(--color-text-primary)">$199.00</td>
+                    <td><span class="badge badge-success">Delivered</span></td>
+                    <td><span class="badge badge-success">Paid</span></td>
+                    <td style="white-space:nowrap">Jun 26, 2026</td>
+                    <td>
+                      <div class="table-action" style="justify-content:center">
+                        <a href="detail.html" data-tooltip="View"><i class="fas fa-eye"></i></a>
+                        <button data-tooltip="Edit"><i class="fas fa-edit"></i></button>
+                        <a href="invoice.html" data-tooltip="Invoice"><i class="fas fa-file-invoice"></i></a>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><input type="checkbox" class="order-checkbox select-item" style="width:16px;height:16px;cursor:pointer"></td>
+                    <td style="font-weight:600;color:var(--color-text-primary)"><a href="detail.html" style="color:var(--color-primary);text-decoration:none">#ORD-24097</a></td>
+                    <td>
+                      <div style="display:flex;align-items:center;gap:0.625rem">
+                        <div class="user-avatar" style="width:32px;height:32px;font-size:0.688rem">EC</div>
+                        <span style="font-weight:500;color:var(--color-text-primary);white-space:nowrap">Emma Clark</span>
+                      </div>
+                    </td>
+                    <td>iPad Air M2</td>
+                    <td style="font-weight:600;color:var(--color-text-primary)">$749.00</td>
+                    <td><span class="badge badge-warning">Pending</span></td>
+                    <td><span class="badge badge-danger">Unpaid</span></td>
+                    <td style="white-space:nowrap">Jun 26, 2026</td>
+                    <td>
+                      <div class="table-action" style="justify-content:center">
+                        <a href="detail.html" data-tooltip="View"><i class="fas fa-eye"></i></a>
+                        <button data-tooltip="Edit"><i class="fas fa-edit"></i></button>
+                        <a href="invoice.html" data-tooltip="Invoice"><i class="fas fa-file-invoice"></i></a>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><input type="checkbox" class="order-checkbox select-item" style="width:16px;height:16px;cursor:pointer"></td>
+                    <td style="font-weight:600;color:var(--color-text-primary)"><a href="detail.html" style="color:var(--color-primary);text-decoration:none">#ORD-24096</a></td>
+                    <td>
+                      <div style="display:flex;align-items:center;gap:0.625rem">
+                        <div class="user-avatar" style="width:32px;height:32px;font-size:0.688rem">NG</div>
+                        <span style="font-weight:500;color:var(--color-text-primary);white-space:nowrap">Noah Garcia</span>
+                      </div>
+                    </td>
+                    <td>Gaming Chair Elite</td>
+                    <td style="font-weight:600;color:var(--color-text-primary)">$599.00</td>
+                    <td><span class="badge" style="background:var(--color-primary-light);color:var(--color-primary)">Shipped</span></td>
+                    <td><span class="badge badge-success">Paid</span></td>
+                    <td style="white-space:nowrap">Jun 25, 2026</td>
+                    <td>
+                      <div class="table-action" style="justify-content:center">
+                        <a href="detail.html" data-tooltip="View"><i class="fas fa-eye"></i></a>
+                        <button data-tooltip="Edit"><i class="fas fa-edit"></i></button>
+                        <a href="invoice.html" data-tooltip="Invoice"><i class="fas fa-file-invoice"></i></a>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div style="padding:1rem 1.5rem;border-top:1px solid var(--color-border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem">
+              <span style="font-size:0.813rem;color:var(--color-text-tertiary)">Showing 1–10 of 42 orders</span>
+              <div class="pagination">
+                <button class="page-item disabled"><i class="fas fa-chevron-left"></i></button>
+                <button class="page-item active">1</button>
+                <button class="page-item">2</button>
+                <button class="page-item">3</button>
+                <span style="padding:0 0.25rem;color:var(--color-text-tertiary)">…</span>
+                <button class="page-item">5</button>
+                <button class="page-item"><i class="fas fa-chevron-right"></i></button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <span>&copy; 2026 PanelPro. All rights reserved.</span>
+        <span style="display:flex;gap:1rem">
+          <a href="#" style="color:inherit;text-decoration:none">Privacy</a>
+          <a href="#" style="color:inherit;text-decoration:none">Terms</a>
+          <a href="#" style="color:inherit;text-decoration:none">Support</a>
+        </span>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="modal-overlay" id="searchModal">
+    <div class="modal-content" style="max-width:600px;transform:translateY(0)">
+      <div class="modal-header">
+        <span class="modal-title">Search</span>
+        <button class="modal-close" data-modal-close>&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group" style="margin-bottom:1rem">
+          <div style="position:relative">
+            <i class="fas fa-search" style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--color-text-tertiary)"></i>
+            <input type="text" class="form-input" placeholder="Search orders, customers…" style="padding-left:2.5rem" autofocus>
+          </div>
+        </div>
+        <div style="font-size:0.75rem;color:var(--color-text-tertiary);font-weight:600;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.75rem">Quick Links</div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem">
+          <a href="detail.html" style="padding:0.375rem 0.75rem;border-radius:var(--border-radius-md);background:var(--color-bg-tertiary);font-size:0.813rem;color:var(--color-text-secondary);text-decoration:none"><i class="fas fa-file-invoice" style="margin-right:6px"></i>Invoice</a>
+          <a href="../customers/list.html" style="padding:0.375rem 0.75rem;border-radius:var(--border-radius-md);background:var(--color-bg-tertiary);font-size:0.813rem;color:var(--color-text-secondary);text-decoration:none"><i class="fas fa-users" style="margin-right:6px"></i>Customers</a>
+          <a href="#" style="padding:0.375rem 0.75rem;border-radius:var(--border-radius-md);background:var(--color-bg-tertiary);font-size:0.813rem;color:var(--color-text-secondary);text-decoration:none"><i class="fas fa-chart-bar" style="margin-right:6px"></i>Reports</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    $(document).ready(function() {
+      // Order search filtering
+      $('#orderSearch').on('input', function() {
+        var q = $(this).val().toLowerCase().trim();
+        $('.data-table tbody tr').each(function() {
+          var text = $(this).text().toLowerCase();
+          $(this).toggle(text.indexOf(q) > -1);
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>

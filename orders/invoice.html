@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invoice — PanelPro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/app.js"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+  <style>
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      .no-print { display: none !important; }
+      .sidebar, .navbar, .footer, .breadcrumb-wrapper, .loading-overlay, .scroll-to-top { display: none !important; }
+      .main-content { margin-left: 0 !important; }
+      .content-area { padding: 0 !important; }
+      .invoice-card { box-shadow: none !important; border: 1px solid #e2e8f0 !important; }
+      .print-only { display: block !important; }
+      .dark .invoice-card { border-color: #e2e8f0 !important; }
+    }
+    .print-only { display: none; }
+    @page { margin: 0.5in; }
+  </style>
+</head>
+<body>
+
+  <div class="loading-overlay">
+    <div style="text-align:center">
+      <div class="loading-spinner"></div>
+      <div class="loading-text">Loading PanelPro…</div>
+    </div>
+  </div>
+
+  <div class="app-wrapper">
+
+    <!-- Sidebar -->
+            <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo"><i class="fas fa-chart-pie"></i></div>
+        <span class="brand-text">PanelPro</span>
+      </div>
+
+      <div class="sidebar-search">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" id="sidebarSearch" placeholder="Search menu…" autocomplete="off">
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-label">Main</div>
+        <a class="nav-item has-sub" href="#">
+  <span class="nav-icon"><i class="fas fa-th-large"></i></span>
+  <span class="nav-text">Dashboard</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../index.html"><span class="nav-text">Dashboard V1</span></a>
+  <a class="nav-item" href="../dashboard-2.html"><span class="nav-text">Dashboard V2</span></a>
+  <a class="nav-item" href="../dashboard-3.html"><span class="nav-text">Dashboard V3</span></a>
+</div>
+
+
+        <div class="nav-label">Apps</div>
+        <a class="nav-item" href="../calendar/calendar.html">
+  <span class="nav-icon"><i class="fas fa-calendar-alt"></i></span>
+  <span class="nav-text">Calendar</span>
+</a>
+
+        <a class="nav-item" href="../email/inbox.html">
+  <span class="nav-icon"><i class="fas fa-inbox"></i></span>
+  <span class="nav-text">Inbox</span>
+  <span class="nav-badge">12</span>
+</a>
+
+        <a class="nav-item" href="../chat/chat.html">
+  <span class="nav-icon"><i class="fas fa-comments"></i></span>
+  <span class="nav-text">Chat</span>
+</a>
+
+        <a class="nav-item" href="../kanban/kanban.html">
+  <span class="nav-icon"><i class="fas fa-columns"></i></span>
+  <span class="nav-text">Kanban</span>
+</a>
+
+        <a class="nav-item" href="../tasks/tasks.html">
+  <span class="nav-icon"><i class="fas fa-tasks"></i></span>
+  <span class="nav-text">Tasks</span>
+</a>
+
+        <a class="nav-item" href="../notes/notes.html">
+  <span class="nav-icon"><i class="fas fa-sticky-note"></i></span>
+  <span class="nav-text">Notes</span>
+</a>
+
+        <a class="nav-item" href="../file-manager/file-manager.html">
+  <span class="nav-icon"><i class="fas fa-folder"></i></span>
+  <span class="nav-text">File Manager</span>
+</a>
+
+
+        <div class="nav-label">Management</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-users"></i></span>
+  <span class="nav-text">Users</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../users/list.html"><span class="nav-text">User List</span></a>
+  <a class="nav-item" href="../users/detail.html"><span class="nav-text">User Detail</span></a>
+  <a class="nav-item" href="../users/create.html"><span class="nav-text">Create User</span></a>
+  <a class="nav-item" href="../users/edit.html"><span class="nav-text">Edit User</span></a>
+  <a class="nav-item" href="../users/roles.html"><span class="nav-text">Roles</span></a>
+  <a class="nav-item" href="../users/permissions.html"><span class="nav-text">Permissions</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-box"></i></span>
+  <span class="nav-text">Products</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../products/list.html"><span class="nav-text">Product List</span></a>
+  <a class="nav-item" href="../products/detail.html"><span class="nav-text">Product Detail</span></a>
+  <a class="nav-item" href="../products/create.html"><span class="nav-text">Create Product</span></a>
+  <a class="nav-item" href="../products/edit.html"><span class="nav-text">Edit Product</span></a>
+  <a class="nav-item" href="../products/categories.html"><span class="nav-text">Categories</span></a>
+  <a class="nav-item" href="../products/brands.html"><span class="nav-text">Brands</span></a>
+</div>
+
+        <a class="nav-item has-sub active" href="../#">
+  <span class="nav-icon"><i class="fas fa-shopping-cart"></i></span>
+  <span class="nav-text">Orders</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav open">
+  <a class="nav-item" href="../orders/orders.html"><span class="nav-text">Orders List</span></a>
+  <a class="nav-item" href="../orders/detail.html"><span class="nav-text">Order Detail</span></a>
+  <a class="nav-item active" href="../orders/invoice.html"><span class="nav-text">Invoice</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-address-book"></i></span>
+  <span class="nav-text">Customers</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../customers/list.html"><span class="nav-text">Customer List</span></a>
+  <a class="nav-item" href="../customers/detail.html"><span class="nav-text">Customer Detail</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-newspaper"></i></span>
+  <span class="nav-text">Posts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../posts/posts.html"><span class="nav-text">All Posts</span></a>
+  <a class="nav-item" href="../posts/create.html"><span class="nav-text">Create Post</span></a>
+  <a class="nav-item" href="../posts/edit.html"><span class="nav-text">Edit Post</span></a>
+  <a class="nav-item" href="../posts/detail.html"><span class="nav-text">Post Detail</span></a>
+  <a class="nav-item" href="../posts/categories.html"><span class="nav-text">Categories</span></a>
+  <a class="nav-item" href="../posts/tags.html"><span class="nav-text">Tags</span></a>
+</div>
+
+
+        <div class="nav-label">Profile</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-id-card"></i></span>
+  <span class="nav-text">Profile</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../profile/profile.html"><span class="nav-text">Profile</span></a>
+  <a class="nav-item" href="../profile/edit.html"><span class="nav-text">Edit Profile</span></a>
+  <a class="nav-item" href="../profile/security.html"><span class="nav-text">Security</span></a>
+  <a class="nav-item" href="../profile/privacy.html"><span class="nav-text">Privacy</span></a>
+  <a class="nav-item" href="../profile/notifications.html"><span class="nav-text">Notifications</span></a>
+  <a class="nav-item" href="../profile/sessions.html"><span class="nav-text">Sessions</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-cog"></i></span>
+  <span class="nav-text">Settings</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../settings/settings.html"><span class="nav-text">General</span></a>
+  <a class="nav-item" href="../settings/api-tokens.html"><span class="nav-text">API Tokens</span></a>
+  <a class="nav-item" href="../settings/two-factor.html"><span class="nav-text">Two Factor</span></a>
+</div>
+
+
+        <div class="nav-label">UI Kit</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-puzzle-piece"></i></span>
+  <span class="nav-text">Components</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../components/buttons.html"><span class="nav-text">Buttons</span></a>
+  <a class="nav-item" href="../components/cards.html"><span class="nav-text">Cards</span></a>
+  <a class="nav-item" href="../components/alerts.html"><span class="nav-text">Alerts</span></a>
+  <a class="nav-item" href="../components/modals.html"><span class="nav-text">Modals</span></a>
+  <a class="nav-item" href="../components/tabs.html"><span class="nav-text">Tabs</span></a>
+  <a class="nav-item" href="../components/timeline.html"><span class="nav-text">Timeline</span></a>
+  <a class="nav-item" href="../components/pagination.html"><span class="nav-text">Pagination</span></a>
+  <a class="nav-item" href="../components/skeletons.html"><span class="nav-text">Skeletons</span></a>
+  <a class="nav-item" href="../components/empty-states.html"><span class="nav-text">Empty States</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-wpforms"></i></span>
+  <span class="nav-text">Forms</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../forms/basic.html"><span class="nav-text">Basic</span></a>
+  <a class="nav-item" href="../forms/validation.html"><span class="nav-text">Validation</span></a>
+  <a class="nav-item" href="../forms/wizard.html"><span class="nav-text">Wizard</span></a>
+  <a class="nav-item" href="../forms/editors.html"><span class="nav-text">Editors</span></a>
+  <a class="nav-item" href="../forms/upload.html"><span class="nav-text">Upload</span></a>
+  <a class="nav-item" href="../forms/pickers.html"><span class="nav-text">Pickers</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-table"></i></span>
+  <span class="nav-text">Tables</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../tables/basic.html"><span class="nav-text">Basic</span></a>
+  <a class="nav-item" href="../tables/datatables.html"><span class="nav-text">DataTables</span></a>
+  <a class="nav-item" href="../tables/gridjs.html"><span class="nav-text">Grid.js</span></a>
+  <a class="nav-item" href="../tables/tabulator.html"><span class="nav-text">Tabulator</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-chart-pie"></i></span>
+  <span class="nav-text">Charts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../charts/apexcharts.html"><span class="nav-text">ApexCharts</span></a>
+  <a class="nav-item" href="../charts/chartjs.html"><span class="nav-text">Chart.js</span></a>
+  <a class="nav-item" href="../charts/echarts.html"><span class="nav-text">ECharts</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-window-maximize"></i></span>
+  <span class="nav-text">Layouts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../layouts/horizontal.html"><span class="nav-text">Horizontal</span></a>
+  <a class="nav-item" href="../layouts/mini-sidebar.html"><span class="nav-text">Mini Sidebar</span></a>
+  <a class="nav-item" href="../layouts/boxed.html"><span class="nav-text">Boxed</span></a>
+  <a class="nav-item" href="../layouts/rtl.html"><span class="nav-text">RTL</span></a>
+</div>
+
+
+        <div class="nav-label">System</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-lock"></i></span>
+  <span class="nav-text">Auth</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../auth/login.html"><span class="nav-text">Login</span></a>
+  <a class="nav-item" href="../auth/register.html"><span class="nav-text">Register</span></a>
+  <a class="nav-item" href="../auth/forgot-password.html"><span class="nav-text">Forgot Password</span></a>
+  <a class="nav-item" href="../auth/reset-password.html"><span class="nav-text">Reset Password</span></a>
+  <a class="nav-item" href="../auth/two-factor.html"><span class="nav-text">Two Factor</span></a>
+  <a class="nav-item" href="../auth/lock-screen.html"><span class="nav-text">Lock Screen</span></a>
+  <a class="nav-item" href="../auth/otp-verification.html"><span class="nav-text">OTP Verify</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-exclamation-triangle"></i></span>
+  <span class="nav-text">Errors</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../errors/401.html"><span class="nav-text">401</span></a>
+  <a class="nav-item" href="../errors/403.html"><span class="nav-text">403</span></a>
+  <a class="nav-item" href="../errors/404.html"><span class="nav-text">404</span></a>
+  <a class="nav-item" href="../errors/500.html"><span class="nav-text">500</span></a>
+  <a class="nav-item" href="../errors/503.html"><span class="nav-text">503</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-ellipsis-h"></i></span>
+  <span class="nav-text">Extras</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../extras/pricing.html"><span class="nav-text">Pricing</span></a>
+  <a class="nav-item" href="../extras/faq.html"><span class="nav-text">FAQ</span></a>
+  <a class="nav-item" href="../extras/help-center.html"><span class="nav-text">Help Center</span></a>
+  <a class="nav-item" href="../extras/coming-soon.html"><span class="nav-text">Coming Soon</span></a>
+  <a class="nav-item" href="../extras/maintenance.html"><span class="nav-text">Maintenance</span></a>
+</div>
+
+      </nav>
+    </aside>
+
+    <div class="main-content">
+
+      <!-- Navbar -->
+      <header class="navbar no-print">
+        <div class="navbar-left">
+          <button class="nav-btn d-lg-none" data-sidebar-toggle="mobile" aria-label="Toggle sidebar">
+            <i class="fas fa-bars"></i>
+          </button>
+          <button class="nav-btn d-none d-lg-flex" data-sidebar-toggle="collapse" aria-label="Collapse sidebar">
+            <i class="fas fa-arrow-left"></i>
+          </button>
+          <div class="d-none d-sm-block">
+            <div class="page-title" style="font-size:1rem;margin:0">Invoice #INV-24105</div>
+          </div>
+        </div>
+        <div class="navbar-right">
+          <button class="nav-btn" data-theme-toggle aria-label="Toggle theme">
+            <i class="fas fa-moon show-dark"></i>
+            <i class="fas fa-sun show-light"></i>
+          </button>
+          <button class="nav-btn d-none d-sm-flex" data-fullscreen aria-label="Fullscreen"><i class="fas fa-expand"></i></button>
+          <div style="position:relative">
+            <button class="user-dropdown" data-dropdown="#userDropdown">
+              <div class="user-avatar">AD</div>
+              <div class="user-info d-none d-md-block">
+                <div class="user-name">Alex Durant</div>
+                <div class="user-role">Administrator</div>
+              </div>
+              <i class="fas fa-chevron-down" style="font-size:0.625rem;color:var(--color-text-tertiary)"></i>
+            </button>
+            <div class="dropdown-menu" id="userDropdown">
+              <a class="dropdown-item" href="#"><span class="icon"><i class="fas fa-user"></i></span>My Profile</a>
+              <a class="dropdown-item" href="#"><span class="icon"><i class="fas fa-cog"></i></span>Account Settings</a>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item" onclick="showToast('info','Signed out','You have been logged out successfully.')">
+                <span class="icon"><i class="fas fa-sign-out-alt"></i></span>Sign Out
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Breadcrumb -->
+      <div class="breadcrumb-wrapper no-print">
+        <div>
+          <h1 class="page-title">Invoice #INV-24105</h1>
+          <p class="page-subtitle">View and print invoice details</p>
+        </div>
+        <div class="breadcrumb">
+          <a href="../index.html">Home</a>
+          <span class="separator"><i class="fas fa-chevron-right"></i></span>
+          <a href="orders.html">Orders</a>
+          <span class="separator"><i class="fas fa-chevron-right"></i></span>
+          <a href="detail.html">#ORD-24105</a>
+          <span class="separator"><i class="fas fa-chevron-right"></i></span>
+          <span class="current">Invoice</span>
+        </div>
+      </div>
+
+      <div class="content-area">
+        <div class="content-wrapper">
+
+          <!-- Action Buttons -->
+          <div class="no-print" style="display:flex;gap:0.5rem;margin-bottom:1.5rem;flex-wrap:wrap">
+            <button class="btn btn-primary btn-sm" onclick="window.print()"><i class="fas fa-print"></i> Print</button>
+            <button class="btn btn-secondary btn-sm" onclick="showToast('success','Download started','Invoice PDF is being generated.')"><i class="fas fa-download"></i> Download PDF</button>
+            <button class="btn btn-secondary btn-sm"><i class="fas fa-envelope"></i> Send Email</button>
+          </div>
+
+          <!-- Invoice Card -->
+          <div class="card invoice-card">
+            <div style="padding:2.5rem">
+
+              <!-- Company Header -->
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1.5rem;margin-bottom:2.5rem">
+                <div>
+                  <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem">
+                    <div style="width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--color-primary),var(--color-primary-700));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:1.25rem">P</div>
+                    <div>
+                      <div style="font-size:1.25rem;font-weight:700;color:var(--color-text-primary)">PanelPro Inc.</div>
+                      <div style="font-size:0.813rem;color:var(--color-text-tertiary)">Premium Admin Solutions</div>
+                    </div>
+                  </div>
+                  <div style="font-size:0.813rem;color:var(--color-text-secondary);line-height:1.6">
+                    1200 Market Street, Suite 400<br>
+                    San Francisco, CA 94102, USA<br>
+                    +1 (555) 987-6543<br>
+                    billing@panelpro.io
+                  </div>
+                </div>
+                <div style="text-align:right">
+                  <div style="font-size:2rem;font-weight:800;color:var(--color-text-primary);margin-bottom:0.25rem">INVOICE</div>
+                  <div style="font-size:0.875rem;color:var(--color-text-secondary)">#INV-24105</div>
+                </div>
+              </div>
+
+              <!-- Invoice Details Row -->
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:2.5rem">
+                <div>
+                  <div style="font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--color-text-tertiary);margin-bottom:0.5rem">Bill To</div>
+                  <div style="font-weight:600;color:var(--color-text-primary);margin-bottom:0.25rem">Emily Johnson</div>
+                  <div style="font-size:0.875rem;color:var(--color-text-secondary);line-height:1.6">
+                    742 Maple Avenue, Apt 4B<br>
+                    Brooklyn, NY 11201, USA<br>
+                    emily.johnson@example.com
+                  </div>
+                </div>
+                <div style="text-align:right">
+                  <div style="display:grid;gap:0.5rem">
+                    <div style="display:flex;justify-content:flex-end;gap:2rem;font-size:0.875rem">
+                      <span style="color:var(--color-text-tertiary)">Invoice Date:</span>
+                      <span style="color:var(--color-text-primary);font-weight:500">Jun 28, 2026</span>
+                    </div>
+                    <div style="display:flex;justify-content:flex-end;gap:2rem;font-size:0.875rem">
+                      <span style="color:var(--color-text-tertiary)">Due Date:</span>
+                      <span style="color:var(--color-text-primary);font-weight:500">Jul 12, 2026</span>
+                    </div>
+                    <div style="display:flex;justify-content:flex-end;gap:2rem;font-size:0.875rem">
+                      <span style="color:var(--color-text-tertiary)">Status:</span>
+                      <span class="badge badge-success">Paid</span>
+                    </div>
+                    <div style="display:flex;justify-content:flex-end;gap:2rem;font-size:0.875rem">
+                      <span style="color:var(--color-text-tertiary)">Order Ref:</span>
+                      <a href="detail.html" style="color:var(--color-primary);font-weight:500;text-decoration:none">#ORD-24105</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Invoice Items Table -->
+              <table style="width:100%;border-collapse:collapse;margin-bottom:2rem">
+                <thead>
+                  <tr>
+                    <th style="padding:0.75rem 1rem;text-align:left;font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--color-text-tertiary);background:var(--color-bg-tertiary);border-bottom:2px solid var(--color-border)">Item</th>
+                    <th style="padding:0.75rem 1rem;text-align:center;font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--color-text-tertiary);background:var(--color-bg-tertiary);border-bottom:2px solid var(--color-border)">Quantity</th>
+                    <th style="padding:0.75rem 1rem;text-align:right;font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--color-text-tertiary);background:var(--color-bg-tertiary);border-bottom:2px solid var(--color-border)">Unit Price</th>
+                    <th style="padding:0.75rem 1rem;text-align:right;font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--color-text-tertiary);background:var(--color-bg-tertiary);border-bottom:2px solid var(--color-border)">Total</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="padding:1rem;border-bottom:1px solid var(--color-border);color:var(--color-text-primary);font-weight:500">MacBook Pro 14" — Space Gray, M4 Pro</td>
+                    <td style="padding:1rem;border-bottom:1px solid var(--color-border);text-align:center;color:var(--color-text-secondary)">1</td>
+                    <td style="padding:1rem;border-bottom:1px solid var(--color-border);text-align:right;color:var(--color-text-secondary)">$2,499.00</td>
+                    <td style="padding:1rem;border-bottom:1px solid var(--color-border);text-align:right;color:var(--color-text-primary);font-weight:600">$2,499.00</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:1rem;border-bottom:1px solid var(--color-border);color:var(--color-text-primary);font-weight:500">Magic Mouse — White Multi-Touch</td>
+                    <td style="padding:1rem;border-bottom:1px solid var(--color-border);text-align:center;color:var(--color-text-secondary)">1</td>
+                    <td style="padding:1rem;border-bottom:1px solid var(--color-border);text-align:right;color:var(--color-text-secondary)">$79.00</td>
+                    <td style="padding:1rem;border-bottom:1px solid var(--color-border);text-align:right;color:var(--color-text-primary);font-weight:600">$79.00</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:1rem;border-bottom:1px solid var(--color-border);color:var(--color-text-primary);font-weight:500">USB-C to Lightning Cable 2m — Braided</td>
+                    <td style="padding:1rem;border-bottom:1px solid var(--color-border);text-align:center;color:var(--color-text-secondary)">2</td>
+                    <td style="padding:1rem;border-bottom:1px solid var(--color-border);text-align:right;color:var(--color-text-secondary)">$29.00</td>
+                    <td style="padding:1rem;border-bottom:1px solid var(--color-border);text-align:right;color:var(--color-text-primary);font-weight:600">$58.00</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:1rem;border-bottom:1px solid var(--color-border);color:var(--color-text-primary);font-weight:500">AirPods Pro 2 — USB-C, MagSafe</td>
+                    <td style="padding:1rem;border-bottom:1px solid var(--color-border);text-align:center;color:var(--color-text-secondary)">1</td>
+                    <td style="padding:1rem;border-bottom:1px solid var(--color-border);text-align:right;color:var(--color-text-secondary)">$249.00</td>
+                    <td style="padding:1rem;border-bottom:1px solid var(--color-border);text-align:right;color:var(--color-text-primary);font-weight:600">$249.00</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <!-- Summary -->
+              <div style="display:flex;justify-content:flex-end;margin-bottom:2rem">
+                <div style="width:320px">
+                  <div style="display:grid;gap:0.75rem">
+                    <div style="display:flex;justify-content:space-between;font-size:0.875rem">
+                      <span style="color:var(--color-text-tertiary)">Subtotal</span>
+                      <span style="color:var(--color-text-primary);font-weight:500">$2,885.00</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;font-size:0.875rem">
+                      <span style="color:var(--color-text-tertiary)">Shipping</span>
+                      <span style="color:var(--color-text-secondary)">$29.99</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;font-size:0.875rem">
+                      <span style="color:var(--color-text-tertiary)">Tax (8.875%)</span>
+                      <span style="color:var(--color-text-secondary)">$256.04</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;font-size:0.875rem">
+                      <span style="color:var(--color-text-tertiary)">Discount</span>
+                      <span style="color:var(--color-success);font-weight:500">-$150.00</span>
+                    </div>
+                    <div style="border-top:2px solid var(--color-border);padding-top:0.75rem;display:flex;justify-content:space-between">
+                      <span style="font-weight:700;color:var(--color-text-primary);font-size:1rem">Grand Total</span>
+                      <span style="font-weight:800;color:var(--color-text-primary);font-size:1.375rem">$3,021.03</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Payment Info -->
+              <div style="border-top:1px solid var(--color-border);padding-top:1.5rem;margin-bottom:1.5rem">
+                <div style="font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--color-text-tertiary);margin-bottom:0.75rem">Payment Information</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;font-size:0.875rem">
+                  <div>
+                    <span style="color:var(--color-text-tertiary);display:block;margin-bottom:0.25rem">Method</span>
+                    <span style="color:var(--color-text-primary);font-weight:500"><i class="fab fa-cc-visa"></i> Visa **** 4242</span>
+                  </div>
+                  <div>
+                    <span style="color:var(--color-text-tertiary);display:block;margin-bottom:0.25rem">Transaction ID</span>
+                    <span style="color:var(--color-text-primary);font-weight:500;font-size:0.75rem">TXN-8A3F2D1C</span>
+                  </div>
+                  <div>
+                    <span style="color:var(--color-text-tertiary);display:block;margin-bottom:0.25rem">Status</span>
+                    <span class="badge badge-success">Paid</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Notes -->
+              <div style="border-top:1px solid var(--color-border);padding-top:1.5rem">
+                <div style="font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--color-text-tertiary);margin-bottom:0.5rem">Notes & Terms</div>
+                <p style="font-size:0.813rem;color:var(--color-text-secondary);margin:0;line-height:1.6">
+                  Payment is due within 14 days. Late payments are subject to a 1.5% monthly service charge.<br>
+                  Thank you for your business! If you have any questions regarding this invoice, please contact our billing department at billing@panelpro.io.
+                </p>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="footer no-print">
+        <span>&copy; 2026 PanelPro. All rights reserved.</span>
+        <span style="display:flex;gap:1rem">
+          <a href="#" style="color:inherit;text-decoration:none">Privacy</a>
+          <a href="#" style="color:inherit;text-decoration:none">Terms</a>
+          <a href="#" style="color:inherit;text-decoration:none">Support</a>
+        </span>
+      </footer>
+
+    </div>
+  </div>
+
+</body>
+</html>

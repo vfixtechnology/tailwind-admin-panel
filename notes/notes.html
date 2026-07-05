@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notes — PanelPro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/app.js"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+  <style>
+    .notes-toolbar { display:flex;align-items:center;gap:0.75rem;margin-bottom:1.5rem;flex-wrap:wrap; }
+    .notes-toolbar .search-box { flex:1;min-width:200px;position:relative; }
+    .notes-toolbar .search-box input { width:100%;padding:0.5rem 0.75rem 0.5rem 2.25rem;border:1px solid var(--border-color);border-radius:var(--radius-xs);font-size:0.813rem;background:var(--bg-body);color:var(--text-primary);outline:none; }
+    .notes-toolbar .search-box input:focus { border-color:var(--primary); }
+    .notes-toolbar .search-box i { position:absolute;left:0.75rem;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:0.75rem; }
+    .notes-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem; }
+    .notes-grid.list { grid-template-columns:1fr; }
+    .note-card { background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius);padding:1.25rem;transition:var(--transition);cursor:pointer;position:relative;overflow:hidden; }
+    .note-card:hover { box-shadow:var(--shadow-md);transform:translateY(-2px); }
+    .note-card .color-bar { position:absolute;top:0;left:0;right:0;height:4px; }
+    .note-card .note-pin { position:absolute;top:1rem;right:1rem;color:var(--text-muted);cursor:pointer;transition:var(--transition);font-size:0.875rem; }
+    .note-card .note-pin.pinned { color:#f59e0b; }
+    .note-card .note-title { font-size:1rem;font-weight:700;color:var(--text-primary);margin-bottom:0.5rem;padding-right:1.5rem; }
+    .note-card .note-text { font-size:0.813rem;color:var(--text-secondary);line-height:1.6;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden; }
+    .note-card .note-footer { display:flex;align-items:center;justify-content:space-between;margin-top:1rem;padding-top:0.75rem;border-top:1px solid var(--border-color); }
+    .note-card .note-date { font-size:0.688rem;color:var(--text-muted); }
+    .note-card .note-category { font-size:0.625rem;padding:2px 8px;border-radius:8px;font-weight:600; }
+    .note-card .note-actions { display:flex;gap:0.5rem; }
+    .note-card .note-actions button { border:none;background:none;color:var(--text-muted);cursor:pointer;padding:2px;font-size:0.813rem;transition:var(--transition); }
+    .note-card .note-actions button:hover { color:var(--primary); }
+    .category-chip { padding:0.375rem 0.75rem;border-radius:20px;font-size:0.75rem;font-weight:500;cursor:pointer;transition:var(--transition);border:1px solid var(--border-color);background:var(--bg-card);color:var(--text-secondary); }
+    .category-chip:hover { border-color:var(--primary);color:var(--primary); }
+    .category-chip.active { background:var(--primary);color:#fff;border-color:var(--primary); }
+  </style>
+</head>
+<body>
+  <div class="loading-overlay">
+    <div style="text-align:center"><div class="loading-spinner"></div><div class="loading-text">Loading Notes…</div></div>
+  </div>
+  <div class="app-wrapper">
+            <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo"><i class="fas fa-chart-pie"></i></div>
+        <span class="brand-text">PanelPro</span>
+      </div>
+
+      <div class="sidebar-search">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" id="sidebarSearch" placeholder="Search menu…" autocomplete="off">
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-label">Main</div>
+        <a class="nav-item has-sub" href="#">
+  <span class="nav-icon"><i class="fas fa-th-large"></i></span>
+  <span class="nav-text">Dashboard</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../index.html"><span class="nav-text">Dashboard V1</span></a>
+  <a class="nav-item" href="../dashboard-2.html"><span class="nav-text">Dashboard V2</span></a>
+  <a class="nav-item" href="../dashboard-3.html"><span class="nav-text">Dashboard V3</span></a>
+</div>
+
+
+        <div class="nav-label">Apps</div>
+        <a class="nav-item" href="../calendar/calendar.html">
+  <span class="nav-icon"><i class="fas fa-calendar-alt"></i></span>
+  <span class="nav-text">Calendar</span>
+</a>
+
+        <a class="nav-item" href="../email/inbox.html">
+  <span class="nav-icon"><i class="fas fa-inbox"></i></span>
+  <span class="nav-text">Inbox</span>
+  <span class="nav-badge">12</span>
+</a>
+
+        <a class="nav-item" href="../chat/chat.html">
+  <span class="nav-icon"><i class="fas fa-comments"></i></span>
+  <span class="nav-text">Chat</span>
+</a>
+
+        <a class="nav-item" href="../kanban/kanban.html">
+  <span class="nav-icon"><i class="fas fa-columns"></i></span>
+  <span class="nav-text">Kanban</span>
+</a>
+
+        <a class="nav-item" href="../tasks/tasks.html">
+  <span class="nav-icon"><i class="fas fa-tasks"></i></span>
+  <span class="nav-text">Tasks</span>
+</a>
+
+        <a class="nav-item active" href="../notes/notes.html">
+  <span class="nav-icon"><i class="fas fa-sticky-note"></i></span>
+  <span class="nav-text">Notes</span>
+</a>
+
+        <a class="nav-item" href="../file-manager/file-manager.html">
+  <span class="nav-icon"><i class="fas fa-folder"></i></span>
+  <span class="nav-text">File Manager</span>
+</a>
+
+
+        <div class="nav-label">Management</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-users"></i></span>
+  <span class="nav-text">Users</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../users/list.html"><span class="nav-text">User List</span></a>
+  <a class="nav-item" href="../users/detail.html"><span class="nav-text">User Detail</span></a>
+  <a class="nav-item" href="../users/create.html"><span class="nav-text">Create User</span></a>
+  <a class="nav-item" href="../users/edit.html"><span class="nav-text">Edit User</span></a>
+  <a class="nav-item" href="../users/roles.html"><span class="nav-text">Roles</span></a>
+  <a class="nav-item" href="../users/permissions.html"><span class="nav-text">Permissions</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-box"></i></span>
+  <span class="nav-text">Products</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../products/list.html"><span class="nav-text">Product List</span></a>
+  <a class="nav-item" href="../products/detail.html"><span class="nav-text">Product Detail</span></a>
+  <a class="nav-item" href="../products/create.html"><span class="nav-text">Create Product</span></a>
+  <a class="nav-item" href="../products/edit.html"><span class="nav-text">Edit Product</span></a>
+  <a class="nav-item" href="../products/categories.html"><span class="nav-text">Categories</span></a>
+  <a class="nav-item" href="../products/brands.html"><span class="nav-text">Brands</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-shopping-cart"></i></span>
+  <span class="nav-text">Orders</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../orders/orders.html"><span class="nav-text">Orders List</span></a>
+  <a class="nav-item" href="../orders/detail.html"><span class="nav-text">Order Detail</span></a>
+  <a class="nav-item" href="../orders/invoice.html"><span class="nav-text">Invoice</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-address-book"></i></span>
+  <span class="nav-text">Customers</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../customers/list.html"><span class="nav-text">Customer List</span></a>
+  <a class="nav-item" href="../customers/detail.html"><span class="nav-text">Customer Detail</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-newspaper"></i></span>
+  <span class="nav-text">Posts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../posts/posts.html"><span class="nav-text">All Posts</span></a>
+  <a class="nav-item" href="../posts/create.html"><span class="nav-text">Create Post</span></a>
+  <a class="nav-item" href="../posts/edit.html"><span class="nav-text">Edit Post</span></a>
+  <a class="nav-item" href="../posts/detail.html"><span class="nav-text">Post Detail</span></a>
+  <a class="nav-item" href="../posts/categories.html"><span class="nav-text">Categories</span></a>
+  <a class="nav-item" href="../posts/tags.html"><span class="nav-text">Tags</span></a>
+</div>
+
+
+        <div class="nav-label">Profile</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-id-card"></i></span>
+  <span class="nav-text">Profile</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../profile/profile.html"><span class="nav-text">Profile</span></a>
+  <a class="nav-item" href="../profile/edit.html"><span class="nav-text">Edit Profile</span></a>
+  <a class="nav-item" href="../profile/security.html"><span class="nav-text">Security</span></a>
+  <a class="nav-item" href="../profile/privacy.html"><span class="nav-text">Privacy</span></a>
+  <a class="nav-item" href="../profile/notifications.html"><span class="nav-text">Notifications</span></a>
+  <a class="nav-item" href="../profile/sessions.html"><span class="nav-text">Sessions</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-cog"></i></span>
+  <span class="nav-text">Settings</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../settings/settings.html"><span class="nav-text">General</span></a>
+  <a class="nav-item" href="../settings/api-tokens.html"><span class="nav-text">API Tokens</span></a>
+  <a class="nav-item" href="../settings/two-factor.html"><span class="nav-text">Two Factor</span></a>
+</div>
+
+
+        <div class="nav-label">UI Kit</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-puzzle-piece"></i></span>
+  <span class="nav-text">Components</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../components/buttons.html"><span class="nav-text">Buttons</span></a>
+  <a class="nav-item" href="../components/cards.html"><span class="nav-text">Cards</span></a>
+  <a class="nav-item" href="../components/alerts.html"><span class="nav-text">Alerts</span></a>
+  <a class="nav-item" href="../components/modals.html"><span class="nav-text">Modals</span></a>
+  <a class="nav-item" href="../components/tabs.html"><span class="nav-text">Tabs</span></a>
+  <a class="nav-item" href="../components/timeline.html"><span class="nav-text">Timeline</span></a>
+  <a class="nav-item" href="../components/pagination.html"><span class="nav-text">Pagination</span></a>
+  <a class="nav-item" href="../components/skeletons.html"><span class="nav-text">Skeletons</span></a>
+  <a class="nav-item" href="../components/empty-states.html"><span class="nav-text">Empty States</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-wpforms"></i></span>
+  <span class="nav-text">Forms</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../forms/basic.html"><span class="nav-text">Basic</span></a>
+  <a class="nav-item" href="../forms/validation.html"><span class="nav-text">Validation</span></a>
+  <a class="nav-item" href="../forms/wizard.html"><span class="nav-text">Wizard</span></a>
+  <a class="nav-item" href="../forms/editors.html"><span class="nav-text">Editors</span></a>
+  <a class="nav-item" href="../forms/upload.html"><span class="nav-text">Upload</span></a>
+  <a class="nav-item" href="../forms/pickers.html"><span class="nav-text">Pickers</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-table"></i></span>
+  <span class="nav-text">Tables</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../tables/basic.html"><span class="nav-text">Basic</span></a>
+  <a class="nav-item" href="../tables/datatables.html"><span class="nav-text">DataTables</span></a>
+  <a class="nav-item" href="../tables/gridjs.html"><span class="nav-text">Grid.js</span></a>
+  <a class="nav-item" href="../tables/tabulator.html"><span class="nav-text">Tabulator</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-chart-pie"></i></span>
+  <span class="nav-text">Charts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../charts/apexcharts.html"><span class="nav-text">ApexCharts</span></a>
+  <a class="nav-item" href="../charts/chartjs.html"><span class="nav-text">Chart.js</span></a>
+  <a class="nav-item" href="../charts/echarts.html"><span class="nav-text">ECharts</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-window-maximize"></i></span>
+  <span class="nav-text">Layouts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../layouts/horizontal.html"><span class="nav-text">Horizontal</span></a>
+  <a class="nav-item" href="../layouts/mini-sidebar.html"><span class="nav-text">Mini Sidebar</span></a>
+  <a class="nav-item" href="../layouts/boxed.html"><span class="nav-text">Boxed</span></a>
+  <a class="nav-item" href="../layouts/rtl.html"><span class="nav-text">RTL</span></a>
+</div>
+
+
+        <div class="nav-label">System</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-lock"></i></span>
+  <span class="nav-text">Auth</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../auth/login.html"><span class="nav-text">Login</span></a>
+  <a class="nav-item" href="../auth/register.html"><span class="nav-text">Register</span></a>
+  <a class="nav-item" href="../auth/forgot-password.html"><span class="nav-text">Forgot Password</span></a>
+  <a class="nav-item" href="../auth/reset-password.html"><span class="nav-text">Reset Password</span></a>
+  <a class="nav-item" href="../auth/two-factor.html"><span class="nav-text">Two Factor</span></a>
+  <a class="nav-item" href="../auth/lock-screen.html"><span class="nav-text">Lock Screen</span></a>
+  <a class="nav-item" href="../auth/otp-verification.html"><span class="nav-text">OTP Verify</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-exclamation-triangle"></i></span>
+  <span class="nav-text">Errors</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../errors/401.html"><span class="nav-text">401</span></a>
+  <a class="nav-item" href="../errors/403.html"><span class="nav-text">403</span></a>
+  <a class="nav-item" href="../errors/404.html"><span class="nav-text">404</span></a>
+  <a class="nav-item" href="../errors/500.html"><span class="nav-text">500</span></a>
+  <a class="nav-item" href="../errors/503.html"><span class="nav-text">503</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-ellipsis-h"></i></span>
+  <span class="nav-text">Extras</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../extras/pricing.html"><span class="nav-text">Pricing</span></a>
+  <a class="nav-item" href="../extras/faq.html"><span class="nav-text">FAQ</span></a>
+  <a class="nav-item" href="../extras/help-center.html"><span class="nav-text">Help Center</span></a>
+  <a class="nav-item" href="../extras/coming-soon.html"><span class="nav-text">Coming Soon</span></a>
+  <a class="nav-item" href="../extras/maintenance.html"><span class="nav-text">Maintenance</span></a>
+</div>
+
+      </nav>
+    </aside>
+
+    <div class="main-content">
+      <header class="navbar">
+        <div class="navbar-left">
+          <button class="nav-btn d-lg-none" data-sidebar-toggle="mobile" aria-label="Toggle sidebar"><i class="fas fa-bars"></i></button>
+          <button class="nav-btn d-none d-lg-flex" data-sidebar-toggle="collapse" aria-label="Collapse sidebar"><i class="fas fa-arrow-left"></i></button>
+          <div class="d-none d-sm-block"><div class="page-title" style="font-size:1rem;margin:0">Notes</div></div>
+        </div>
+        <div class="navbar-right">
+          <button class="nav-btn" data-modal="#searchModal" aria-label="Search"><i class="fas fa-search"></i></button>
+          <button class="nav-btn" data-theme-toggle aria-label="Toggle theme"><i class="fas fa-moon show-dark"></i><i class="fas fa-sun show-light"></i></button>
+          <button class="nav-btn d-none d-sm-flex" data-fullscreen aria-label="Fullscreen"><i class="fas fa-expand"></i></button>
+          <div style="position:relative">
+            <button class="nav-btn" data-dropdown="#notifDropdown" aria-label="Notifications"><i class="fas fa-bell"></i><span class="badge-count">5</span></button>
+            <div class="dropdown-menu notif-dropdown" id="notifDropdown">
+              <div class="dropdown-header">Notifications</div>
+              <div class="notif-list">
+                <a class="notif-item" href="#"><div class="notif-icon" style="background:var(--color-primary-light);color:var(--color-primary)"><i class="fas fa-shopping-cart"></i></div><div class="notif-content"><div class="notif-title">New order placed</div><div class="notif-desc">Order #ORD-2024-0042 placed.</div><div class="notif-time">2 min ago</div></div></a>
+                <a class="notif-item" href="#"><div class="notif-icon" style="background:var(--color-success-light);color:var(--color-success)"><i class="fas fa-user-plus"></i></div><div class="notif-content"><div class="notif-title">New user registered</div><div class="notif-desc">Sarah Chen created an account.</div><div class="notif-time">15 min ago</div></div></a>
+                <a class="notif-item" href="#"><div class="notif-icon" style="background:var(--color-warning-light);color:var(--color-warning)"><i class="fas fa-exclamation-triangle"></i></div><div class="notif-content"><div class="notif-title">Low stock warning</div><div class="notif-desc">Wireless Mouse has 3 units left.</div><div class="notif-time">1 hour ago</div></div></a>
+                <a class="notif-item" href="#"><div class="notif-icon" style="background:var(--color-info-light);color:var(--color-info)"><i class="fas fa-credit-card"></i></div><div class="notif-content"><div class="notif-title">Payment received</div><div class="notif-desc">$1,299.00 from Acme Corp.</div><div class="notif-time">3 hours ago</div></div></a>
+                <a class="notif-item" href="#"><div class="notif-icon" style="background:var(--color-danger-light);color:var(--color-danger)"><i class="fas fa-times-circle"></i></div><div class="notif-content"><div class="notif-title">Failed payment</div><div class="notif-desc">Invoice #INV-0231 failed.</div><div class="notif-time">5 hours ago</div></div></a>
+              </div>
+              <div style="padding:0.625rem;border-top:1px solid var(--color-border);text-align:center"><a href="#" style="font-size:0.813rem;color:var(--color-primary);font-weight:600;text-decoration:none">View all</a></div>
+            </div>
+          </div>
+          <div style="position:relative">
+            <button class="nav-btn" data-dropdown="#msgDropdown" aria-label="Messages"><i class="fas fa-envelope"></i><span class="badge-dot"></span></button>
+            <div class="dropdown-menu msg-dropdown" id="msgDropdown">
+              <div class="dropdown-header">Messages</div>
+              <div style="max-height:320px;overflow-y:auto">
+                <a class="msg-item" href="#"><div class="msg-avatar">JD</div><div class="msg-content"><div class="msg-name">John Doe</div><div class="msg-text">Review latest mockups?</div><div class="msg-time">5 min ago</div></div></a>
+                <a class="msg-item" href="#"><div class="msg-avatar">SC</div><div class="msg-content"><div class="msg-name">Sarah Chen</div><div class="msg-text">Quarterly report ready.</div><div class="msg-time">25 min ago</div></div></a>
+                <a class="msg-item" href="#"><div class="msg-avatar">MR</div><div class="msg-content"><div class="msg-name">Mike Rodriguez</div><div class="msg-text">API endpoints updated.</div><div class="msg-time">1 hour ago</div></div></a>
+                <a class="msg-item" href="#"><div class="msg-avatar">AL</div><div class="msg-content"><div class="msg-name">Alice Liu</div><div class="msg-text">Meeting at 3pm.</div><div class="msg-time">2 hours ago</div></div></a>
+              </div>
+              <div style="padding:0.625rem;border-top:1px solid var(--color-border);text-align:center"><a href="#" style="font-size:0.813rem;color:var(--color-primary);font-weight:600;text-decoration:none">View all</a></div>
+            </div>
+          </div>
+          <div style="position:relative">
+            <button class="user-dropdown" data-dropdown="#userDropdown">
+              <div class="user-avatar">AD</div>
+              <div class="user-info d-none d-md-block"><div class="user-name">Alex Durant</div><div class="user-role">Administrator</div></div>
+              <i class="fas fa-chevron-down" style="font-size:0.625rem;color:var(--color-text-tertiary)"></i>
+            </button>
+            <div class="dropdown-menu" id="userDropdown">
+              <a class="dropdown-item" href="#"><span class="icon"><i class="fas fa-user"></i></span> My Profile</a>
+              <a class="dropdown-item" href="#"><span class="icon"><i class="fas fa-cog"></i></span> Account Settings</a>
+              <a class="dropdown-item" href="#"><span class="icon"><i class="fas fa-credit-card"></i></span> Billing</a>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item" onclick="showToast('info','Signed out','You have been logged out.')"><span class="icon"><i class="fas fa-sign-out-alt"></i></span> Sign Out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="breadcrumb-wrapper">
+        <div>
+          <h1 class="page-title">Notes</h1>
+          <p class="page-subtitle">Capture and organize your ideas.</p>
+        </div>
+        <div class="breadcrumb">
+          <a href="../index.html">Home</a>
+          <span class="separator"><i class="fas fa-chevron-right"></i></span>
+          <span class="current">Notes</span>
+        </div>
+      </div>
+
+      <div class="content-area">
+        <div class="content-wrapper">
+          <div class="notes-toolbar">
+            <div class="search-box">
+              <i class="fas fa-search"></i>
+              <input type="text" id="noteSearch" placeholder="Search notes…" oninput="filterNotes()">
+            </div>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+              <span class="category-chip active" data-cat="all" onclick="filterByCategory('all')">All</span>
+              <span class="category-chip" data-cat="personal" onclick="filterByCategory('personal')">Personal</span>
+              <span class="category-chip" data-cat="work" onclick="filterByCategory('work')">Work</span>
+              <span class="category-chip" data-cat="ideas" onclick="filterByCategory('ideas')">Ideas</span>
+              <span class="category-chip" data-cat="todo" onclick="filterByCategory('todo')">To-Do</span>
+              <span class="category-chip" data-cat="important" onclick="filterByCategory('important')">Important</span>
+            </div>
+            <button class="btn btn-sm btn-secondary" onclick="toggleNoteView()" id="viewToggle"><i class="fas fa-list"></i></button>
+            <button class="btn btn-primary btn-sm" onclick="$('#addNoteModal').addClass('show')"><i class="fas fa-plus"></i> Add Note</button>
+          </div>
+
+          <div class="notes-grid" id="notesGrid">
+            <div class="note-card" data-category="work" data-pinned="true">
+              <div class="color-bar" style="background:#6366f1"></div>
+              <i class="fas fa-thumbtack note-pin pinned" onclick="togglePin(this)"></i>
+              <div class="note-title">Q3 Project Roadmap</div>
+              <div class="note-text">Key milestones for Q3: 1. Launch v2.1 by mid-July 2. Complete API migration 3. Hire 2 new developers 4. Start beta testing program. Need to schedule kickoff meeting with stakeholders.</div>
+              <div class="note-footer">
+                <span class="note-date">Jun 28, 2026</span>
+                <span class="note-category" style="background:rgba(99,102,241,0.1);color:#6366f1">Work</span>
+                <div class="note-actions">
+                  <button onclick="showToast('Edit note','info')"><i class="fas fa-edit"></i></button>
+                  <button onclick="showToast('Note deleted','info');$(this).closest('.note-card').remove()"><i class="fas fa-trash"></i></button>
+                </div>
+              </div>
+            </div>
+            <div class="note-card" data-category="ideas" data-pinned="true">
+              <div class="color-bar" style="background:#10b981"></div>
+              <i class="fas fa-thumbtack note-pin pinned" onclick="togglePin(this)"></i>
+              <div class="note-title">App Feature Ideas</div>
+              <div class="note-text">Brainstorming new features: - Dark mode scheduling - Collaborative whiteboard - Voice notes integration - AI-powered search - Real-time collaborative editing. Prioritize based on user feedback.</div>
+              <div class="note-footer">
+                <span class="note-date">Jun 27, 2026</span>
+                <span class="note-category" style="background:rgba(16,185,129,0.1);color:#16a34a">Ideas</span>
+                <div class="note-actions">
+                  <button onclick="showToast('Edit note','info')"><i class="fas fa-edit"></i></button>
+                  <button onclick="showToast('Note deleted','info');$(this).closest('.note-card').remove()"><i class="fas fa-trash"></i></button>
+                </div>
+              </div>
+            </div>
+            <div class="note-card" data-category="personal" data-pinned="false">
+              <div class="color-bar" style="background:#f59e0b"></div>
+              <i class="fas fa-thumbtack note-pin" onclick="togglePin(this)"></i>
+              <div class="note-title">Weekend Grocery List</div>
+              <div class="note-text">Produce: avocados, spinach, tomatoes, berries. Dairy: milk, eggs, greek yogurt. Meat: chicken breast, salmon. Pantry: olive oil, rice, pasta. Don't forget to check farmers market on Saturday morning!</div>
+              <div class="note-footer">
+                <span class="note-date">Jun 26, 2026</span>
+                <span class="note-category" style="background:rgba(245,158,11,0.1);color:#d97706">Personal</span>
+                <div class="note-actions">
+                  <button onclick="showToast('Edit note','info')"><i class="fas fa-edit"></i></button>
+                  <button onclick="showToast('Note deleted','info');$(this).closest('.note-card').remove()"><i class="fas fa-trash"></i></button>
+                </div>
+              </div>
+            </div>
+            <div class="note-card" data-category="todo" data-pinned="false">
+              <div class="color-bar" style="background:#3b82f6"></div>
+              <i class="fas fa-thumbtack note-pin" onclick="togglePin(this)"></i>
+              <div class="note-title">Weekly To-Do List</div>
+              <div class="note-text">[ ] Complete quarterly report [ ] Review pull requests [ ] Update team on project status [ ] Prepare for client presentation [ ] Fix critical bug in payment module [ ] Write unit tests</div>
+              <div class="note-footer">
+                <span class="note-date">Jun 25, 2026</span>
+                <span class="note-category" style="background:rgba(59,130,246,0.1);color:#3b82f6">To-Do</span>
+                <div class="note-actions">
+                  <button onclick="showToast('Edit note','info')"><i class="fas fa-edit"></i></button>
+                  <button onclick="showToast('Note deleted','info');$(this).closest('.note-card').remove()"><i class="fas fa-trash"></i></button>
+                </div>
+              </div>
+            </div>
+            <div class="note-card" data-category="important" data-pinned="false">
+              <div class="color-bar" style="background:#ef4444"></div>
+              <i class="fas fa-thumbtack note-pin" onclick="togglePin(this)"></i>
+              <div class="note-title">Server Migration Checklist</div>
+              <div class="note-text">CRITICAL: Migrate databases before Friday. Steps: 1. Create full backup 2. Set up new server 3. Test connection strings 4. Migrate data 5. Update DNS 6. Monitor for 24h 7. Decommission old server.</div>
+              <div class="note-footer">
+                <span class="note-date">Jun 24, 2026</span>
+                <span class="note-category" style="background:rgba(239,68,68,0.1);color:#dc2626">Important</span>
+                <div class="note-actions">
+                  <button onclick="showToast('Edit note','info')"><i class="fas fa-edit"></i></button>
+                  <button onclick="showToast('Note deleted','info');$(this).closest('.note-card').remove()"><i class="fas fa-trash"></i></button>
+                </div>
+              </div>
+            </div>
+            <div class="note-card" data-category="work" data-pinned="false">
+              <div class="color-bar" style="background:#8b5cf6"></div>
+              <i class="fas fa-thumbtack note-pin" onclick="togglePin(this)"></i>
+              <div class="note-title">Meeting Notes - Sprint Planning</div>
+              <div class="note-text">Sprint 24 Planning: Team capacity - 48 story points. Top priorities: User auth module (13pts), Dashboard redesign (8pts), API optimization (5pts). Notes: Need to allocate time for tech debt.</div>
+              <div class="note-footer">
+                <span class="note-date">Jun 23, 2026</span>
+                <span class="note-category" style="background:rgba(139,92,246,0.1);color:#8b5cf6">Work</span>
+                <div class="note-actions">
+                  <button onclick="showToast('Edit note','info')"><i class="fas fa-edit"></i></button>
+                  <button onclick="showToast('Note deleted','info');$(this).closest('.note-card').remove()"><i class="fas fa-trash"></i></button>
+                </div>
+              </div>
+            </div>
+            <div class="note-card" data-category="ideas" data-pinned="false">
+              <div class="color-bar" style="background:#14b8a6"></div>
+              <i class="fas fa-thumbtack note-pin" onclick="togglePin(this)"></i>
+              <div class="note-title">Book Recommendations</div>
+              <div class="note-text">Books to read this summer: 1. "Designing Data-Intensive Applications" by Kleppmann 2. "System Design Interview" by Alex Xu 3. "The Pragmatic Programmer" 4. "Clean Code" by Uncle Bob. Start with #1.</div>
+              <div class="note-footer">
+                <span class="note-date">Jun 22, 2026</span>
+                <span class="note-category" style="background:rgba(20,184,166,0.1);color:#14b8a6">Ideas</span>
+                <div class="note-actions">
+                  <button onclick="showToast('Edit note','info')"><i class="fas fa-edit"></i></button>
+                  <button onclick="showToast('Note deleted','info');$(this).closest('.note-card').remove()"><i class="fas fa-trash"></i></button>
+                </div>
+              </div>
+            </div>
+            <div class="note-card" data-category="personal" data-pinned="false">
+              <div class="color-bar" style="background:#ec4899"></div>
+              <i class="fas fa-thumbtack note-pin" onclick="togglePin(this)"></i>
+              <div class="note-title">Workout Routine</div>
+              <div class="note-text">Weekly workout plan: Mon - Chest/Triceps, Tue - Back/Biceps, Wed - Legs, Thu - Shoulders/Abs, Fri - Full body, Sat - Cardio/HIIT, Sun - Rest/Stretch. Increase weights by 5% each week.</div>
+              <div class="note-footer">
+                <span class="note-date">Jun 20, 2026</span>
+                <span class="note-category" style="background:rgba(236,72,153,0.1);color:#ec4899">Personal</span>
+                <div class="note-actions">
+                  <button onclick="showToast('Edit note','info')"><i class="fas fa-edit"></i></button>
+                  <button onclick="showToast('Note deleted','info');$(this).closest('.note-card').remove()"><i class="fas fa-trash"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <span>&copy; 2026 PanelPro. All rights reserved.</span>
+        <span style="display:flex;gap:1rem">
+          <a href="#" style="color:inherit;text-decoration:none">Privacy</a>
+          <a href="#" style="color:inherit;text-decoration:none">Terms</a>
+          <a href="#" style="color:inherit;text-decoration:none">Support</a>
+        </span>
+      </footer>
+    </div>
+  </div>
+
+  <button id="scroll-top" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></button>
+
+  <div class="modal-overlay" id="searchModal">
+    <div class="modal-content" style="max-width:600px">
+      <div class="modal-header"><span class="modal-title">Search</span><button class="modal-close" data-modal-close>&times;</button></div>
+      <div class="modal-body">
+        <div class="form-group" style="margin-bottom:1rem">
+          <div style="position:relative">
+            <i class="fas fa-search" style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--color-text-tertiary)"></i>
+            <input type="text" class="form-input" placeholder="Search notes…" style="padding-left:2.5rem" autofocus>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="addNoteModal">
+    <div class="modal-content" style="max-width:550px">
+      <div class="modal-header"><span class="modal-title">Add New Note</span><button class="modal-close" data-modal-close>&times;</button></div>
+      <div class="modal-body">
+        <div class="form-group"><label>Note Title</label><input type="text" class="form-input" id="noteTitleInput" placeholder="Enter note title"></div>
+        <div class="form-group"><label>Content</label><textarea class="form-input" id="noteContentInput" rows="6" placeholder="Write your note here…"></textarea></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+          <div class="form-group"><label>Category</label><select class="form-input" id="noteCategoryInput"><option value="personal">Personal</option><option value="work">Work</option><option value="ideas">Ideas</option><option value="todo">To-Do</option><option value="important">Important</option></select></div>
+          <div class="form-group"><label>Color</label><select class="form-input" id="noteColorInput"><option value="#6366f1">Indigo</option><option value="#10b981">Green</option><option value="#f59e0b">Yellow</option><option value="#3b82f6">Blue</option><option value="#ef4444">Red</option><option value="#8b5cf6">Purple</option><option value="#ec4899">Pink</option><option value="#f97316">Orange</option></select></div>
+        </div>
+        <div class="form-group" style="display:flex;align-items:center;gap:0.75rem">
+          <label style="margin-bottom:0">Pin note</label>
+          <label class="toggle-switch"><input type="checkbox" id="notePinInput"><span class="slider"></span></label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-modal-close>Cancel</button>
+        <button class="btn btn-primary" onclick="addNote()"><i class="fas fa-plus"></i> Add Note</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var isListView = false;
+    function togglePin(el) {
+      $(el).toggleClass('pinned');
+      showToast($(el).hasClass('pinned') ? 'Note pinned' : 'Note unpinned','info');
+    }
+    function toggleNoteView() {
+      isListView = !isListView;
+      $('#notesGrid').toggleClass('list', isListView);
+      $('#viewToggle').html('<i class="fas fa-'+(isListView?'th-large':'list')+'"></i>');
+    }
+    function filterByCategory(cat) {
+      $('.category-chip').removeClass('active');
+      $('.category-chip[data-cat="'+cat+'"]').addClass('active');
+      if (cat === 'all') {
+        $('#notesGrid .note-card').show();
+      } else {
+        $('#notesGrid .note-card').each(function() {
+          $(this).toggle($(this).data('category') === cat);
+        });
+      }
+    }
+    function filterNotes() {
+      var q = $('#noteSearch').val().toLowerCase();
+      $('#notesGrid .note-card').each(function() {
+        var text = $(this).find('.note-title').text().toLowerCase() + ' ' + $(this).find('.note-text').text().toLowerCase();
+        $(this).toggle(text.includes(q));
+      });
+    }
+    function addNote() {
+      var title = $('#noteTitleInput').val().trim();
+      if (!title) { showToast('Please enter a title','warning'); return; }
+      var content = $('#noteContentInput').val().trim() || 'No content';
+      var cat = $('#noteCategoryInput').val();
+      var color = $('#noteColorInput').val();
+      var pinned = $('#notePinInput').is(':checked');
+      var catLabels = {personal:'Personal',work:'Work',ideas:'Ideas',todo:'To-Do',important:'Important'};
+      var catColors = {personal:'#f59e0b',work:'#6366f1',ideas:'#10b981',todo:'#3b82f6',important:'#ef4444'};
+      var now = new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+      var html = '<div class="note-card" data-category="'+cat+'" data-pinned="'+pinned+'">' +
+        '<div class="color-bar" style="background:'+color+'"></div>' +
+        '<i class="fas fa-thumbtack note-pin'+(pinned?' pinned':'')+'" onclick="togglePin(this)"></i>' +
+        '<div class="note-title">'+title+'</div>' +
+        '<div class="note-text">'+content+'</div>' +
+        '<div class="note-footer"><span class="note-date">'+now+'</span>' +
+        '<span class="note-category" style="background:rgba('+hexToRgb(catColors[cat])+',0.1);color:'+catColors[cat]+'">'+catLabels[cat]+'</span>' +
+        '<div class="note-actions"><button onclick="showToast(\'Edit note\',\'info\')"><i class="fas fa-edit"></i></button>' +
+        '<button onclick="showToast(\'Note deleted\',\'info\');$(this).closest(\'.note-card\').remove()"><i class="fas fa-trash"></i></button></div></div></div>';
+      $('#notesGrid').prepend(html);
+      showToast('Note added successfully','success');
+      $('#addNoteModal').removeClass('show');
+      $('#noteTitleInput').val('');$('#noteContentInput').val('');
+    }
+    function hexToRgb(hex) {
+      var r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
+      return r+','+g+','+b;
+    }
+  </script>
+</body>
+</html>

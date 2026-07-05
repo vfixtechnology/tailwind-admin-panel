@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>File Manager — PanelPro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/app.js"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+  <style>
+    .fm-layout { display:flex;height:calc(100vh - var(--header-height) - 120px);min-height:500px;background:var(--bg-card);border-radius:var(--radius);border:1px solid var(--border-color);overflow:hidden; }
+    .fm-sidebar { width:220px;flex-shrink:0;border-right:1px solid var(--border-color);padding:0.75rem 0;overflow-y:auto;background:var(--bg-card); }
+    .fm-sidebar .fm-item { display:flex;align-items:center;gap:0.625rem;padding:0.5rem 1.25rem;font-size:0.813rem;color:var(--text-secondary);cursor:pointer;transition:var(--transition);border:none;background:none;width:100%;text-align:left;font-family:inherit;border-radius:0; }
+    .fm-sidebar .fm-item:hover { background:var(--bg-body);color:var(--text-primary); }
+    .fm-sidebar .fm-item.active { background:rgba(99,102,241,0.08);color:var(--primary);font-weight:600;border-right:3px solid var(--primary); }
+    .fm-sidebar .fm-item i { width:18px;text-align:center;font-size:0.813rem; }
+    .fm-sidebar .fm-label { font-size:0.563rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);padding:0.75rem 1.25rem 0.25rem; }
+    .fm-sidebar .folder-tree { padding-left:0.5rem; }
+    .fm-sidebar .folder-tree .fm-item { padding-left:2rem;font-size:0.75rem; }
+    .fm-main { flex:1;display:flex;flex-direction:column;min-width:0; }
+    .fm-toolbar { padding:0.75rem 1.25rem;border-bottom:1px solid var(--border-color);display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap; }
+    .fm-toolbar .breadcrumb-fm { display:flex;align-items:center;gap:0.375rem;font-size:0.813rem;flex:1; }
+    .fm-toolbar .breadcrumb-fm a { color:var(--text-secondary);text-decoration:none; }
+    .fm-toolbar .breadcrumb-fm a:hover { color:var(--primary); }
+    .fm-toolbar .breadcrumb-fm span { color:var(--text-primary);font-weight:600; }
+    .fm-toolbar .breadcrumb-fm .sep { color:var(--text-muted);font-size:0.625rem; }
+    .fm-toolbar .view-toggle { display:flex;gap:2px; }
+    .fm-toolbar .view-toggle button { width:32px;height:32px;border:1px solid var(--border-color);background:var(--bg-card);color:var(--text-secondary);border-radius:var(--radius-xs);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--transition);font-size:0.813rem; }
+    .fm-toolbar .view-toggle button.active { background:var(--primary);color:#fff;border-color:var(--primary); }
+    .fm-toolbar .view-toggle button:hover:not(.active) { background:var(--bg-body); }
+    .fm-content { flex:1;overflow-y:auto;padding:1rem; }
+    .fm-content.grid-view { display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:0.75rem;align-content:start; }
+    .fm-content.list-view { display:flex;flex-direction:column; }
+    .fm-item-card { background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-sm);padding:1rem;cursor:pointer;transition:var(--transition);position:relative; }
+    .fm-item-card:hover { box-shadow:var(--shadow-md);border-color:var(--primary); }
+    .fm-item-card .item-icon { font-size:2.5rem;text-align:center;margin-bottom:0.5rem; }
+    .fm-item-card .item-icon.folder { color:#f59e0b; }
+    .fm-item-card .item-icon.file { color:var(--text-muted); }
+    .fm-item-card .item-name { font-size:0.75rem;font-weight:600;color:var(--text-primary);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
+    .fm-item-card .item-meta { font-size:0.625rem;color:var(--text-muted);text-align:center;margin-top:2px; }
+    .fm-item-card .item-check { position:absolute;top:0.5rem;left:0.5rem;width:16px;height:16px;accent-color:var(--primary); }
+    .fm-item-card .item-actions { position:absolute;top:0.5rem;right:0.5rem;display:none;gap:2px; }
+    .fm-item-card:hover .item-actions { display:flex; }
+    .fm-item-card .item-actions button { width:26px;height:26px;border:none;background:var(--bg-card);border-radius:4px;cursor:pointer;color:var(--text-muted);font-size:0.688rem;display:flex;align-items:center;justify-content:center;transition:var(--transition);box-shadow:var(--shadow-sm); }
+    .fm-item-card .item-actions button:hover { color:var(--primary); }
+    .fm-list-item { display:flex;align-items:center;gap:0.75rem;padding:0.5rem 0.75rem;border-bottom:1px solid var(--border-color);cursor:pointer;transition:var(--transition); }
+    .fm-list-item:hover { background:var(--bg-body); }
+    .fm-list-item .item-icon { width:32px;text-align:center;font-size:1.25rem;flex-shrink:0; }
+    .fm-list-item .item-icon.folder { color:#f59e0b; }
+    .fm-list-item .item-icon.file { color:var(--text-muted); }
+    .fm-list-item .item-name { flex:1;font-size:0.813rem;font-weight:500;color:var(--text-primary); }
+    .fm-list-item .item-modified { width:120px;font-size:0.688rem;color:var(--text-muted); }
+    .fm-list-item .item-size { width:80px;font-size:0.688rem;color:var(--text-muted);text-align:right; }
+    .fm-list-item .item-check { width:16px;height:16px;accent-color:var(--primary);flex-shrink:0; }
+    .storage-bar { padding:0.75rem 1.25rem;border-top:1px solid var(--border-color); }
+    .storage-info { display:flex;justify-content:space-between;font-size:0.688rem;color:var(--text-muted);margin-bottom:0.375rem; }
+    .storage-progress { height:6px;background:var(--bg-body);border-radius:3px;overflow:hidden; }
+    .storage-progress .fill { height:100%;border-radius:3px;background:linear-gradient(90deg,var(--primary),#a855f7); }
+    .filter-chips { display:flex;gap:0.375rem;flex-wrap:wrap; }
+    .filter-chips .chip { padding:0.25rem 0.625rem;border:1px solid var(--border-color);border-radius:12px;font-size:0.688rem;cursor:pointer;transition:var(--transition);background:var(--bg-card);color:var(--text-secondary); }
+    .filter-chips .chip:hover { border-color:var(--primary);color:var(--primary); }
+    .filter-chips .chip.active { background:var(--primary);color:#fff;border-color:var(--primary); }
+  </style>
+</head>
+<body>
+  <div class="loading-overlay">
+    <div style="text-align:center"><div class="loading-spinner"></div><div class="loading-text">Loading Files…</div></div>
+  </div>
+  <div class="app-wrapper">
+            <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo"><i class="fas fa-chart-pie"></i></div>
+        <span class="brand-text">PanelPro</span>
+      </div>
+
+      <div class="sidebar-search">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" id="sidebarSearch" placeholder="Search menu…" autocomplete="off">
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-label">Main</div>
+        <a class="nav-item has-sub" href="#">
+  <span class="nav-icon"><i class="fas fa-th-large"></i></span>
+  <span class="nav-text">Dashboard</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../index.html"><span class="nav-text">Dashboard V1</span></a>
+  <a class="nav-item" href="../dashboard-2.html"><span class="nav-text">Dashboard V2</span></a>
+  <a class="nav-item" href="../dashboard-3.html"><span class="nav-text">Dashboard V3</span></a>
+</div>
+
+
+        <div class="nav-label">Apps</div>
+        <a class="nav-item" href="../calendar/calendar.html">
+  <span class="nav-icon"><i class="fas fa-calendar-alt"></i></span>
+  <span class="nav-text">Calendar</span>
+</a>
+
+        <a class="nav-item" href="../email/inbox.html">
+  <span class="nav-icon"><i class="fas fa-inbox"></i></span>
+  <span class="nav-text">Inbox</span>
+  <span class="nav-badge">12</span>
+</a>
+
+        <a class="nav-item" href="../chat/chat.html">
+  <span class="nav-icon"><i class="fas fa-comments"></i></span>
+  <span class="nav-text">Chat</span>
+</a>
+
+        <a class="nav-item" href="../kanban/kanban.html">
+  <span class="nav-icon"><i class="fas fa-columns"></i></span>
+  <span class="nav-text">Kanban</span>
+</a>
+
+        <a class="nav-item" href="../tasks/tasks.html">
+  <span class="nav-icon"><i class="fas fa-tasks"></i></span>
+  <span class="nav-text">Tasks</span>
+</a>
+
+        <a class="nav-item" href="../notes/notes.html">
+  <span class="nav-icon"><i class="fas fa-sticky-note"></i></span>
+  <span class="nav-text">Notes</span>
+</a>
+
+        <a class="nav-item active" href="../file-manager/file-manager.html">
+  <span class="nav-icon"><i class="fas fa-folder"></i></span>
+  <span class="nav-text">File Manager</span>
+</a>
+
+
+        <div class="nav-label">Management</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-users"></i></span>
+  <span class="nav-text">Users</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../users/list.html"><span class="nav-text">User List</span></a>
+  <a class="nav-item" href="../users/detail.html"><span class="nav-text">User Detail</span></a>
+  <a class="nav-item" href="../users/create.html"><span class="nav-text">Create User</span></a>
+  <a class="nav-item" href="../users/edit.html"><span class="nav-text">Edit User</span></a>
+  <a class="nav-item" href="../users/roles.html"><span class="nav-text">Roles</span></a>
+  <a class="nav-item" href="../users/permissions.html"><span class="nav-text">Permissions</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-box"></i></span>
+  <span class="nav-text">Products</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../products/list.html"><span class="nav-text">Product List</span></a>
+  <a class="nav-item" href="../products/detail.html"><span class="nav-text">Product Detail</span></a>
+  <a class="nav-item" href="../products/create.html"><span class="nav-text">Create Product</span></a>
+  <a class="nav-item" href="../products/edit.html"><span class="nav-text">Edit Product</span></a>
+  <a class="nav-item" href="../products/categories.html"><span class="nav-text">Categories</span></a>
+  <a class="nav-item" href="../products/brands.html"><span class="nav-text">Brands</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-shopping-cart"></i></span>
+  <span class="nav-text">Orders</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../orders/orders.html"><span class="nav-text">Orders List</span></a>
+  <a class="nav-item" href="../orders/detail.html"><span class="nav-text">Order Detail</span></a>
+  <a class="nav-item" href="../orders/invoice.html"><span class="nav-text">Invoice</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-address-book"></i></span>
+  <span class="nav-text">Customers</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../customers/list.html"><span class="nav-text">Customer List</span></a>
+  <a class="nav-item" href="../customers/detail.html"><span class="nav-text">Customer Detail</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-newspaper"></i></span>
+  <span class="nav-text">Posts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../posts/posts.html"><span class="nav-text">All Posts</span></a>
+  <a class="nav-item" href="../posts/create.html"><span class="nav-text">Create Post</span></a>
+  <a class="nav-item" href="../posts/edit.html"><span class="nav-text">Edit Post</span></a>
+  <a class="nav-item" href="../posts/detail.html"><span class="nav-text">Post Detail</span></a>
+  <a class="nav-item" href="../posts/categories.html"><span class="nav-text">Categories</span></a>
+  <a class="nav-item" href="../posts/tags.html"><span class="nav-text">Tags</span></a>
+</div>
+
+
+        <div class="nav-label">Profile</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-id-card"></i></span>
+  <span class="nav-text">Profile</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../profile/profile.html"><span class="nav-text">Profile</span></a>
+  <a class="nav-item" href="../profile/edit.html"><span class="nav-text">Edit Profile</span></a>
+  <a class="nav-item" href="../profile/security.html"><span class="nav-text">Security</span></a>
+  <a class="nav-item" href="../profile/privacy.html"><span class="nav-text">Privacy</span></a>
+  <a class="nav-item" href="../profile/notifications.html"><span class="nav-text">Notifications</span></a>
+  <a class="nav-item" href="../profile/sessions.html"><span class="nav-text">Sessions</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-cog"></i></span>
+  <span class="nav-text">Settings</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../settings/settings.html"><span class="nav-text">General</span></a>
+  <a class="nav-item" href="../settings/api-tokens.html"><span class="nav-text">API Tokens</span></a>
+  <a class="nav-item" href="../settings/two-factor.html"><span class="nav-text">Two Factor</span></a>
+</div>
+
+
+        <div class="nav-label">UI Kit</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-puzzle-piece"></i></span>
+  <span class="nav-text">Components</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../components/buttons.html"><span class="nav-text">Buttons</span></a>
+  <a class="nav-item" href="../components/cards.html"><span class="nav-text">Cards</span></a>
+  <a class="nav-item" href="../components/alerts.html"><span class="nav-text">Alerts</span></a>
+  <a class="nav-item" href="../components/modals.html"><span class="nav-text">Modals</span></a>
+  <a class="nav-item" href="../components/tabs.html"><span class="nav-text">Tabs</span></a>
+  <a class="nav-item" href="../components/timeline.html"><span class="nav-text">Timeline</span></a>
+  <a class="nav-item" href="../components/pagination.html"><span class="nav-text">Pagination</span></a>
+  <a class="nav-item" href="../components/skeletons.html"><span class="nav-text">Skeletons</span></a>
+  <a class="nav-item" href="../components/empty-states.html"><span class="nav-text">Empty States</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-wpforms"></i></span>
+  <span class="nav-text">Forms</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../forms/basic.html"><span class="nav-text">Basic</span></a>
+  <a class="nav-item" href="../forms/validation.html"><span class="nav-text">Validation</span></a>
+  <a class="nav-item" href="../forms/wizard.html"><span class="nav-text">Wizard</span></a>
+  <a class="nav-item" href="../forms/editors.html"><span class="nav-text">Editors</span></a>
+  <a class="nav-item" href="../forms/upload.html"><span class="nav-text">Upload</span></a>
+  <a class="nav-item" href="../forms/pickers.html"><span class="nav-text">Pickers</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-table"></i></span>
+  <span class="nav-text">Tables</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../tables/basic.html"><span class="nav-text">Basic</span></a>
+  <a class="nav-item" href="../tables/datatables.html"><span class="nav-text">DataTables</span></a>
+  <a class="nav-item" href="../tables/gridjs.html"><span class="nav-text">Grid.js</span></a>
+  <a class="nav-item" href="../tables/tabulator.html"><span class="nav-text">Tabulator</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-chart-pie"></i></span>
+  <span class="nav-text">Charts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../charts/apexcharts.html"><span class="nav-text">ApexCharts</span></a>
+  <a class="nav-item" href="../charts/chartjs.html"><span class="nav-text">Chart.js</span></a>
+  <a class="nav-item" href="../charts/echarts.html"><span class="nav-text">ECharts</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-window-maximize"></i></span>
+  <span class="nav-text">Layouts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../layouts/horizontal.html"><span class="nav-text">Horizontal</span></a>
+  <a class="nav-item" href="../layouts/mini-sidebar.html"><span class="nav-text">Mini Sidebar</span></a>
+  <a class="nav-item" href="../layouts/boxed.html"><span class="nav-text">Boxed</span></a>
+  <a class="nav-item" href="../layouts/rtl.html"><span class="nav-text">RTL</span></a>
+</div>
+
+
+        <div class="nav-label">System</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-lock"></i></span>
+  <span class="nav-text">Auth</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../auth/login.html"><span class="nav-text">Login</span></a>
+  <a class="nav-item" href="../auth/register.html"><span class="nav-text">Register</span></a>
+  <a class="nav-item" href="../auth/forgot-password.html"><span class="nav-text">Forgot Password</span></a>
+  <a class="nav-item" href="../auth/reset-password.html"><span class="nav-text">Reset Password</span></a>
+  <a class="nav-item" href="../auth/two-factor.html"><span class="nav-text">Two Factor</span></a>
+  <a class="nav-item" href="../auth/lock-screen.html"><span class="nav-text">Lock Screen</span></a>
+  <a class="nav-item" href="../auth/otp-verification.html"><span class="nav-text">OTP Verify</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-exclamation-triangle"></i></span>
+  <span class="nav-text">Errors</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../errors/401.html"><span class="nav-text">401</span></a>
+  <a class="nav-item" href="../errors/403.html"><span class="nav-text">403</span></a>
+  <a class="nav-item" href="../errors/404.html"><span class="nav-text">404</span></a>
+  <a class="nav-item" href="../errors/500.html"><span class="nav-text">500</span></a>
+  <a class="nav-item" href="../errors/503.html"><span class="nav-text">503</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-ellipsis-h"></i></span>
+  <span class="nav-text">Extras</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../extras/pricing.html"><span class="nav-text">Pricing</span></a>
+  <a class="nav-item" href="../extras/faq.html"><span class="nav-text">FAQ</span></a>
+  <a class="nav-item" href="../extras/help-center.html"><span class="nav-text">Help Center</span></a>
+  <a class="nav-item" href="../extras/coming-soon.html"><span class="nav-text">Coming Soon</span></a>
+  <a class="nav-item" href="../extras/maintenance.html"><span class="nav-text">Maintenance</span></a>
+</div>
+
+      </nav>
+    </aside>
+
+    <div class="main-content">
+      <header class="navbar">
+        <div class="navbar-left">
+          <button class="nav-btn d-lg-none" data-sidebar-toggle="mobile" aria-label="Toggle sidebar"><i class="fas fa-bars"></i></button>
+          <button class="nav-btn d-none d-lg-flex" data-sidebar-toggle="collapse" aria-label="Collapse sidebar"><i class="fas fa-arrow-left"></i></button>
+          <div class="d-none d-sm-block"><div class="page-title" style="font-size:1rem;margin:0">File Manager</div></div>
+        </div>
+        <div class="navbar-right">
+          <button class="nav-btn" data-modal="#searchModal" aria-label="Search"><i class="fas fa-search"></i></button>
+          <button class="nav-btn" data-theme-toggle aria-label="Toggle theme"><i class="fas fa-moon show-dark"></i><i class="fas fa-sun show-light"></i></button>
+          <button class="nav-btn d-none d-sm-flex" data-fullscreen aria-label="Fullscreen"><i class="fas fa-expand"></i></button>
+          <div style="position:relative">
+            <button class="nav-btn" data-dropdown="#notifDropdown" aria-label="Notifications"><i class="fas fa-bell"></i><span class="badge-count">5</span></button>
+            <div class="dropdown-menu notif-dropdown" id="notifDropdown">
+              <div class="dropdown-header">Notifications</div>
+              <div class="notif-list">
+                <a class="notif-item" href="#"><div class="notif-icon" style="background:var(--color-primary-light);color:var(--color-primary)"><i class="fas fa-shopping-cart"></i></div><div class="notif-content"><div class="notif-title">New order placed</div><div class="notif-desc">Order #ORD-2024-0042 placed.</div><div class="notif-time">2 min ago</div></div></a>
+                <a class="notif-item" href="#"><div class="notif-icon" style="background:var(--color-success-light);color:var(--color-success)"><i class="fas fa-user-plus"></i></div><div class="notif-content"><div class="notif-title">New user registered</div><div class="notif-desc">Sarah Chen created an account.</div><div class="notif-time">15 min ago</div></div></a>
+                <a class="notif-item" href="#"><div class="notif-icon" style="background:var(--color-warning-light);color:var(--color-warning)"><i class="fas fa-exclamation-triangle"></i></div><div class="notif-content"><div class="notif-title">Low stock warning</div><div class="notif-desc">Wireless Mouse has 3 units left.</div><div class="notif-time">1 hour ago</div></div></a>
+                <a class="notif-item" href="#"><div class="notif-icon" style="background:var(--color-info-light);color:var(--color-info)"><i class="fas fa-credit-card"></i></div><div class="notif-content"><div class="notif-title">Payment received</div><div class="notif-desc">$1,299.00 from Acme Corp.</div><div class="notif-time">3 hours ago</div></div></a>
+                <a class="notif-item" href="#"><div class="notif-icon" style="background:var(--color-danger-light);color:var(--color-danger)"><i class="fas fa-times-circle"></i></div><div class="notif-content"><div class="notif-title">Failed payment</div><div class="notif-desc">Invoice #INV-0231 failed.</div><div class="notif-time">5 hours ago</div></div></a>
+              </div>
+              <div style="padding:0.625rem;border-top:1px solid var(--color-border);text-align:center"><a href="#" style="font-size:0.813rem;color:var(--color-primary);font-weight:600;text-decoration:none">View all</a></div>
+            </div>
+          </div>
+          <div style="position:relative">
+            <button class="nav-btn" data-dropdown="#msgDropdown" aria-label="Messages"><i class="fas fa-envelope"></i><span class="badge-dot"></span></button>
+            <div class="dropdown-menu msg-dropdown" id="msgDropdown">
+              <div class="dropdown-header">Messages</div>
+              <div style="max-height:320px;overflow-y:auto">
+                <a class="msg-item" href="#"><div class="msg-avatar">JD</div><div class="msg-content"><div class="msg-name">John Doe</div><div class="msg-text">Review latest mockups?</div><div class="msg-time">5 min ago</div></div></a>
+                <a class="msg-item" href="#"><div class="msg-avatar">SC</div><div class="msg-content"><div class="msg-name">Sarah Chen</div><div class="msg-text">Quarterly report ready.</div><div class="msg-time">25 min ago</div></div></a>
+                <a class="msg-item" href="#"><div class="msg-avatar">MR</div><div class="msg-content"><div class="msg-name">Mike Rodriguez</div><div class="msg-text">API endpoints updated.</div><div class="msg-time">1 hour ago</div></div></a>
+                <a class="msg-item" href="#"><div class="msg-avatar">AL</div><div class="msg-content"><div class="msg-name">Alice Liu</div><div class="msg-text">Meeting at 3pm.</div><div class="msg-time">2 hours ago</div></div></a>
+              </div>
+              <div style="padding:0.625rem;border-top:1px solid var(--color-border);text-align:center"><a href="#" style="font-size:0.813rem;color:var(--color-primary);font-weight:600;text-decoration:none">View all</a></div>
+            </div>
+          </div>
+          <div style="position:relative">
+            <button class="user-dropdown" data-dropdown="#userDropdown">
+              <div class="user-avatar">AD</div>
+              <div class="user-info d-none d-md-block"><div class="user-name">Alex Durant</div><div class="user-role">Administrator</div></div>
+              <i class="fas fa-chevron-down" style="font-size:0.625rem;color:var(--color-text-tertiary)"></i>
+            </button>
+            <div class="dropdown-menu" id="userDropdown">
+              <a class="dropdown-item" href="#"><span class="icon"><i class="fas fa-user"></i></span> My Profile</a>
+              <a class="dropdown-item" href="#"><span class="icon"><i class="fas fa-cog"></i></span> Account Settings</a>
+              <a class="dropdown-item" href="#"><span class="icon"><i class="fas fa-credit-card"></i></span> Billing</a>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item" onclick="showToast('info','Signed out','You have been logged out.')"><span class="icon"><i class="fas fa-sign-out-alt"></i></span> Sign Out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="breadcrumb-wrapper">
+        <div>
+          <h1 class="page-title">File Manager</h1>
+          <p class="page-subtitle">Browse and manage your files.</p>
+        </div>
+        <div class="breadcrumb">
+          <a href="../index.html">Home</a>
+          <span class="separator"><i class="fas fa-chevron-right"></i></span>
+          <span class="current">File Manager</span>
+        </div>
+      </div>
+
+      <div class="content-area">
+        <div class="content-wrapper">
+          <div class="fm-layout">
+            <div class="fm-sidebar">
+              <div class="fm-label">Storage</div>
+              <button class="fm-item active"><i class="fas fa-cloud"></i> My Drive</button>
+              <button class="fm-item"><i class="fas fa-share-alt"></i> Shared</button>
+              <button class="fm-item"><i class="fas fa-clock"></i> Recent</button>
+              <button class="fm-item"><i class="fas fa-star"></i> Starred</button>
+              <button class="fm-item"><i class="fas fa-trash"></i> Trash</button>
+              <div class="fm-label">Folders</div>
+              <button class="fm-item"><i class="fas fa-folder" style="color:#f59e0b"></i> Documents</button>
+              <div class="folder-tree">
+                <button class="fm-item"><i class="fas fa-folder" style="color:#f59e0b"></i> Reports</button>
+                <button class="fm-item"><i class="fas fa-folder" style="color:#f59e0b"></i> Invoices</button>
+              </div>
+              <button class="fm-item"><i class="fas fa-folder" style="color:#f59e0b"></i> Images</button>
+              <div class="folder-tree">
+                <button class="fm-item"><i class="fas fa-folder" style="color:#f59e0b"></i> Screenshots</button>
+                <button class="fm-item"><i class="fas fa-folder" style="color:#f59e0b"></i> Logos</button>
+              </div>
+              <button class="fm-item"><i class="fas fa-folder" style="color:#f59e0b"></i> Projects</button>
+              <button class="fm-item"><i class="fas fa-folder" style="color:#f59e0b"></i> Archives</button>
+            </div>
+
+            <div class="fm-main">
+              <div class="fm-toolbar">
+                <div class="breadcrumb-fm">
+                  <a href="#">My Drive</a>
+                  <span class="sep"><i class="fas fa-chevron-right"></i></span>
+                  <span>Documents</span>
+                </div>
+                <div class="filter-chips">
+                  <span class="chip active">All</span>
+                  <span class="chip">Documents</span>
+                  <span class="chip">Images</span>
+                  <span class="chip">Videos</span>
+                  <span class="chip">Audio</span>
+                  <span class="chip">Archives</span>
+                </div>
+                <select style="padding:0.25rem 0.5rem;border:1px solid var(--border-color);border-radius:var(--radius-xs);font-size:0.688rem;background:var(--bg-card);color:var(--text-primary);outline:none">
+                  <option>Name</option>
+                  <option>Date</option>
+                  <option>Size</option>
+                </select>
+                <div class="view-toggle">
+                  <button class="active" onclick="setView('grid')"><i class="fas fa-th"></i></button>
+                  <button onclick="setView('list')"><i class="fas fa-list"></i></button>
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="$('#uploadModal').addClass('show')"><i class="fas fa-upload"></i> Upload</button>
+              </div>
+
+              <div class="fm-content grid-view" id="fmContent">
+                <div class="fm-item-card" data-type="folder">
+                  <input type="checkbox" class="item-check">
+                  <div class="item-actions">
+                    <button onclick="showToast('Download','info')"><i class="fas fa-download"></i></button>
+                    <button onclick="showToast('Share','info')"><i class="fas fa-share-alt"></i></button>
+                    <button onclick="showToast('Rename','info')"><i class="fas fa-edit"></i></button>
+                    <button onclick="showToast('Deleted','info')"><i class="fas fa-trash"></i></button>
+                  </div>
+                  <div class="item-icon folder"><i class="fas fa-folder"></i></div>
+                  <div class="item-name">Reports</div>
+                  <div class="item-meta">Jun 28, 2026</div>
+                </div>
+                <div class="fm-item-card" data-type="folder">
+                  <input type="checkbox" class="item-check">
+                  <div class="item-actions">
+                    <button onclick="showToast('Download','info')"><i class="fas fa-download"></i></button>
+                    <button onclick="showToast('Share','info')"><i class="fas fa-share-alt"></i></button>
+                    <button onclick="showToast('Rename','info')"><i class="fas fa-edit"></i></button>
+                    <button onclick="showToast('Deleted','info')"><i class="fas fa-trash"></i></button>
+                  </div>
+                  <div class="item-icon folder"><i class="fas fa-folder"></i></div>
+                  <div class="item-name">Invoices</div>
+                  <div class="item-meta">Jun 27, 2026</div>
+                </div>
+                <div class="fm-item-card" data-type="folder">
+                  <input type="checkbox" class="item-check">
+                  <div class="item-actions">
+                    <button onclick="showToast('Download','info')"><i class="fas fa-download"></i></button>
+                    <button onclick="showToast('Share','info')"><i class="fas fa-share-alt"></i></button>
+                    <button onclick="showToast('Rename','info')"><i class="fas fa-edit"></i></button>
+                    <button onclick="showToast('Deleted','info')"><i class="fas fa-trash"></i></button>
+                  </div>
+                  <div class="item-icon folder"><i class="fas fa-folder"></i></div>
+                  <div class="item-name">Screenshots</div>
+                  <div class="item-meta">Jun 25, 2026</div>
+                </div>
+                <div class="fm-item-card" data-type="folder">
+                  <input type="checkbox" class="item-check">
+                  <div class="item-actions">
+                    <button onclick="showToast('Download','info')"><i class="fas fa-download"></i></button>
+                    <button onclick="showToast('Share','info')"><i class="fas fa-share-alt"></i></button>
+                    <button onclick="showToast('Rename','info')"><i class="fas fa-edit"></i></button>
+                    <button onclick="showToast('Deleted','info')"><i class="fas fa-trash"></i></button>
+                  </div>
+                  <div class="item-icon folder"><i class="fas fa-folder"></i></div>
+                  <div class="item-name">Logos</div>
+                  <div class="item-meta">Jun 20, 2026</div>
+                </div>
+                <div class="fm-item-card" data-type="pdf">
+                  <input type="checkbox" class="item-check">
+                  <div class="item-actions">
+                    <button onclick="showToast('Download','info')"><i class="fas fa-download"></i></button>
+                    <button onclick="showToast('Share','info')"><i class="fas fa-share-alt"></i></button>
+                    <button onclick="showToast('Rename','info')"><i class="fas fa-edit"></i></button>
+                  </div>
+                  <div class="item-icon file" style="color:#ef4444"><i class="fas fa-file-pdf"></i></div>
+                  <div class="item-name">Q2_Report.pdf</div>
+                  <div class="item-meta">2.4 MB • Jun 28</div>
+                </div>
+                <div class="fm-item-card" data-type="doc">
+                  <input type="checkbox" class="item-check">
+                  <div class="item-actions">
+                    <button onclick="showToast('Download','info')"><i class="fas fa-download"></i></button>
+                    <button onclick="showToast('Share','info')"><i class="fas fa-share-alt"></i></button>
+                    <button onclick="showToast('Rename','info')"><i class="fas fa-edit"></i></button>
+                  </div>
+                  <div class="item-icon file" style="color:#3b82f6"><i class="fas fa-file-word"></i></div>
+                  <div class="item-name">Meeting_Notes.docx</div>
+                  <div class="item-meta">156 KB • Jun 27</div>
+                </div>
+                <div class="fm-item-card" data-type="xls">
+                  <input type="checkbox" class="item-check">
+                  <div class="item-actions">
+                    <button onclick="showToast('Download','info')"><i class="fas fa-download"></i></button>
+                    <button onclick="showToast('Share','info')"><i class="fas fa-share-alt"></i></button>
+                    <button onclick="showToast('Rename','info')"><i class="fas fa-edit"></i></button>
+                  </div>
+                  <div class="item-icon file" style="color:#22c55e"><i class="fas fa-file-excel"></i></div>
+                  <div class="item-name">Budget_Q3.xlsx</div>
+                  <div class="item-meta">892 KB • Jun 26</div>
+                </div>
+                <div class="fm-item-card" data-type="image">
+                  <input type="checkbox" class="item-check">
+                  <div class="item-actions">
+                    <button onclick="showToast('Download','info')"><i class="fas fa-download"></i></button>
+                    <button onclick="showToast('Share','info')"><i class="fas fa-share-alt"></i></button>
+                    <button onclick="showToast('Rename','info')"><i class="fas fa-edit"></i></button>
+                  </div>
+                  <div class="item-icon file" style="color:#8b5cf6"><i class="fas fa-file-image"></i></div>
+                  <div class="item-name">Dashboard_Mockup.png</div>
+                  <div class="item-meta">3.1 MB • Jun 25</div>
+                </div>
+                <div class="fm-item-card" data-type="video">
+                  <input type="checkbox" class="item-check">
+                  <div class="item-actions">
+                    <button onclick="showToast('Download','info')"><i class="fas fa-download"></i></button>
+                    <button onclick="showToast('Share','info')"><i class="fas fa-share-alt"></i></button>
+                    <button onclick="showToast('Rename','info')"><i class="fas fa-edit"></i></button>
+                  </div>
+                  <div class="item-icon file" style="color:#f59e0b"><i class="fas fa-file-video"></i></div>
+                  <div class="item-name">Demo_Video.mp4</div>
+                  <div class="item-meta">45.2 MB • Jun 24</div>
+                </div>
+                <div class="fm-item-card" data-type="zip">
+                  <input type="checkbox" class="item-check">
+                  <div class="item-actions">
+                    <button onclick="showToast('Download','info')"><i class="fas fa-download"></i></button>
+                    <button onclick="showToast('Share','info')"><i class="fas fa-share-alt"></i></button>
+                    <button onclick="showToast('Rename','info')"><i class="fas fa-edit"></i></button>
+                  </div>
+                  <div class="item-icon file" style="color:#f97316"><i class="fas fa-file-archive"></i></div>
+                  <div class="item-name">Assets_v2.zip</div>
+                  <div class="item-meta">12.8 MB • Jun 23</div>
+                </div>
+                <div class="fm-item-card" data-type="audio">
+                  <input type="checkbox" class="item-check">
+                  <div class="item-actions">
+                    <button onclick="showToast('Download','info')"><i class="fas fa-download"></i></button>
+                    <button onclick="showToast('Rename','info')"><i class="fas fa-edit"></i></button>
+                  </div>
+                  <div class="item-icon file" style="color:#ec4899"><i class="fas fa-file-audio"></i></div>
+                  <div class="item-name">Meeting_Recording.mp3</div>
+                  <div class="item-meta">8.5 MB • Jun 22</div>
+                </div>
+                <div class="fm-item-card" data-type="pdf">
+                  <input type="checkbox" class="item-check">
+                  <div class="item-actions">
+                    <button onclick="showToast('Download','info')"><i class="fas fa-download"></i></button>
+                    <button onclick="showToast('Share','info')"><i class="fas fa-share-alt"></i></button>
+                    <button onclick="showToast('Rename','info')"><i class="fas fa-edit"></i></button>
+                  </div>
+                  <div class="item-icon file" style="color:#ef4444"><i class="fas fa-file-pdf"></i></div>
+                  <div class="item-name">Contract_Signed.pdf</div>
+                  <div class="item-meta">1.2 MB • Jun 21</div>
+                </div>
+                <div class="fm-item-card" data-type="doc">
+                  <input type="checkbox" class="item-check">
+                  <div class="item-actions">
+                    <button onclick="showToast('Download','info')"><i class="fas fa-download"></i></button>
+                    <button onclick="showToast('Rename','info')"><i class="fas fa-edit"></i></button>
+                  </div>
+                  <div class="item-icon file" style="color:#3b82f6"><i class="fas fa-file-alt"></i></div>
+                  <div class="item-name">Project_Plan.docx</div>
+                  <div class="item-meta">234 KB • Jun 20</div>
+                </div>
+                <div class="fm-item-card" data-type="image">
+                  <input type="checkbox" class="item-check">
+                  <div class="item-actions">
+                    <button onclick="showToast('Download','info')"><i class="fas fa-download"></i></button>
+                    <button onclick="showToast('Share','info')"><i class="fas fa-share-alt"></i></button>
+                    <button onclick="showToast('Rename','info')"><i class="fas fa-edit"></i></button>
+                  </div>
+                  <div class="item-icon file" style="color:#8b5cf6"><i class="fas fa-file-image"></i></div>
+                  <div class="item-name">Team_Photo.jpg</div>
+                  <div class="item-meta">2.8 MB • Jun 19</div>
+                </div>
+                <div class="fm-item-card" data-type="zip">
+                  <input type="checkbox" class="item-check">
+                  <div class="item-actions">
+                    <button onclick="showToast('Download','info')"><i class="fas fa-download"></i></button>
+                    <button onclick="showToast('Share','info')"><i class="fas fa-share-alt"></i></button>
+                  </div>
+                  <div class="item-icon file" style="color:#f97316"><i class="fas fa-file-archive"></i></div>
+                  <div class="item-name">Backup_2026-06-18.zip</div>
+                  <div class="item-meta">256 MB • Jun 18</div>
+                </div>
+                <div class="fm-item-card" data-type="video">
+                  <input type="checkbox" class="item-check">
+                  <div class="item-actions">
+                    <button onclick="showToast('Download','info')"><i class="fas fa-download"></i></button>
+                    <button onclick="showToast('Rename','info')"><i class="fas fa-edit"></i></button>
+                  </div>
+                  <div class="item-icon file" style="color:#f59e0b"><i class="fas fa-file-video"></i></div>
+                  <div class="item-name">Tutorial.mp4</div>
+                  <div class="item-meta">32.6 MB • Jun 17</div>
+                </div>
+              </div>
+
+              <div class="storage-bar">
+                <div class="storage-info">
+                  <span>45.2 GB of 100 GB used</span>
+                  <span>45.2%</span>
+                </div>
+                <div class="storage-progress"><div class="fill" style="width:45.2%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <span>&copy; 2026 PanelPro. All rights reserved.</span>
+        <span style="display:flex;gap:1rem">
+          <a href="#" style="color:inherit;text-decoration:none">Privacy</a>
+          <a href="#" style="color:inherit;text-decoration:none">Terms</a>
+          <a href="#" style="color:inherit;text-decoration:none">Support</a>
+        </span>
+      </footer>
+    </div>
+  </div>
+
+  <button id="scroll-top" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></button>
+
+  <div class="modal-overlay" id="searchModal">
+    <div class="modal-content" style="max-width:600px">
+      <div class="modal-header"><span class="modal-title">Search</span><button class="modal-close" data-modal-close>&times;</button></div>
+      <div class="modal-body">
+        <div class="form-group" style="margin-bottom:1rem">
+          <div style="position:relative">
+            <i class="fas fa-search" style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--color-text-tertiary)"></i>
+            <input type="text" class="form-input" placeholder="Search files…" style="padding-left:2.5rem" autofocus>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="uploadModal">
+    <div class="modal-content" style="max-width:500px">
+      <div class="modal-header"><span class="modal-title">Upload Files</span><button class="modal-close" data-modal-close>&times;</button></div>
+      <div class="modal-body">
+        <div style="border:2px dashed var(--border-color);border-radius:var(--radius-sm);padding:2.5rem 1.5rem;text-align:center;cursor:pointer" onclick="document.getElementById('uploadInput').click()">
+          <i class="fas fa-cloud-upload-alt" style="font-size:2.5rem;color:var(--text-muted);margin-bottom:0.75rem;display:block"></i>
+          <p style="font-size:0.875rem;font-weight:600;color:var(--text-secondary)">Click to upload or drag and drop</p>
+          <p style="font-size:0.688rem;color:var(--text-muted);margin-top:4px">Max file size: 100MB</p>
+          <input type="file" id="uploadInput" multiple style="display:none" onchange="showToast('Files uploading...','success')">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-modal-close>Cancel</button>
+        <button class="btn btn-primary" onclick="showToast('Upload started','success');$('#uploadModal').removeClass('show')">Upload</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var isGridView = true;
+
+    function setView(view) {
+      isGridView = (view === 'grid');
+      var $content = $('#fmContent');
+      $content.removeClass('grid-view list-view').addClass(view + '-view');
+      $('.view-toggle button').removeClass('active');
+      $('.view-toggle button').eq(view === 'grid' ? 0 : 1).addClass('active');
+
+      if (view === 'list') {
+        $content.empty();
+        var items = [
+          {icon:'folder',color:'#f59e0b',name:'Reports',date:'Jun 28, 2026',size:'--'},
+          {icon:'folder',color:'#f59e0b',name:'Invoices',date:'Jun 27, 2026',size:'--'},
+          {icon:'folder',color:'#f59e0b',name:'Screenshots',date:'Jun 25, 2026',size:'--'},
+          {icon:'folder',color:'#f59e0b',name:'Logos',date:'Jun 20, 2026',size:'--'},
+          {icon:'fa-file-pdf',color:'#ef4444',name:'Q2_Report.pdf',date:'Jun 28, 2026',size:'2.4 MB'},
+          {icon:'fa-file-word',color:'#3b82f6',name:'Meeting_Notes.docx',date:'Jun 27, 2026',size:'156 KB'},
+          {icon:'fa-file-excel',color:'#22c55e',name:'Budget_Q3.xlsx',date:'Jun 26, 2026',size:'892 KB'},
+          {icon:'fa-file-image',color:'#8b5cf6',name:'Dashboard_Mockup.png',date:'Jun 25, 2026',size:'3.1 MB'},
+          {icon:'fa-file-video',color:'#f59e0b',name:'Demo_Video.mp4',date:'Jun 24, 2026',size:'45.2 MB'},
+          {icon:'fa-file-archive',color:'#f97316',name:'Assets_v2.zip',date:'Jun 23, 2026',size:'12.8 MB'},
+          {icon:'fa-file-audio',color:'#ec4899',name:'Meeting_Recording.mp3',date:'Jun 22, 2026',size:'8.5 MB'},
+          {icon:'fa-file-pdf',color:'#ef4444',name:'Contract_Signed.pdf',date:'Jun 21, 2026',size:'1.2 MB'},
+          {icon:'fa-file-alt',color:'#3b82f6',name:'Project_Plan.docx',date:'Jun 20, 2026',size:'234 KB'},
+          {icon:'fa-file-image',color:'#8b5cf6',name:'Team_Photo.jpg',date:'Jun 19, 2026',size:'2.8 MB'},
+          {icon:'fa-file-archive',color:'#f97316',name:'Backup_2026-06-18.zip',date:'Jun 18, 2026',size:'256 MB'},
+          {icon:'fa-file-video',color:'#f59e0b',name:'Tutorial.mp4',date:'Jun 17, 2026',size:'32.6 MB'}
+        ];
+        $.each(items, function(i, it) {
+          var cls = it.icon === 'folder' ? 'folder' : 'file';
+          $content.append('<div class="fm-list-item"><input type="checkbox" class="item-check"><div class="item-icon '+cls+'" style="color:'+it.color+'"><i class="fas '+it.icon+'"></i></div><div class="item-name">'+it.name+'</div><div class="item-modified">'+it.date+'</div><div class="item-size">'+it.size+'</div></div>');
+        });
+      } else {
+        location.reload();
+      }
+    }
+
+    $('.chip').on('click', function() {
+      $('.chip').removeClass('active');
+      $(this).addClass('active');
+    });
+
+    $('.fm-item').on('click', function() {
+      $('.fm-item').removeClass('active');
+      $(this).addClass('active');
+    });
+  </script>
+</body>
+</html>

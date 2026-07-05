@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ — PanelPro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/app.js"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+  <style>
+    .faq-search { max-width:600px;margin:0 auto 2rem;position:relative; }
+    .faq-search input { width:100%;padding:0.75rem 1rem 0.75rem 2.75rem;border:1px solid var(--border-color);border-radius:var(--radius);font-size:0.938rem;background:var(--bg-card);color:var(--text-primary);outline:none; }
+    .faq-search input:focus { border-color:var(--primary);box-shadow:0 0 0 3px rgba(99,102,241,0.1); }
+    .faq-search i { position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:1rem; }
+    .faq-categories { display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:2rem;justify-content:center; }
+    .faq-cat-btn { padding:0.5rem 1rem;border:1px solid var(--border-color);border-radius:20px;font-size:0.813rem;font-weight:500;background:var(--bg-card);color:var(--text-secondary);cursor:pointer;transition:var(--transition);font-family:inherit; }
+    .faq-cat-btn:hover { border-color:var(--primary);color:var(--primary); }
+    .faq-cat-btn.active { background:var(--primary);color:#fff;border-color:var(--primary); }
+    .faq-accordion { max-width:800px;margin:0 auto; }
+    .faq-item { border:1px solid var(--border-color);border-radius:var(--radius-sm);margin-bottom:0.75rem;overflow:hidden;background:var(--bg-card); }
+    .faq-question { padding:1rem 1.25rem;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-size:0.938rem;font-weight:600;color:var(--text-primary);transition:var(--transition); }
+    .faq-question:hover { background:var(--bg-body); }
+    .faq-question i { transition:transform 0.3s ease;color:var(--text-muted);font-size:0.75rem; }
+    .faq-item.open .faq-question i { transform:rotate(180deg); }
+    .faq-answer { padding:0 1.25rem;max-height:0;overflow:hidden;transition:max-height 0.3s ease,padding 0.3s ease; }
+    .faq-item.open .faq-answer { max-height:500px;padding:0 1.25rem 1.25rem; }
+    .faq-answer p { font-size:0.875rem;color:var(--text-secondary);line-height:1.7; }
+    .contact-section { text-align:center;padding:2.5rem;background:var(--bg-body);border-radius:var(--radius);margin-top:2rem; }
+  </style>
+</head>
+<body>
+  <div class="loading-overlay"><div style="text-align:center"><div class="loading-spinner"></div><div class="loading-text">Loading FAQ…</div></div></div>
+
+  <div class="app-wrapper">
+            <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo"><i class="fas fa-chart-pie"></i></div>
+        <span class="brand-text">PanelPro</span>
+      </div>
+
+      <div class="sidebar-search">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" id="sidebarSearch" placeholder="Search menu…" autocomplete="off">
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-label">Main</div>
+        <a class="nav-item has-sub" href="#">
+  <span class="nav-icon"><i class="fas fa-th-large"></i></span>
+  <span class="nav-text">Dashboard</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../index.html"><span class="nav-text">Dashboard V1</span></a>
+  <a class="nav-item" href="../dashboard-2.html"><span class="nav-text">Dashboard V2</span></a>
+  <a class="nav-item" href="../dashboard-3.html"><span class="nav-text">Dashboard V3</span></a>
+</div>
+
+
+        <div class="nav-label">Apps</div>
+        <a class="nav-item" href="../calendar/calendar.html">
+  <span class="nav-icon"><i class="fas fa-calendar-alt"></i></span>
+  <span class="nav-text">Calendar</span>
+</a>
+
+        <a class="nav-item" href="../email/inbox.html">
+  <span class="nav-icon"><i class="fas fa-inbox"></i></span>
+  <span class="nav-text">Inbox</span>
+  <span class="nav-badge">12</span>
+</a>
+
+        <a class="nav-item" href="../chat/chat.html">
+  <span class="nav-icon"><i class="fas fa-comments"></i></span>
+  <span class="nav-text">Chat</span>
+</a>
+
+        <a class="nav-item" href="../kanban/kanban.html">
+  <span class="nav-icon"><i class="fas fa-columns"></i></span>
+  <span class="nav-text">Kanban</span>
+</a>
+
+        <a class="nav-item" href="../tasks/tasks.html">
+  <span class="nav-icon"><i class="fas fa-tasks"></i></span>
+  <span class="nav-text">Tasks</span>
+</a>
+
+        <a class="nav-item" href="../notes/notes.html">
+  <span class="nav-icon"><i class="fas fa-sticky-note"></i></span>
+  <span class="nav-text">Notes</span>
+</a>
+
+        <a class="nav-item" href="../file-manager/file-manager.html">
+  <span class="nav-icon"><i class="fas fa-folder"></i></span>
+  <span class="nav-text">File Manager</span>
+</a>
+
+
+        <div class="nav-label">Management</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-users"></i></span>
+  <span class="nav-text">Users</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../users/list.html"><span class="nav-text">User List</span></a>
+  <a class="nav-item" href="../users/detail.html"><span class="nav-text">User Detail</span></a>
+  <a class="nav-item" href="../users/create.html"><span class="nav-text">Create User</span></a>
+  <a class="nav-item" href="../users/edit.html"><span class="nav-text">Edit User</span></a>
+  <a class="nav-item" href="../users/roles.html"><span class="nav-text">Roles</span></a>
+  <a class="nav-item" href="../users/permissions.html"><span class="nav-text">Permissions</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-box"></i></span>
+  <span class="nav-text">Products</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../products/list.html"><span class="nav-text">Product List</span></a>
+  <a class="nav-item" href="../products/detail.html"><span class="nav-text">Product Detail</span></a>
+  <a class="nav-item" href="../products/create.html"><span class="nav-text">Create Product</span></a>
+  <a class="nav-item" href="../products/edit.html"><span class="nav-text">Edit Product</span></a>
+  <a class="nav-item" href="../products/categories.html"><span class="nav-text">Categories</span></a>
+  <a class="nav-item" href="../products/brands.html"><span class="nav-text">Brands</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-shopping-cart"></i></span>
+  <span class="nav-text">Orders</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../orders/orders.html"><span class="nav-text">Orders List</span></a>
+  <a class="nav-item" href="../orders/detail.html"><span class="nav-text">Order Detail</span></a>
+  <a class="nav-item" href="../orders/invoice.html"><span class="nav-text">Invoice</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-address-book"></i></span>
+  <span class="nav-text">Customers</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../customers/list.html"><span class="nav-text">Customer List</span></a>
+  <a class="nav-item" href="../customers/detail.html"><span class="nav-text">Customer Detail</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-newspaper"></i></span>
+  <span class="nav-text">Posts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../posts/posts.html"><span class="nav-text">All Posts</span></a>
+  <a class="nav-item" href="../posts/create.html"><span class="nav-text">Create Post</span></a>
+  <a class="nav-item" href="../posts/edit.html"><span class="nav-text">Edit Post</span></a>
+  <a class="nav-item" href="../posts/detail.html"><span class="nav-text">Post Detail</span></a>
+  <a class="nav-item" href="../posts/categories.html"><span class="nav-text">Categories</span></a>
+  <a class="nav-item" href="../posts/tags.html"><span class="nav-text">Tags</span></a>
+</div>
+
+
+        <div class="nav-label">Profile</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-id-card"></i></span>
+  <span class="nav-text">Profile</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../profile/profile.html"><span class="nav-text">Profile</span></a>
+  <a class="nav-item" href="../profile/edit.html"><span class="nav-text">Edit Profile</span></a>
+  <a class="nav-item" href="../profile/security.html"><span class="nav-text">Security</span></a>
+  <a class="nav-item" href="../profile/privacy.html"><span class="nav-text">Privacy</span></a>
+  <a class="nav-item" href="../profile/notifications.html"><span class="nav-text">Notifications</span></a>
+  <a class="nav-item" href="../profile/sessions.html"><span class="nav-text">Sessions</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-cog"></i></span>
+  <span class="nav-text">Settings</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../settings/settings.html"><span class="nav-text">General</span></a>
+  <a class="nav-item" href="../settings/api-tokens.html"><span class="nav-text">API Tokens</span></a>
+  <a class="nav-item" href="../settings/two-factor.html"><span class="nav-text">Two Factor</span></a>
+</div>
+
+
+        <div class="nav-label">UI Kit</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-puzzle-piece"></i></span>
+  <span class="nav-text">Components</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../components/buttons.html"><span class="nav-text">Buttons</span></a>
+  <a class="nav-item" href="../components/cards.html"><span class="nav-text">Cards</span></a>
+  <a class="nav-item" href="../components/alerts.html"><span class="nav-text">Alerts</span></a>
+  <a class="nav-item" href="../components/modals.html"><span class="nav-text">Modals</span></a>
+  <a class="nav-item" href="../components/tabs.html"><span class="nav-text">Tabs</span></a>
+  <a class="nav-item" href="../components/timeline.html"><span class="nav-text">Timeline</span></a>
+  <a class="nav-item" href="../components/pagination.html"><span class="nav-text">Pagination</span></a>
+  <a class="nav-item" href="../components/skeletons.html"><span class="nav-text">Skeletons</span></a>
+  <a class="nav-item" href="../components/empty-states.html"><span class="nav-text">Empty States</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-wpforms"></i></span>
+  <span class="nav-text">Forms</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../forms/basic.html"><span class="nav-text">Basic</span></a>
+  <a class="nav-item" href="../forms/validation.html"><span class="nav-text">Validation</span></a>
+  <a class="nav-item" href="../forms/wizard.html"><span class="nav-text">Wizard</span></a>
+  <a class="nav-item" href="../forms/editors.html"><span class="nav-text">Editors</span></a>
+  <a class="nav-item" href="../forms/upload.html"><span class="nav-text">Upload</span></a>
+  <a class="nav-item" href="../forms/pickers.html"><span class="nav-text">Pickers</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-table"></i></span>
+  <span class="nav-text">Tables</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../tables/basic.html"><span class="nav-text">Basic</span></a>
+  <a class="nav-item" href="../tables/datatables.html"><span class="nav-text">DataTables</span></a>
+  <a class="nav-item" href="../tables/gridjs.html"><span class="nav-text">Grid.js</span></a>
+  <a class="nav-item" href="../tables/tabulator.html"><span class="nav-text">Tabulator</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-chart-pie"></i></span>
+  <span class="nav-text">Charts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../charts/apexcharts.html"><span class="nav-text">ApexCharts</span></a>
+  <a class="nav-item" href="../charts/chartjs.html"><span class="nav-text">Chart.js</span></a>
+  <a class="nav-item" href="../charts/echarts.html"><span class="nav-text">ECharts</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-window-maximize"></i></span>
+  <span class="nav-text">Layouts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../layouts/horizontal.html"><span class="nav-text">Horizontal</span></a>
+  <a class="nav-item" href="../layouts/mini-sidebar.html"><span class="nav-text">Mini Sidebar</span></a>
+  <a class="nav-item" href="../layouts/boxed.html"><span class="nav-text">Boxed</span></a>
+  <a class="nav-item" href="../layouts/rtl.html"><span class="nav-text">RTL</span></a>
+</div>
+
+
+        <div class="nav-label">System</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-lock"></i></span>
+  <span class="nav-text">Auth</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../auth/login.html"><span class="nav-text">Login</span></a>
+  <a class="nav-item" href="../auth/register.html"><span class="nav-text">Register</span></a>
+  <a class="nav-item" href="../auth/forgot-password.html"><span class="nav-text">Forgot Password</span></a>
+  <a class="nav-item" href="../auth/reset-password.html"><span class="nav-text">Reset Password</span></a>
+  <a class="nav-item" href="../auth/two-factor.html"><span class="nav-text">Two Factor</span></a>
+  <a class="nav-item" href="../auth/lock-screen.html"><span class="nav-text">Lock Screen</span></a>
+  <a class="nav-item" href="../auth/otp-verification.html"><span class="nav-text">OTP Verify</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-exclamation-triangle"></i></span>
+  <span class="nav-text">Errors</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../errors/401.html"><span class="nav-text">401</span></a>
+  <a class="nav-item" href="../errors/403.html"><span class="nav-text">403</span></a>
+  <a class="nav-item" href="../errors/404.html"><span class="nav-text">404</span></a>
+  <a class="nav-item" href="../errors/500.html"><span class="nav-text">500</span></a>
+  <a class="nav-item" href="../errors/503.html"><span class="nav-text">503</span></a>
+</div>
+
+        <a class="nav-item has-sub active" href="../#">
+  <span class="nav-icon"><i class="fas fa-ellipsis-h"></i></span>
+  <span class="nav-text">Extras</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav open">
+  <a class="nav-item" href="../extras/pricing.html"><span class="nav-text">Pricing</span></a>
+  <a class="nav-item active" href="../extras/faq.html"><span class="nav-text">FAQ</span></a>
+  <a class="nav-item" href="../extras/help-center.html"><span class="nav-text">Help Center</span></a>
+  <a class="nav-item" href="../extras/coming-soon.html"><span class="nav-text">Coming Soon</span></a>
+  <a class="nav-item" href="../extras/maintenance.html"><span class="nav-text">Maintenance</span></a>
+</div>
+
+      </nav>
+    </aside>
+
+    <div class="main-content">
+      <header class="navbar">
+        <div class="navbar-left">
+          <button class="nav-btn d-lg-none" data-sidebar-toggle="mobile" aria-label="Toggle sidebar"><i class="fas fa-bars"></i></button>
+          <div class="d-none d-sm-block"><div class="page-title" style="font-size:1rem;margin:0">FAQ</div></div>
+        </div>
+        <div class="navbar-right">
+          <button class="nav-btn" data-theme-toggle aria-label="Toggle theme"><i class="fas fa-moon show-dark"></i><i class="fas fa-sun show-light"></i></button>
+          <div style="position:relative">
+            <button class="user-dropdown" data-dropdown="#userDropdown">
+              <div class="user-avatar">AD</div>
+              <div class="user-info d-none d-md-block"><div class="user-name">Alex Durant</div><div class="user-role">Administrator</div></div>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="breadcrumb-wrapper">
+        <div><h1 class="page-title">Frequently Asked Questions</h1><p class="page-subtitle">Find answers to common questions.</p></div>
+        <div class="breadcrumb"><a href="../index.html">Home</a><span class="separator"><i class="fas fa-chevron-right"></i></span><span class="current">FAQ</span></div>
+      </div>
+
+      <div class="content-area">
+        <div class="content-wrapper">
+          <div class="faq-search">
+            <i class="fas fa-search"></i>
+            <input type="text" id="faqSearch" placeholder="Search FAQ…" oninput="searchFaq()">
+          </div>
+
+          <div class="faq-categories">
+            <button class="faq-cat-btn active" onclick="filterFaq('all')">All</button>
+            <button class="faq-cat-btn" onclick="filterFaq('general')">General</button>
+            <button class="faq-cat-btn" onclick="filterFaq('account')">Account</button>
+            <button class="faq-cat-btn" onclick="filterFaq('billing')">Billing</button>
+            <button class="faq-cat-btn" onclick="filterFaq('technical')">Technical</button>
+            <button class="faq-cat-btn" onclick="filterFaq('support')">Support</button>
+          </div>
+
+          <div class="faq-accordion" id="faqList">
+            <div class="faq-item" data-category="general">
+              <div class="faq-question" onclick="toggleFaq(this)">What is PanelPro? <i class="fas fa-chevron-down"></i></div>
+              <div class="faq-answer"><p>PanelPro is a premium admin dashboard template built with modern web technologies. It provides a comprehensive set of UI components, layouts, and application pages to help you build beautiful, functional admin interfaces quickly.</p></div>
+            </div>
+            <div class="faq-item" data-category="general">
+              <div class="faq-question" onclick="toggleFaq(this)">How do I get started? <i class="fas fa-chevron-down"></i></div>
+              <div class="faq-answer"><p>Getting started is easy! Simply download the package, extract the files, and open any HTML file in your browser. The template includes comprehensive documentation to help you customize everything.</p></div>
+            </div>
+            <div class="faq-item" data-category="account">
+              <div class="faq-question" onclick="toggleFaq(this)">How do I create an account? <i class="fas fa-chevron-down"></i></div>
+              <div class="faq-answer"><p>Click the "Sign Up" button on the login page, fill in your details, and verify your email address. Once done, you can log in and start using all features immediately.</p></div>
+            </div>
+            <div class="faq-item" data-category="account">
+              <div class="faq-question" onclick="toggleFaq(this)">I forgot my password. What should I do? <i class="fas fa-chevron-down"></i></div>
+              <div class="faq-answer"><p>Click the "Forgot Password" link on the login page, enter your email address, and we'll send you a password reset link. Follow the instructions in the email to reset your password.</p></div>
+            </div>
+            <div class="faq-item" data-category="account">
+              <div class="faq-question" onclick="toggleFaq(this)">How do I update my profile? <i class="fas fa-chevron-down"></i></div>
+              <div class="faq-answer"><p>Navigate to your profile page by clicking on your avatar in the top-right corner. From there, you can update your name, email, profile picture, and other personal information.</p></div>
+            </div>
+            <div class="faq-item" data-category="billing">
+              <div class="faq-question" onclick="toggleFaq(this)">What payment methods do you accept? <i class="fas fa-chevron-down"></i></div>
+              <div class="faq-answer"><p>We accept all major credit cards (Visa, Mastercard, American Express), PayPal, and bank transfers for enterprise plans. All payments are processed securely through Stripe.</p></div>
+            </div>
+            <div class="faq-item" data-category="billing">
+              <div class="faq-question" onclick="toggleFaq(this)">Can I upgrade or downgrade my plan? <i class="fas fa-chevron-down"></i></div>
+              <div class="faq-answer"><p>Yes, you can upgrade or downgrade your plan at any time. Changes take effect immediately. If you upgrade, you'll be charged the prorated difference. Downgrades will be applied at the end of your billing cycle.</p></div>
+            </div>
+            <div class="faq-item" data-category="billing">
+              <div class="faq-question" onclick="toggleFaq(this)">Is there a free trial available? <i class="fas fa-chevron-down"></i></div>
+              <div class="faq-answer"><p>Yes! We offer a 14-day free trial on all paid plans. No credit card is required. You'll have full access to all features during the trial period.</p></div>
+            </div>
+            <div class="faq-item" data-category="technical">
+              <div class="faq-question" onclick="toggleFaq(this)">What technologies are used? <i class="fas fa-chevron-down"></i></div>
+              <div class="faq-answer"><p>PanelPro is built with Tailwind CSS, jQuery, Font Awesome, and ApexCharts. It uses a modern, responsive design that works across all devices and browsers.</p></div>
+            </div>
+            <div class="faq-item" data-category="technical">
+              <div class="faq-question" onclick="toggleFaq(this)">How do I enable dark mode? <i class="fas fa-chevron-down"></i></div>
+              <div class="faq-answer"><p>Click the moon/sun icon in the navigation bar to toggle between light and dark modes. Your preference will be saved locally for future visits.</p></div>
+            </div>
+            <div class="faq-item" data-category="technical">
+              <div class="faq-question" onclick="toggleFaq(this)">Is the template responsive? <i class="fas fa-chevron-down"></i></div>
+              <div class="faq-answer"><p>Absolutely! PanelPro is fully responsive and works seamlessly on desktops, tablets, and mobile devices. The layout adapts automatically to different screen sizes.</p></div>
+            </div>
+            <div class="faq-item" data-category="support">
+              <div class="faq-question" onclick="toggleFaq(this)">How do I contact support? <i class="fas fa-chevron-down"></i></div>
+              <div class="faq-answer"><p>You can reach our support team via email at support@panelpro.com, through the live chat feature, or by submitting a ticket through the help center. We aim to respond within 24 hours.</p></div>
+            </div>
+            <div class="faq-item" data-category="support">
+              <div class="faq-question" onclick="toggleFaq(this)">What are your support hours? <i class="fas fa-chevron-down"></i></div>
+              <div class="faq-answer"><p>Our support team is available Monday through Friday, 9 AM to 6 PM EST. Enterprise customers have access to 24/7 dedicated support with a 1-hour response time SLA.</p></div>
+            </div>
+          </div>
+
+          <div class="contact-section">
+            <h3 style="font-size:1.25rem;font-weight:700;color:var(--text-primary);margin-bottom:0.5rem">Still have questions?</h3>
+            <p style="font-size:0.875rem;color:var(--text-secondary);margin-bottom:1.25rem">Can't find what you're looking for? Reach out to our support team.</p>
+            <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap">
+              <button class="btn btn-primary" onclick="showToast('Email support','info')"><i class="fas fa-envelope"></i> Email Us</button>
+              <button class="btn btn-secondary" onclick="showToast('Live chat','info')"><i class="fas fa-comment"></i> Live Chat</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer"><span>&copy; 2026 PanelPro. All rights reserved.</span></footer>
+    </div>
+  </div>
+
+  <button id="scroll-top" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></button>
+
+  <script>
+    function toggleFaq(el) {
+      var item = $(el).closest('.faq-item');
+      item.toggleClass('open');
+    }
+
+    function filterFaq(cat) {
+      $('.faq-cat-btn').removeClass('active');
+      $('.faq-cat-btn:contains('+cat.charAt(0).toUpperCase()+cat.slice(1)+')').addClass('active');
+      if (cat === 'all') { $('.faq-item').show(); return; }
+      $('.faq-item').each(function() {
+        $(this).toggle($(this).data('category') === cat);
+      });
+    }
+
+    function searchFaq() {
+      var q = $('#faqSearch').val().toLowerCase();
+      $('.faq-item').each(function() {
+        var text = $(this).text().toLowerCase();
+        $(this).toggle(text.includes(q));
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Date & Time Pickers — PanelPro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/app.js"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+</head>
+<body>
+
+  <div id="loading-overlay" class="loading-overlay">
+    <div style="text-align:center">
+      <div class="loading-spinner"></div>
+      <div class="loading-text">Loading PanelPro…</div>
+    </div>
+  </div>
+
+  <div class="app-wrapper">
+            <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo"><i class="fas fa-chart-pie"></i></div>
+        <span class="brand-text">PanelPro</span>
+      </div>
+
+      <div class="sidebar-search">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" id="sidebarSearch" placeholder="Search menu…" autocomplete="off">
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-label">Main</div>
+        <a class="nav-item has-sub" href="#">
+  <span class="nav-icon"><i class="fas fa-th-large"></i></span>
+  <span class="nav-text">Dashboard</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../index.html"><span class="nav-text">Dashboard V1</span></a>
+  <a class="nav-item" href="../dashboard-2.html"><span class="nav-text">Dashboard V2</span></a>
+  <a class="nav-item" href="../dashboard-3.html"><span class="nav-text">Dashboard V3</span></a>
+</div>
+
+
+        <div class="nav-label">Apps</div>
+        <a class="nav-item" href="../calendar/calendar.html">
+  <span class="nav-icon"><i class="fas fa-calendar-alt"></i></span>
+  <span class="nav-text">Calendar</span>
+</a>
+
+        <a class="nav-item" href="../email/inbox.html">
+  <span class="nav-icon"><i class="fas fa-inbox"></i></span>
+  <span class="nav-text">Inbox</span>
+  <span class="nav-badge">12</span>
+</a>
+
+        <a class="nav-item" href="../chat/chat.html">
+  <span class="nav-icon"><i class="fas fa-comments"></i></span>
+  <span class="nav-text">Chat</span>
+</a>
+
+        <a class="nav-item" href="../kanban/kanban.html">
+  <span class="nav-icon"><i class="fas fa-columns"></i></span>
+  <span class="nav-text">Kanban</span>
+</a>
+
+        <a class="nav-item" href="../tasks/tasks.html">
+  <span class="nav-icon"><i class="fas fa-tasks"></i></span>
+  <span class="nav-text">Tasks</span>
+</a>
+
+        <a class="nav-item" href="../notes/notes.html">
+  <span class="nav-icon"><i class="fas fa-sticky-note"></i></span>
+  <span class="nav-text">Notes</span>
+</a>
+
+        <a class="nav-item" href="../file-manager/file-manager.html">
+  <span class="nav-icon"><i class="fas fa-folder"></i></span>
+  <span class="nav-text">File Manager</span>
+</a>
+
+
+        <div class="nav-label">Management</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-users"></i></span>
+  <span class="nav-text">Users</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../users/list.html"><span class="nav-text">User List</span></a>
+  <a class="nav-item" href="../users/detail.html"><span class="nav-text">User Detail</span></a>
+  <a class="nav-item" href="../users/create.html"><span class="nav-text">Create User</span></a>
+  <a class="nav-item" href="../users/edit.html"><span class="nav-text">Edit User</span></a>
+  <a class="nav-item" href="../users/roles.html"><span class="nav-text">Roles</span></a>
+  <a class="nav-item" href="../users/permissions.html"><span class="nav-text">Permissions</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-box"></i></span>
+  <span class="nav-text">Products</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../products/list.html"><span class="nav-text">Product List</span></a>
+  <a class="nav-item" href="../products/detail.html"><span class="nav-text">Product Detail</span></a>
+  <a class="nav-item" href="../products/create.html"><span class="nav-text">Create Product</span></a>
+  <a class="nav-item" href="../products/edit.html"><span class="nav-text">Edit Product</span></a>
+  <a class="nav-item" href="../products/categories.html"><span class="nav-text">Categories</span></a>
+  <a class="nav-item" href="../products/brands.html"><span class="nav-text">Brands</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-shopping-cart"></i></span>
+  <span class="nav-text">Orders</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../orders/orders.html"><span class="nav-text">Orders List</span></a>
+  <a class="nav-item" href="../orders/detail.html"><span class="nav-text">Order Detail</span></a>
+  <a class="nav-item" href="../orders/invoice.html"><span class="nav-text">Invoice</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-address-book"></i></span>
+  <span class="nav-text">Customers</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../customers/list.html"><span class="nav-text">Customer List</span></a>
+  <a class="nav-item" href="../customers/detail.html"><span class="nav-text">Customer Detail</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-newspaper"></i></span>
+  <span class="nav-text">Posts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../posts/posts.html"><span class="nav-text">All Posts</span></a>
+  <a class="nav-item" href="../posts/create.html"><span class="nav-text">Create Post</span></a>
+  <a class="nav-item" href="../posts/edit.html"><span class="nav-text">Edit Post</span></a>
+  <a class="nav-item" href="../posts/detail.html"><span class="nav-text">Post Detail</span></a>
+  <a class="nav-item" href="../posts/categories.html"><span class="nav-text">Categories</span></a>
+  <a class="nav-item" href="../posts/tags.html"><span class="nav-text">Tags</span></a>
+</div>
+
+
+        <div class="nav-label">Profile</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-id-card"></i></span>
+  <span class="nav-text">Profile</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../profile/profile.html"><span class="nav-text">Profile</span></a>
+  <a class="nav-item" href="../profile/edit.html"><span class="nav-text">Edit Profile</span></a>
+  <a class="nav-item" href="../profile/security.html"><span class="nav-text">Security</span></a>
+  <a class="nav-item" href="../profile/privacy.html"><span class="nav-text">Privacy</span></a>
+  <a class="nav-item" href="../profile/notifications.html"><span class="nav-text">Notifications</span></a>
+  <a class="nav-item" href="../profile/sessions.html"><span class="nav-text">Sessions</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-cog"></i></span>
+  <span class="nav-text">Settings</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../settings/settings.html"><span class="nav-text">General</span></a>
+  <a class="nav-item" href="../settings/api-tokens.html"><span class="nav-text">API Tokens</span></a>
+  <a class="nav-item" href="../settings/two-factor.html"><span class="nav-text">Two Factor</span></a>
+</div>
+
+
+        <div class="nav-label">UI Kit</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-puzzle-piece"></i></span>
+  <span class="nav-text">Components</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../components/buttons.html"><span class="nav-text">Buttons</span></a>
+  <a class="nav-item" href="../components/cards.html"><span class="nav-text">Cards</span></a>
+  <a class="nav-item" href="../components/alerts.html"><span class="nav-text">Alerts</span></a>
+  <a class="nav-item" href="../components/modals.html"><span class="nav-text">Modals</span></a>
+  <a class="nav-item" href="../components/tabs.html"><span class="nav-text">Tabs</span></a>
+  <a class="nav-item" href="../components/timeline.html"><span class="nav-text">Timeline</span></a>
+  <a class="nav-item" href="../components/pagination.html"><span class="nav-text">Pagination</span></a>
+  <a class="nav-item" href="../components/skeletons.html"><span class="nav-text">Skeletons</span></a>
+  <a class="nav-item" href="../components/empty-states.html"><span class="nav-text">Empty States</span></a>
+</div>
+
+        <a class="nav-item has-sub active" href="../#">
+  <span class="nav-icon"><i class="fas fa-wpforms"></i></span>
+  <span class="nav-text">Forms</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav open">
+  <a class="nav-item" href="../forms/basic.html"><span class="nav-text">Basic</span></a>
+  <a class="nav-item" href="../forms/validation.html"><span class="nav-text">Validation</span></a>
+  <a class="nav-item" href="../forms/wizard.html"><span class="nav-text">Wizard</span></a>
+  <a class="nav-item" href="../forms/editors.html"><span class="nav-text">Editors</span></a>
+  <a class="nav-item" href="../forms/upload.html"><span class="nav-text">Upload</span></a>
+  <a class="nav-item active" href="../forms/pickers.html"><span class="nav-text">Pickers</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-table"></i></span>
+  <span class="nav-text">Tables</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../tables/basic.html"><span class="nav-text">Basic</span></a>
+  <a class="nav-item" href="../tables/datatables.html"><span class="nav-text">DataTables</span></a>
+  <a class="nav-item" href="../tables/gridjs.html"><span class="nav-text">Grid.js</span></a>
+  <a class="nav-item" href="../tables/tabulator.html"><span class="nav-text">Tabulator</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-chart-pie"></i></span>
+  <span class="nav-text">Charts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../charts/apexcharts.html"><span class="nav-text">ApexCharts</span></a>
+  <a class="nav-item" href="../charts/chartjs.html"><span class="nav-text">Chart.js</span></a>
+  <a class="nav-item" href="../charts/echarts.html"><span class="nav-text">ECharts</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-window-maximize"></i></span>
+  <span class="nav-text">Layouts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../layouts/horizontal.html"><span class="nav-text">Horizontal</span></a>
+  <a class="nav-item" href="../layouts/mini-sidebar.html"><span class="nav-text">Mini Sidebar</span></a>
+  <a class="nav-item" href="../layouts/boxed.html"><span class="nav-text">Boxed</span></a>
+  <a class="nav-item" href="../layouts/rtl.html"><span class="nav-text">RTL</span></a>
+</div>
+
+
+        <div class="nav-label">System</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-lock"></i></span>
+  <span class="nav-text">Auth</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../auth/login.html"><span class="nav-text">Login</span></a>
+  <a class="nav-item" href="../auth/register.html"><span class="nav-text">Register</span></a>
+  <a class="nav-item" href="../auth/forgot-password.html"><span class="nav-text">Forgot Password</span></a>
+  <a class="nav-item" href="../auth/reset-password.html"><span class="nav-text">Reset Password</span></a>
+  <a class="nav-item" href="../auth/two-factor.html"><span class="nav-text">Two Factor</span></a>
+  <a class="nav-item" href="../auth/lock-screen.html"><span class="nav-text">Lock Screen</span></a>
+  <a class="nav-item" href="../auth/otp-verification.html"><span class="nav-text">OTP Verify</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-exclamation-triangle"></i></span>
+  <span class="nav-text">Errors</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../errors/401.html"><span class="nav-text">401</span></a>
+  <a class="nav-item" href="../errors/403.html"><span class="nav-text">403</span></a>
+  <a class="nav-item" href="../errors/404.html"><span class="nav-text">404</span></a>
+  <a class="nav-item" href="../errors/500.html"><span class="nav-text">500</span></a>
+  <a class="nav-item" href="../errors/503.html"><span class="nav-text">503</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-ellipsis-h"></i></span>
+  <span class="nav-text">Extras</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../extras/pricing.html"><span class="nav-text">Pricing</span></a>
+  <a class="nav-item" href="../extras/faq.html"><span class="nav-text">FAQ</span></a>
+  <a class="nav-item" href="../extras/help-center.html"><span class="nav-text">Help Center</span></a>
+  <a class="nav-item" href="../extras/coming-soon.html"><span class="nav-text">Coming Soon</span></a>
+  <a class="nav-item" href="../extras/maintenance.html"><span class="nav-text">Maintenance</span></a>
+</div>
+
+      </nav>
+    </aside>
+
+    <div class="main-content">
+      <header class="navbar">
+        <div class="navbar-left">
+          <button class="nav-btn d-lg-none sidebar-toggle" aria-label="Toggle sidebar"><i class="fas fa-bars"></i></button>
+          <button class="nav-btn d-none d-lg-flex sidebar-toggle" aria-label="Collapse sidebar"><i class="fas fa-arrow-left"></i></button>
+          <div class="d-none d-sm-block"><div class="page-title" style="font-size:1rem;margin:0">Pickers</div></div>
+        </div>
+        <div class="navbar-right">
+          <button class="nav-btn" data-modal="#searchModal" aria-label="Search"><i class="fas fa-search"></i></button>
+          <button class="nav-btn dark-mode-toggle" aria-label="Toggle theme"><i class="fas fa-moon show-dark"></i><i class="fas fa-sun show-light"></i></button>
+          <button class="nav-btn d-none d-sm-flex" data-fullscreen aria-label="Fullscreen"><i class="fas fa-expand"></i></button>
+          <div style="position:relative">
+            <button class="nav-btn" data-dropdown="#notifDropdown" aria-label="Notifications"><i class="fas fa-bell"></i><span class="badge-count">5</span></button>
+            <div class="dropdown-menu notif-dropdown" id="notifDropdown">
+              <div class="dropdown-header">Notifications</div>
+              <div class="notif-list"><a class="notif-item" href="#"><div class="notif-icon" style="background:var(--color-primary-light);color:var(--color-primary)"><i class="fas fa-shopping-cart"></i></div><div class="notif-content"><div class="notif-title">New order placed</div><div class="notif-desc">Order #ORD-2024-0042 has been placed.</div><div class="notif-time">2 min ago</div></div></a></div>
+              <div style="padding:0.625rem;border-top:1px solid var(--color-border);text-align:center"><a href="#" style="font-size:0.813rem;color:var(--color-primary);font-weight:600;text-decoration:none">View all</a></div>
+            </div>
+          </div>
+          <div style="position:relative">
+            <button class="user-dropdown" data-dropdown="#userDropdown"><div class="user-avatar">AD</div><div class="user-info d-none d-md-block"><div class="user-name">Alex Durant</div><div class="user-role">Administrator</div></div><i class="fas fa-chevron-down" style="font-size:0.625rem;color:var(--color-text-tertiary)"></i></button>
+            <div class="dropdown-menu" id="userDropdown">
+              <a class="dropdown-item" href="#"><span class="icon"><i class="fas fa-user"></i></span>My Profile</a>
+              <a class="dropdown-item" href="#"><span class="icon"><i class="fas fa-cog"></i></span>Account Settings</a>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item" onclick="showToast('Signed out successfully', 'info')"><span class="icon"><i class="fas fa-sign-out-alt"></i></span>Sign Out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="breadcrumb-wrapper">
+        <div><h1 class="page-title">Date & Time Pickers</h1><p class="page-subtitle">Flatpickr variants and color picker</p></div>
+        <div class="breadcrumb"><a href="../index.html">Home</a><span class="separator"><i class="fas fa-chevron-right"></i></span><a href="#">Forms</a><span class="separator"><i class="fas fa-chevron-right"></i></span><span class="current">Pickers</span></div>
+      </div>
+
+      <div class="content-area">
+        <div class="content-wrapper">
+
+          <!-- Flatpickr Pickers Grid -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem">
+            <!-- Single Date -->
+            <div class="card">
+              <div class="card-header"><span class="card-title">Date Picker</span><span class="badge badge-primary">Single</span></div>
+              <div class="card-body">
+                <div class="form-group">
+                  <label>Select Date</label>
+                  <input type="text" class="form-input" id="datePicker" placeholder="Choose a date...">
+                </div>
+                <div style="font-size:0.75rem;color:var(--text-muted)"><i class="fas fa-info-circle"></i> Click to open calendar</div>
+              </div>
+            </div>
+            <!-- Date Range -->
+            <div class="card">
+              <div class="card-header"><span class="card-title">Date Range</span><span class="badge badge-success">Range</span></div>
+              <div class="card-body">
+                <div class="form-group">
+                  <label>Start — End Date</label>
+                  <input type="text" class="form-input" id="dateRangePicker" placeholder="Select range...">
+                </div>
+                <div style="font-size:0.75rem;color:var(--text-muted)"><i class="fas fa-info-circle"></i> Select start and end date</div>
+              </div>
+            </div>
+            <!-- Time Picker -->
+            <div class="card">
+              <div class="card-header"><span class="card-title">Time Picker</span><span class="badge badge-info">Time</span></div>
+              <div class="card-body">
+                <div class="form-group">
+                  <label>Select Time</label>
+                  <input type="text" class="form-input" id="timePicker" placeholder="HH:MM">
+                </div>
+                <div style="font-size:0.75rem;color:var(--text-muted)"><i class="fas fa-info-circle"></i> 24-hour format</div>
+              </div>
+            </div>
+            <!-- DateTime Picker -->
+            <div class="card">
+              <div class="card-header"><span class="card-title">Date & Time</span><span class="badge badge-warning">DateTime</span></div>
+              <div class="card-body">
+                <div class="form-group">
+                  <label>Select Date & Time</label>
+                  <input type="text" class="form-input" id="dateTimePicker" placeholder="Select date and time...">
+                </div>
+                <div style="font-size:0.75rem;color:var(--text-muted)"><i class="fas fa-info-circle"></i> Combined date and time picker</div>
+              </div>
+            </div>
+            <!-- Multiple Date -->
+            <div class="card">
+              <div class="card-header"><span class="card-title">Multiple Dates</span><span class="badge badge-danger">Multi</span></div>
+              <div class="card-body">
+                <div class="form-group">
+                  <label>Select Multiple Dates</label>
+                  <input type="text" class="form-input" id="multiDatePicker" placeholder="Pick dates...">
+                </div>
+                <div style="font-size:0.75rem;color:var(--text-muted)"><i class="fas fa-info-circle"></i> Click multiple dates</div>
+              </div>
+            </div>
+            <!-- Inline Calendar -->
+            <div class="card">
+              <div class="card-header"><span class="card-title">Inline Calendar</span><span class="badge badge-primary">Inline</span></div>
+              <div class="card-body" style="padding:0.5rem">
+                <input type="text" class="form-input" id="inlineCalendar" style="display:none">
+                <div id="inlineCalContainer" style="margin:0 auto;width:100%;max-width:320px"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- With Constraints -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem">
+            <div class="card">
+              <div class="card-header"><span class="card-title">With Min/Max Constraints</span><span class="badge badge-secondary">Constrained</span></div>
+              <div class="card-body">
+                <div class="form-group">
+                  <label>Date (min: today, max: +30 days)</label>
+                  <input type="text" class="form-input" id="constrainedPicker" placeholder="Pick a date...">
+                </div>
+                <div style="font-size:0.75rem;color:var(--text-muted)"><i class="fas fa-info-circle"></i> Only dates within the next 30 days</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><span class="card-title">With Alt Format</span><span class="badge badge-secondary">Formatted</span></div>
+              <div class="card-body">
+                <div class="form-group">
+                  <label>Date (Human-friendly display)</label>
+                  <input type="text" class="form-input" id="altFormatPicker" placeholder="Select date...">
+                </div>
+                <div style="font-size:0.75rem;color:var(--text-muted)"><i class="fas fa-info-circle"></i> Display: "June 28, 2026" &bull; Value: 2026-06-28</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Color Picker -->
+          <div class="card" style="margin-bottom:1.5rem">
+            <div class="card-header">
+              <div><span class="card-title">Color Picker</span><div class="card-subtitle">Native browser color picker</div></div>
+            </div>
+            <div class="card-body">
+              <div style="display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap">
+                <div style="display:flex;align-items:center;gap:0.75rem">
+                  <input type="color" class="color-picker-el" id="nativeColorPicker" value="#6366f1">
+                  <span style="font-size:0.875rem;font-weight:600;color:var(--text-primary)" id="colorPickerValue">#6366f1</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:0.75rem">
+                  <input type="color" class="color-picker-el" id="nativeColorPicker2" value="#10b981">
+                  <span style="font-size:0.875rem;font-weight:600;color:var(--text-primary)" id="colorPickerValue2">#10b981</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:0.75rem">
+                  <input type="color" class="color-picker-el" id="nativeColorPicker3" value="#f59e0b">
+                  <span style="font-size:0.875rem;font-weight:600;color:var(--text-primary)" id="colorPickerValue3">#f59e0b</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="footer">
+        <span>&copy; 2026 PanelPro. All rights reserved.</span>
+        <span style="display:flex;gap:1rem"><a href="#" style="color:inherit;text-decoration:none">Privacy</a><a href="#" style="color:inherit;text-decoration:none">Terms</a><a href="#" style="color:inherit;text-decoration:none">Support</a></span>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="searchModal">
+    <div class="modal-content" style="max-width:600px">
+      <div class="modal-header"><span class="modal-title">Search</span><button class="modal-close" data-modal-close>&times;</button></div>
+      <div class="modal-body">
+        <div class="form-group" style="margin-bottom:1rem"><div style="position:relative"><i class="fas fa-search" style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--color-text-tertiary)"></i><input type="text" class="form-input" placeholder="Search pages, products, orders…" style="padding-left:2.5rem" autofocus></div></div>
+        <div style="font-size:0.75rem;color:var(--color-text-tertiary);font-weight:600;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.75rem">Quick Links</div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem">
+          <a href="#" style="padding:0.375rem 0.75rem;border-radius:var(--border-radius-md);background:var(--color-bg-tertiary);font-size:0.813rem;color:var(--color-text-secondary);text-decoration:none"><i class="fas fa-file-invoice" style="margin-right:6px"></i>Invoices</a>
+          <a href="#" style="padding:0.375rem 0.75rem;border-radius:var(--border-radius-md);background:var(--color-bg-tertiary);font-size:0.813rem;color:var(--color-text-secondary);text-decoration:none"><i class="fas fa-users" style="margin-right:6px"></i>Customers</a>
+          <a href="#" style="padding:0.375rem 0.75rem;border-radius:var(--border-radius-md);background:var(--color-bg-tertiary);font-size:0.813rem;color:var(--color-text-secondary);text-decoration:none"><i class="fas fa-chart-bar" style="margin-right:6px"></i>Reports</a>
+          <a href="#" style="padding:0.375rem 0.75rem;border-radius:var(--border-radius-md);background:var(--color-bg-tertiary);font-size:0.813rem;color:var(--color-text-secondary);text-decoration:none"><i class="fas fa-cog" style="margin-right:6px"></i>Settings</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button id="scroll-top" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></button>
+
+  <style>
+    .color-picker-el { -webkit-appearance:none; appearance:none; width:56px; height:56px; border:2px solid var(--border-color); border-radius:var(--radius-xs); cursor:pointer; padding:2px; background:var(--bg-body); }
+    .color-picker-el::-webkit-color-swatch-wrapper { padding:0; }
+    .color-picker-el::-webkit-color-swatch { border:none; border-radius:6px; }
+    .flatpickr-calendar { background:var(--bg-card) !important; border:1px solid var(--border-color) !important; box-shadow:var(--shadow-lg) !important; border-radius:var(--radius-sm) !important; }
+    .flatpickr-months .flatpickr-month { background:transparent !important; }
+    .flatpickr-current-month .flatpickr-monthDropdown-months { color:var(--text-primary) !important; }
+    .flatpickr-current-month input.cur-year { color:var(--text-primary) !important; }
+    .flatpickr-weekdays { background:transparent !important; }
+    span.flatpickr-weekday { color:var(--text-muted) !important; }
+    .flatpickr-day { color:var(--text-primary) !important; border-radius:6px !important; }
+    .flatpickr-day:hover { background:var(--bg-body) !important; }
+    .flatpickr-day.selected { background:var(--primary) !important; border-color:var(--primary) !important; color:#fff !important; }
+    .flatpickr-day.inRange { background:rgba(99,102,241,0.15) !important; border-color:transparent !important; }
+    .flatpickr-day.startRange, .flatpickr-day.endRange { background:var(--primary) !important; border-color:var(--primary) !important; color:#fff !important; }
+    .flatpickr-day.today { border-color:var(--primary) !important; }
+    .flatpickr-day.flatpickr-disabled { color:var(--text-muted) !important; }
+    .flatpickr-time { border-top:1px solid var(--border-color) !important; }
+    .flatpickr-time input { color:var(--text-primary) !important; }
+    .flatpickr-time .flatpickr-am-pm { color:var(--text-primary) !important; }
+    .flatpickr-time .flatpickr-am-pm:hover { background:var(--bg-body) !important; }
+    .numInputWrapper span { border-color:var(--border-color) !important; }
+    .numInputWrapper span:hover { background:var(--bg-body) !important; }
+    .numInputWrapper span:after { border-top-color:var(--text-muted) !important; }
+    .numInputWrapper span.arrowUp:after { border-bottom-color:var(--text-muted) !important; }
+    .flatpickr-calendar.arrowTop:before, .flatpickr-calendar.arrowTop:after { border-bottom-color:var(--border-color) !important; }
+    .dark .flatpickr-calendar { background:#1e293b !important; }
+  </style>
+
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
+  <script>
+    $(function() {
+      var isDark = $('html').hasClass('dark');
+
+      // Single date
+      $('#datePicker').flatpickr({
+        dateFormat: 'Y-m-d',
+        altInput: true,
+        altFormat: 'F j, Y',
+        theme: isDark ? 'dark' : 'light'
+      });
+
+      // Date range
+      $('#dateRangePicker').flatpickr({
+        mode: 'range',
+        dateFormat: 'Y-m-d',
+        altInput: true,
+        altFormat: 'F j, Y',
+        theme: isDark ? 'dark' : 'light'
+      });
+
+      // Time picker
+      $('#timePicker').flatpickr({
+        enableTime: true,
+        noCalendar: true,
+        dateFormat: 'H:i',
+        time_24hr: true,
+        theme: isDark ? 'dark' : 'light'
+      });
+
+      // DateTime
+      $('#dateTimePicker').flatpickr({
+        enableTime: true,
+        dateFormat: 'Y-m-d H:i',
+        altInput: true,
+        altFormat: 'F j, Y H:i',
+        time_24hr: true,
+        theme: isDark ? 'dark' : 'light'
+      });
+
+      // Multiple dates
+      $('#multiDatePicker').flatpickr({
+        mode: 'multiple',
+        dateFormat: 'Y-m-d',
+        theme: isDark ? 'dark' : 'light'
+      });
+
+      // Inline calendar
+      var inlineCal = $('#inlineCalendar').flatpickr({
+        inline: true,
+        dateFormat: 'Y-m-d',
+        defaultDate: 'today',
+        onChange: function(selectedDates, dateStr) {
+          showToast('Selected: ' + dateStr, 'info');
+        }
+      });
+      // Append to custom container
+      if (inlineCal.calendarContainer) {
+        $('#inlineCalContainer').append(inlineCal.calendarContainer);
+      }
+
+      // Constrained
+      var today = new Date();
+      var maxDate = new Date();
+      maxDate.setDate(maxDate.getDate() + 30);
+      $('#constrainedPicker').flatpickr({
+        minDate: today,
+        maxDate: maxDate,
+        dateFormat: 'Y-m-d',
+        altInput: true,
+        altFormat: 'F j, Y',
+        theme: isDark ? 'dark' : 'light'
+      });
+
+      // Alt format
+      $('#altFormatPicker').flatpickr({
+        dateFormat: 'Y-m-d',
+        altInput: true,
+        altFormat: 'l, F j, Y',
+        theme: isDark ? 'dark' : 'light'
+      });
+
+      // Color pickers
+      $('.color-picker-el').on('input', function() {
+        var id = $(this).attr('id');
+        var val = $(this).val();
+        if (id === 'nativeColorPicker') $('#colorPickerValue').text(val);
+        else if (id === 'nativeColorPicker2') $('#colorPickerValue2').text(val);
+        else if (id === 'nativeColorPicker3') $('#colorPickerValue3').text(val);
+      });
+
+      // Listen for theme changes to re-theme flatpickr
+      $(document).on('click', '.dark-mode-toggle', function() {
+        setTimeout(function() {
+          isDark = $('html').hasClass('dark');
+        }, 100);
+      });
+
+      // Ensure inline calendar container is populated after load
+      setTimeout(function() {
+        if (inlineCal && inlineCal.calendarContainer && !$('#inlineCalContainer').children().length) {
+          $('#inlineCalContainer').append(inlineCal.calendarContainer);
+        }
+      }, 300);
+    });
+  </script>
+
+</body>
+</html>

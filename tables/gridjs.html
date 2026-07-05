@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grid.js Table — PanelPro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gridjs@6.0.6/dist/theme/mermaid.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/app.js"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+</head>
+<body>
+
+  <div id="loading-overlay" class="loading-overlay">
+    <div style="text-align:center">
+      <div class="loading-spinner"></div>
+      <div class="loading-text">Loading PanelPro…</div>
+    </div>
+  </div>
+
+  <div class="app-wrapper">
+            <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo"><i class="fas fa-chart-pie"></i></div>
+        <span class="brand-text">PanelPro</span>
+      </div>
+
+      <div class="sidebar-search">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" id="sidebarSearch" placeholder="Search menu…" autocomplete="off">
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-label">Main</div>
+        <a class="nav-item has-sub" href="#">
+  <span class="nav-icon"><i class="fas fa-th-large"></i></span>
+  <span class="nav-text">Dashboard</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../index.html"><span class="nav-text">Dashboard V1</span></a>
+  <a class="nav-item" href="../dashboard-2.html"><span class="nav-text">Dashboard V2</span></a>
+  <a class="nav-item" href="../dashboard-3.html"><span class="nav-text">Dashboard V3</span></a>
+</div>
+
+
+        <div class="nav-label">Apps</div>
+        <a class="nav-item" href="../calendar/calendar.html">
+  <span class="nav-icon"><i class="fas fa-calendar-alt"></i></span>
+  <span class="nav-text">Calendar</span>
+</a>
+
+        <a class="nav-item" href="../email/inbox.html">
+  <span class="nav-icon"><i class="fas fa-inbox"></i></span>
+  <span class="nav-text">Inbox</span>
+  <span class="nav-badge">12</span>
+</a>
+
+        <a class="nav-item" href="../chat/chat.html">
+  <span class="nav-icon"><i class="fas fa-comments"></i></span>
+  <span class="nav-text">Chat</span>
+</a>
+
+        <a class="nav-item" href="../kanban/kanban.html">
+  <span class="nav-icon"><i class="fas fa-columns"></i></span>
+  <span class="nav-text">Kanban</span>
+</a>
+
+        <a class="nav-item" href="../tasks/tasks.html">
+  <span class="nav-icon"><i class="fas fa-tasks"></i></span>
+  <span class="nav-text">Tasks</span>
+</a>
+
+        <a class="nav-item" href="../notes/notes.html">
+  <span class="nav-icon"><i class="fas fa-sticky-note"></i></span>
+  <span class="nav-text">Notes</span>
+</a>
+
+        <a class="nav-item" href="../file-manager/file-manager.html">
+  <span class="nav-icon"><i class="fas fa-folder"></i></span>
+  <span class="nav-text">File Manager</span>
+</a>
+
+
+        <div class="nav-label">Management</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-users"></i></span>
+  <span class="nav-text">Users</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../users/list.html"><span class="nav-text">User List</span></a>
+  <a class="nav-item" href="../users/detail.html"><span class="nav-text">User Detail</span></a>
+  <a class="nav-item" href="../users/create.html"><span class="nav-text">Create User</span></a>
+  <a class="nav-item" href="../users/edit.html"><span class="nav-text">Edit User</span></a>
+  <a class="nav-item" href="../users/roles.html"><span class="nav-text">Roles</span></a>
+  <a class="nav-item" href="../users/permissions.html"><span class="nav-text">Permissions</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-box"></i></span>
+  <span class="nav-text">Products</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../products/list.html"><span class="nav-text">Product List</span></a>
+  <a class="nav-item" href="../products/detail.html"><span class="nav-text">Product Detail</span></a>
+  <a class="nav-item" href="../products/create.html"><span class="nav-text">Create Product</span></a>
+  <a class="nav-item" href="../products/edit.html"><span class="nav-text">Edit Product</span></a>
+  <a class="nav-item" href="../products/categories.html"><span class="nav-text">Categories</span></a>
+  <a class="nav-item" href="../products/brands.html"><span class="nav-text">Brands</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-shopping-cart"></i></span>
+  <span class="nav-text">Orders</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../orders/orders.html"><span class="nav-text">Orders List</span></a>
+  <a class="nav-item" href="../orders/detail.html"><span class="nav-text">Order Detail</span></a>
+  <a class="nav-item" href="../orders/invoice.html"><span class="nav-text">Invoice</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-address-book"></i></span>
+  <span class="nav-text">Customers</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../customers/list.html"><span class="nav-text">Customer List</span></a>
+  <a class="nav-item" href="../customers/detail.html"><span class="nav-text">Customer Detail</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-newspaper"></i></span>
+  <span class="nav-text">Posts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../posts/posts.html"><span class="nav-text">All Posts</span></a>
+  <a class="nav-item" href="../posts/create.html"><span class="nav-text">Create Post</span></a>
+  <a class="nav-item" href="../posts/edit.html"><span class="nav-text">Edit Post</span></a>
+  <a class="nav-item" href="../posts/detail.html"><span class="nav-text">Post Detail</span></a>
+  <a class="nav-item" href="../posts/categories.html"><span class="nav-text">Categories</span></a>
+  <a class="nav-item" href="../posts/tags.html"><span class="nav-text">Tags</span></a>
+</div>
+
+
+        <div class="nav-label">Profile</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-id-card"></i></span>
+  <span class="nav-text">Profile</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../profile/profile.html"><span class="nav-text">Profile</span></a>
+  <a class="nav-item" href="../profile/edit.html"><span class="nav-text">Edit Profile</span></a>
+  <a class="nav-item" href="../profile/security.html"><span class="nav-text">Security</span></a>
+  <a class="nav-item" href="../profile/privacy.html"><span class="nav-text">Privacy</span></a>
+  <a class="nav-item" href="../profile/notifications.html"><span class="nav-text">Notifications</span></a>
+  <a class="nav-item" href="../profile/sessions.html"><span class="nav-text">Sessions</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-cog"></i></span>
+  <span class="nav-text">Settings</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../settings/settings.html"><span class="nav-text">General</span></a>
+  <a class="nav-item" href="../settings/api-tokens.html"><span class="nav-text">API Tokens</span></a>
+  <a class="nav-item" href="../settings/two-factor.html"><span class="nav-text">Two Factor</span></a>
+</div>
+
+
+        <div class="nav-label">UI Kit</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-puzzle-piece"></i></span>
+  <span class="nav-text">Components</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../components/buttons.html"><span class="nav-text">Buttons</span></a>
+  <a class="nav-item" href="../components/cards.html"><span class="nav-text">Cards</span></a>
+  <a class="nav-item" href="../components/alerts.html"><span class="nav-text">Alerts</span></a>
+  <a class="nav-item" href="../components/modals.html"><span class="nav-text">Modals</span></a>
+  <a class="nav-item" href="../components/tabs.html"><span class="nav-text">Tabs</span></a>
+  <a class="nav-item" href="../components/timeline.html"><span class="nav-text">Timeline</span></a>
+  <a class="nav-item" href="../components/pagination.html"><span class="nav-text">Pagination</span></a>
+  <a class="nav-item" href="../components/skeletons.html"><span class="nav-text">Skeletons</span></a>
+  <a class="nav-item" href="../components/empty-states.html"><span class="nav-text">Empty States</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-wpforms"></i></span>
+  <span class="nav-text">Forms</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../forms/basic.html"><span class="nav-text">Basic</span></a>
+  <a class="nav-item" href="../forms/validation.html"><span class="nav-text">Validation</span></a>
+  <a class="nav-item" href="../forms/wizard.html"><span class="nav-text">Wizard</span></a>
+  <a class="nav-item" href="../forms/editors.html"><span class="nav-text">Editors</span></a>
+  <a class="nav-item" href="../forms/upload.html"><span class="nav-text">Upload</span></a>
+  <a class="nav-item" href="../forms/pickers.html"><span class="nav-text">Pickers</span></a>
+</div>
+
+        <a class="nav-item has-sub active" href="../#">
+  <span class="nav-icon"><i class="fas fa-table"></i></span>
+  <span class="nav-text">Tables</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav open">
+  <a class="nav-item" href="../tables/basic.html"><span class="nav-text">Basic</span></a>
+  <a class="nav-item" href="../tables/datatables.html"><span class="nav-text">DataTables</span></a>
+  <a class="nav-item active" href="../tables/gridjs.html"><span class="nav-text">Grid.js</span></a>
+  <a class="nav-item" href="../tables/tabulator.html"><span class="nav-text">Tabulator</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-chart-pie"></i></span>
+  <span class="nav-text">Charts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../charts/apexcharts.html"><span class="nav-text">ApexCharts</span></a>
+  <a class="nav-item" href="../charts/chartjs.html"><span class="nav-text">Chart.js</span></a>
+  <a class="nav-item" href="../charts/echarts.html"><span class="nav-text">ECharts</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-window-maximize"></i></span>
+  <span class="nav-text">Layouts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../layouts/horizontal.html"><span class="nav-text">Horizontal</span></a>
+  <a class="nav-item" href="../layouts/mini-sidebar.html"><span class="nav-text">Mini Sidebar</span></a>
+  <a class="nav-item" href="../layouts/boxed.html"><span class="nav-text">Boxed</span></a>
+  <a class="nav-item" href="../layouts/rtl.html"><span class="nav-text">RTL</span></a>
+</div>
+
+
+        <div class="nav-label">System</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-lock"></i></span>
+  <span class="nav-text">Auth</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../auth/login.html"><span class="nav-text">Login</span></a>
+  <a class="nav-item" href="../auth/register.html"><span class="nav-text">Register</span></a>
+  <a class="nav-item" href="../auth/forgot-password.html"><span class="nav-text">Forgot Password</span></a>
+  <a class="nav-item" href="../auth/reset-password.html"><span class="nav-text">Reset Password</span></a>
+  <a class="nav-item" href="../auth/two-factor.html"><span class="nav-text">Two Factor</span></a>
+  <a class="nav-item" href="../auth/lock-screen.html"><span class="nav-text">Lock Screen</span></a>
+  <a class="nav-item" href="../auth/otp-verification.html"><span class="nav-text">OTP Verify</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-exclamation-triangle"></i></span>
+  <span class="nav-text">Errors</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../errors/401.html"><span class="nav-text">401</span></a>
+  <a class="nav-item" href="../errors/403.html"><span class="nav-text">403</span></a>
+  <a class="nav-item" href="../errors/404.html"><span class="nav-text">404</span></a>
+  <a class="nav-item" href="../errors/500.html"><span class="nav-text">500</span></a>
+  <a class="nav-item" href="../errors/503.html"><span class="nav-text">503</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-ellipsis-h"></i></span>
+  <span class="nav-text">Extras</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../extras/pricing.html"><span class="nav-text">Pricing</span></a>
+  <a class="nav-item" href="../extras/faq.html"><span class="nav-text">FAQ</span></a>
+  <a class="nav-item" href="../extras/help-center.html"><span class="nav-text">Help Center</span></a>
+  <a class="nav-item" href="../extras/coming-soon.html"><span class="nav-text">Coming Soon</span></a>
+  <a class="nav-item" href="../extras/maintenance.html"><span class="nav-text">Maintenance</span></a>
+</div>
+
+      </nav>
+    </aside>
+
+    <div class="main-content">
+      <header class="navbar">
+        <div class="navbar-left">
+          <button class="nav-btn d-lg-none sidebar-toggle" aria-label="Toggle sidebar"><i class="fas fa-bars"></i></button>
+          <button class="nav-btn d-none d-lg-flex sidebar-toggle" aria-label="Collapse sidebar"><i class="fas fa-arrow-left"></i></button>
+          <div class="d-none d-sm-block"><div class="page-title" style="font-size:1rem;margin:0">Grid.js</div></div>
+        </div>
+        <div class="navbar-right">
+          <button class="nav-btn" data-modal="#searchModal" aria-label="Search"><i class="fas fa-search"></i></button>
+          <button class="nav-btn dark-mode-toggle" aria-label="Toggle theme"><i class="fas fa-moon show-dark"></i><i class="fas fa-sun show-light"></i></button>
+          <button class="nav-btn d-none d-sm-flex" data-fullscreen aria-label="Fullscreen"><i class="fas fa-expand"></i></button>
+          <div style="position:relative">
+            <button class="nav-btn" data-dropdown="#notifDropdown" aria-label="Notifications"><i class="fas fa-bell"></i><span class="badge-count">5</span></button>
+            <div class="dropdown-menu notif-dropdown" id="notifDropdown">
+              <div class="dropdown-header">Notifications</div>
+              <div class="notif-list"><a class="notif-item" href="#"><div class="notif-icon" style="background:var(--color-primary-light);color:var(--color-primary)"><i class="fas fa-shopping-cart"></i></div><div class="notif-content"><div class="notif-title">New order placed</div><div class="notif-desc">Order #ORD-2024-0042 has been placed.</div><div class="notif-time">2 min ago</div></div></a></div>
+              <div style="padding:0.625rem;border-top:1px solid var(--color-border);text-align:center"><a href="#" style="font-size:0.813rem;color:var(--color-primary);font-weight:600;text-decoration:none">View all</a></div>
+            </div>
+          </div>
+          <div style="position:relative">
+            <button class="user-dropdown" data-dropdown="#userDropdown"><div class="user-avatar">AD</div><div class="user-info d-none d-md-block"><div class="user-name">Alex Durant</div><div class="user-role">Administrator</div></div><i class="fas fa-chevron-down" style="font-size:0.625rem;color:var(--color-text-tertiary)"></i></button>
+            <div class="dropdown-menu" id="userDropdown">
+              <a class="dropdown-item" href="#"><span class="icon"><i class="fas fa-user"></i></span>My Profile</a>
+              <a class="dropdown-item" href="#"><span class="icon"><i class="fas fa-cog"></i></span>Account Settings</a>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item" onclick="showToast('Signed out successfully', 'info')"><span class="icon"><i class="fas fa-sign-out-alt"></i></span>Sign Out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="breadcrumb-wrapper">
+        <div><h1 class="page-title">Grid.js</h1><p class="page-subtitle">Lightweight JavaScript table library</p></div>
+        <div class="breadcrumb"><a href="../index.html">Home</a><span class="separator"><i class="fas fa-chevron-right"></i></span><a href="#">Tables</a><span class="separator"><i class="fas fa-chevron-right"></i></span><span class="current">Grid.js</span></div>
+      </div>
+
+      <div class="content-area">
+        <div class="content-wrapper">
+
+          <div class="card">
+            <div class="card-header">
+              <div><span class="card-title">Orders Overview</span><div class="card-subtitle">20 orders with search, sort & pagination</div></div>
+              <div>
+                <input type="text" id="gridSearchInput" placeholder="Search orders..." style="padding:0.5rem 0.75rem;border:1px solid var(--border-color);border-radius:6px;font-size:0.813rem;background:var(--bg-body);color:var(--text-primary);outline:none;width:220px">
+              </div>
+            </div>
+            <div class="card-body">
+              <div id="gridjsTable"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="footer">
+        <span>&copy; 2026 PanelPro. All rights reserved.</span>
+        <span style="display:flex;gap:1rem"><a href="#" style="color:inherit;text-decoration:none">Privacy</a><a href="#" style="color:inherit;text-decoration:none">Terms</a><a href="#" style="color:inherit;text-decoration:none">Support</a></span>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="searchModal">
+    <div class="modal-content" style="max-width:600px">
+      <div class="modal-header"><span class="modal-title">Search</span><button class="modal-close" data-modal-close>&times;</button></div>
+      <div class="modal-body">
+        <div class="form-group" style="margin-bottom:1rem"><div style="position:relative"><i class="fas fa-search" style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--color-text-tertiary)"></i><input type="text" class="form-input" placeholder="Search pages, products, orders…" style="padding-left:2.5rem" autofocus></div></div>
+        <div style="font-size:0.75rem;color:var(--color-text-tertiary);font-weight:600;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.75rem">Quick Links</div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem"><a href="#" style="padding:0.375rem 0.75rem;border-radius:var(--border-radius-md);background:var(--color-bg-tertiary);font-size:0.813rem;color:var(--color-text-secondary);text-decoration:none"><i class="fas fa-file-invoice" style="margin-right:6px"></i>Invoices</a><a href="#" style="padding:0.375rem 0.75rem;border-radius:var(--border-radius-md);background:var(--color-bg-tertiary);font-size:0.813rem;color:var(--color-text-secondary);text-decoration:none"><i class="fas fa-users" style="margin-right:6px"></i>Customers</a><a href="#" style="padding:0.375rem 0.75rem;border-radius:var(--border-radius-md);background:var(--color-bg-tertiary);font-size:0.813rem;color:var(--color-text-secondary);text-decoration:none"><i class="fas fa-chart-bar" style="margin-right:6px"></i>Reports</a><a href="#" style="padding:0.375rem 0.75rem;border-radius:var(--border-radius-md);background:var(--color-bg-tertiary);font-size:0.813rem;color:var(--color-text-secondary);text-decoration:none"><i class="fas fa-cog" style="margin-right:6px"></i>Settings</a></div>
+      </div>
+    </div>
+  </div>
+
+  <button id="scroll-top" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></button>
+
+  <style>
+    .gridjs-wrapper { border-radius:var(--radius-xs) !important; border:1px solid var(--border-color) !important; overflow:hidden; }
+    .gridjs-table { width:100% !important; }
+    .gridjs-th { background:var(--bg-body) !important; color:var(--text-secondary) !important; border-bottom:2px solid var(--border-color) !important; padding:0.75rem 1rem !important; font-size:0.688rem !important; font-weight:600 !important; text-transform:uppercase !important; letter-spacing:0.05em !important; }
+    .gridjs-td { padding:0.75rem 1rem !important; border-bottom:1px solid var(--border-color) !important; color:var(--text-primary) !important; font-size:0.813rem !important; }
+    .gridjs-tr:hover .gridjs-td { background:rgba(99,102,241,0.02) !important; }
+    .gridjs-footer { background:var(--bg-card) !important; border-top:1px solid var(--border-color) !important; padding:0.75rem 1rem !important; }
+    .gridjs-pagination .gridjs-pages button { border:1px solid var(--border-color) !important; color:var(--text-secondary) !important; background:var(--bg-card) !important; padding:0.375rem 0.75rem !important; margin:0 0.125rem !important; border-radius:6px !important; font-size:0.813rem !important; }
+    .gridjs-pagination .gridjs-pages button:hover { background:var(--bg-body) !important; color:var(--primary) !important; }
+    .gridjs-pagination .gridjs-pages button.gridjs-currentPage { background:var(--primary) !important; color:#fff !important; border-color:var(--primary) !important; }
+    .gridjs-pagination .gridjs-pages button:disabled { opacity:0.4 !important; cursor:default !important; }
+    .gridjs-pagination .gridjs-summary { color:var(--text-secondary) !important; font-size:0.813rem !important; }
+    .gridjs-search { display:none !important; }
+    .gridjs-input { background:var(--bg-body) !important; border:1px solid var(--border-color) !important; color:var(--text-primary) !important; border-radius:6px !important; padding:0.5rem 0.75rem !important; font-size:0.813rem !important; }
+    .gridjs-input:focus { border-color:var(--primary) !important; outline:none !important; }
+    .dark .gridjs-wrapper { border-color:#334155 !important; }
+    .dark .gridjs-th { background:#1e293b !important; border-color:#334155 !important; }
+    .dark .gridjs-td { border-color:#334155 !important; }
+    .dark .gridjs-footer { border-color:#334155 !important; }
+    .dark .gridjs-pagination .gridjs-pages button { border-color:#334155 !important; color:#94a3b8 !important; background:#1e293b !important; }
+    .status-badge { display:inline-flex; align-items:center; padding:0.25rem 0.625rem; border-radius:10px; font-size:0.688rem; font-weight:600; }
+    .status-delivered { background:rgba(34,197,94,0.1); color:#16a34a; }
+    .status-processing { background:rgba(99,102,241,0.1); color:#6366f1; }
+    .status-shipped { background:rgba(59,130,246,0.1); color:#2563eb; }
+    .status-pending { background:rgba(245,158,11,0.1); color:#d97706; }
+    .status-cancelled { background:rgba(239,68,68,0.1); color:#dc2626; }
+    .amount-cell { font-weight:600; color:var(--text-primary); }
+  </style>
+
+  <script src="https://cdn.jsdelivr.net/npm/gridjs@6.0.6/dist/gridjs.umd.js"></script>
+  <script>
+    $(function() {
+      var isDark = $('html').hasClass('dark');
+
+      var orderData = [
+        ["#ORD-24001", "Emily Johnson", "MacBook Pro 14\"", "$2,499.00", "Delivered", "Jun 28, 2026"],
+        ["#ORD-24002", "Michael Torres", "Sony WH-1000XM6", "$349.99", "Processing", "Jun 28, 2026"],
+        ["#ORD-24003", "Sofia Lee", "Ergonomic Keyboard", "$189.50", "Delivered", "Jun 27, 2026"],
+        ["#ORD-24004", "James Wilson", "4K Monitor 27\"", "$799.00", "Cancelled", "Jun 27, 2026"],
+        ["#ORD-24005", "Olivia Martinez", "USB-C Hub Pro", "$79.99", "Pending", "Jun 26, 2026"],
+        ["#ORD-24006", "Daniel Kim", "Galaxy Watch 7", "$449.00", "Delivered", "Jun 26, 2026"],
+        ["#ORD-24007", "Ava Thompson", "Bluetooth Speaker", "$129.95", "Shipped", "Jun 25, 2026"],
+        ["#ORD-24008", "William Brown", "Webcam HD 4K", "$199.00", "Delivered", "Jun 25, 2026"],
+        ["#ORD-24009", "Ethan Davis", "Mechanical Keyboard", "$159.99", "Processing", "Jun 24, 2026"],
+        ["#ORD-24010", "Mia Garcia", "Laptop Stand", "$49.99", "Delivered", "Jun 24, 2026"],
+        ["#ORD-24011", "Alexander Clark", "Monitor Arm", "$89.00", "Shipped", "Jun 23, 2026"],
+        ["#ORD-24012", "Charlotte Hall", "Desk Lamp", "$39.95", "Delivered", "Jun 23, 2026"],
+        ["#ORD-24013", "Benjamin Allen", "iPad Air 2024", "$749.00", "Processing", "Jun 22, 2026"],
+        ["#ORD-24014", "Amelia Wright", "AirPods Pro 2", "$249.00", "Delivered", "Jun 22, 2026"],
+        ["#ORD-24015", "Lucas King", "External SSD 2TB", "$179.99", "Pending", "Jun 21, 2026"],
+        ["#ORD-24016", "Harper Scott", "Graphics Tablet", "$299.00", "Delivered", "Jun 21, 2026"],
+        ["#ORD-24017", "Henry Green", "Gaming Mouse", "$79.99", "Shipped", "Jun 20, 2026"],
+        ["#ORD-24018", "Evelyn Baker", "USB Microphone", "$129.00", "Delivered", "Jun 20, 2026"],
+        ["#ORD-24019", "Jack Adams", "Portable Charger", "$59.99", "Processing", "Jun 19, 2026"],
+        ["#ORD-24020", "Lily Nelson", "VR Headset", "$499.00", "Delivered", "Jun 19, 2026"]
+      ];
+
+      var grid = new gridjs.Grid({
+        columns: [
+          { name: 'Order ID', width: '120px', sort: true },
+          { name: 'Customer', sort: true },
+          { name: 'Product', sort: true },
+          {
+            name: 'Amount',
+            sort: true,
+            formatter: function(cell) { return gridjs.html('<span class="amount-cell">' + cell + '</span>'); }
+          },
+          {
+            name: 'Status',
+            sort: true,
+            formatter: function(cell) {
+              var cls = 'status-badge status-' + cell.toLowerCase();
+              return gridjs.html('<span class="' + cls + '">' + cell + '</span>');
+            }
+          },
+          { name: 'Date', sort: true }
+        ],
+        data: orderData,
+        pagination: { limit: 10, summary: true },
+        search: true,
+        sort: true,
+        className: {
+          table: 'gridjs-table',
+          th: 'gridjs-th',
+          td: 'gridjs-td',
+          tr: 'gridjs-tr',
+          footer: 'gridjs-footer'
+        },
+        style: {
+          table: { 'font-size': '13px' }
+        }
+      }).render(document.getElementById('gridjsTable'));
+
+      // Custom search
+      $('#gridSearchInput').on('input', function() {
+        grid.search($(this).val());
+      });
+
+      // Theme toggle refresh
+      $(document).on('click', '.dark-mode-toggle', function() {
+        setTimeout(function() {
+          grid.updateConfig({}).forceRender();
+        }, 150);
+      });
+    });
+  </script>
+
+</body>
+</html>

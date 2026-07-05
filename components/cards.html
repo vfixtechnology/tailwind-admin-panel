@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cards — PanelPro</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/app.js"></script>
+
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+  <style>
+    .pricing-card { text-align:center;padding:32px 24px; }
+    .pricing-card .price { font-size:48px;font-weight:800;line-height:1;color:var(--text-primary); }
+    .pricing-card .price sup { font-size:20px;font-weight:600;top:-0.5em; }
+    .pricing-card .price sub { font-size:14px;color:var(--text-muted);bottom:0; }
+    .pricing-features { list-style:none;padding:0;margin:0 0 24px;text-align:left; }
+    .pricing-features li { padding:10px 0;border-bottom:1px solid var(--border-color);font-size:14px;color:var(--text-secondary);display:flex;align-items:center;gap:10px; }
+    .pricing-features li:last-child { border-bottom:none; }
+    .pricing-features li i { width:18px;text-align:center; }
+  </style>
+</head>
+<body>
+
+  <div id="loading-overlay"><div class="loader"></div></div>
+
+  <div class="layout">
+            <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo"><i class="fas fa-chart-pie"></i></div>
+        <span class="brand-text">PanelPro</span>
+      </div>
+
+      <div class="sidebar-search">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" id="sidebarSearch" placeholder="Search menu…" autocomplete="off">
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-label">Main</div>
+        <a class="nav-item has-sub" href="#">
+  <span class="nav-icon"><i class="fas fa-th-large"></i></span>
+  <span class="nav-text">Dashboard</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../index.html"><span class="nav-text">Dashboard V1</span></a>
+  <a class="nav-item" href="../dashboard-2.html"><span class="nav-text">Dashboard V2</span></a>
+  <a class="nav-item" href="../dashboard-3.html"><span class="nav-text">Dashboard V3</span></a>
+</div>
+
+
+        <div class="nav-label">Apps</div>
+        <a class="nav-item" href="../calendar/calendar.html">
+  <span class="nav-icon"><i class="fas fa-calendar-alt"></i></span>
+  <span class="nav-text">Calendar</span>
+</a>
+
+        <a class="nav-item" href="../email/inbox.html">
+  <span class="nav-icon"><i class="fas fa-inbox"></i></span>
+  <span class="nav-text">Inbox</span>
+  <span class="nav-badge">12</span>
+</a>
+
+        <a class="nav-item" href="../chat/chat.html">
+  <span class="nav-icon"><i class="fas fa-comments"></i></span>
+  <span class="nav-text">Chat</span>
+</a>
+
+        <a class="nav-item" href="../kanban/kanban.html">
+  <span class="nav-icon"><i class="fas fa-columns"></i></span>
+  <span class="nav-text">Kanban</span>
+</a>
+
+        <a class="nav-item" href="../tasks/tasks.html">
+  <span class="nav-icon"><i class="fas fa-tasks"></i></span>
+  <span class="nav-text">Tasks</span>
+</a>
+
+        <a class="nav-item" href="../notes/notes.html">
+  <span class="nav-icon"><i class="fas fa-sticky-note"></i></span>
+  <span class="nav-text">Notes</span>
+</a>
+
+        <a class="nav-item" href="../file-manager/file-manager.html">
+  <span class="nav-icon"><i class="fas fa-folder"></i></span>
+  <span class="nav-text">File Manager</span>
+</a>
+
+
+        <div class="nav-label">Management</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-users"></i></span>
+  <span class="nav-text">Users</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../users/list.html"><span class="nav-text">User List</span></a>
+  <a class="nav-item" href="../users/detail.html"><span class="nav-text">User Detail</span></a>
+  <a class="nav-item" href="../users/create.html"><span class="nav-text">Create User</span></a>
+  <a class="nav-item" href="../users/edit.html"><span class="nav-text">Edit User</span></a>
+  <a class="nav-item" href="../users/roles.html"><span class="nav-text">Roles</span></a>
+  <a class="nav-item" href="../users/permissions.html"><span class="nav-text">Permissions</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-box"></i></span>
+  <span class="nav-text">Products</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../products/list.html"><span class="nav-text">Product List</span></a>
+  <a class="nav-item" href="../products/detail.html"><span class="nav-text">Product Detail</span></a>
+  <a class="nav-item" href="../products/create.html"><span class="nav-text">Create Product</span></a>
+  <a class="nav-item" href="../products/edit.html"><span class="nav-text">Edit Product</span></a>
+  <a class="nav-item" href="../products/categories.html"><span class="nav-text">Categories</span></a>
+  <a class="nav-item" href="../products/brands.html"><span class="nav-text">Brands</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-shopping-cart"></i></span>
+  <span class="nav-text">Orders</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../orders/orders.html"><span class="nav-text">Orders List</span></a>
+  <a class="nav-item" href="../orders/detail.html"><span class="nav-text">Order Detail</span></a>
+  <a class="nav-item" href="../orders/invoice.html"><span class="nav-text">Invoice</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-address-book"></i></span>
+  <span class="nav-text">Customers</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../customers/list.html"><span class="nav-text">Customer List</span></a>
+  <a class="nav-item" href="../customers/detail.html"><span class="nav-text">Customer Detail</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-newspaper"></i></span>
+  <span class="nav-text">Posts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../posts/posts.html"><span class="nav-text">All Posts</span></a>
+  <a class="nav-item" href="../posts/create.html"><span class="nav-text">Create Post</span></a>
+  <a class="nav-item" href="../posts/edit.html"><span class="nav-text">Edit Post</span></a>
+  <a class="nav-item" href="../posts/detail.html"><span class="nav-text">Post Detail</span></a>
+  <a class="nav-item" href="../posts/categories.html"><span class="nav-text">Categories</span></a>
+  <a class="nav-item" href="../posts/tags.html"><span class="nav-text">Tags</span></a>
+</div>
+
+
+        <div class="nav-label">Profile</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-id-card"></i></span>
+  <span class="nav-text">Profile</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../profile/profile.html"><span class="nav-text">Profile</span></a>
+  <a class="nav-item" href="../profile/edit.html"><span class="nav-text">Edit Profile</span></a>
+  <a class="nav-item" href="../profile/security.html"><span class="nav-text">Security</span></a>
+  <a class="nav-item" href="../profile/privacy.html"><span class="nav-text">Privacy</span></a>
+  <a class="nav-item" href="../profile/notifications.html"><span class="nav-text">Notifications</span></a>
+  <a class="nav-item" href="../profile/sessions.html"><span class="nav-text">Sessions</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-cog"></i></span>
+  <span class="nav-text">Settings</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../settings/settings.html"><span class="nav-text">General</span></a>
+  <a class="nav-item" href="../settings/api-tokens.html"><span class="nav-text">API Tokens</span></a>
+  <a class="nav-item" href="../settings/two-factor.html"><span class="nav-text">Two Factor</span></a>
+</div>
+
+
+        <div class="nav-label">UI Kit</div>
+        <a class="nav-item has-sub active" href="../#">
+  <span class="nav-icon"><i class="fas fa-puzzle-piece"></i></span>
+  <span class="nav-text">Components</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav open">
+  <a class="nav-item" href="../components/buttons.html"><span class="nav-text">Buttons</span></a>
+  <a class="nav-item active" href="../components/cards.html"><span class="nav-text">Cards</span></a>
+  <a class="nav-item" href="../components/alerts.html"><span class="nav-text">Alerts</span></a>
+  <a class="nav-item" href="../components/modals.html"><span class="nav-text">Modals</span></a>
+  <a class="nav-item" href="../components/tabs.html"><span class="nav-text">Tabs</span></a>
+  <a class="nav-item" href="../components/timeline.html"><span class="nav-text">Timeline</span></a>
+  <a class="nav-item" href="../components/pagination.html"><span class="nav-text">Pagination</span></a>
+  <a class="nav-item" href="../components/skeletons.html"><span class="nav-text">Skeletons</span></a>
+  <a class="nav-item" href="../components/empty-states.html"><span class="nav-text">Empty States</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-wpforms"></i></span>
+  <span class="nav-text">Forms</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../forms/basic.html"><span class="nav-text">Basic</span></a>
+  <a class="nav-item" href="../forms/validation.html"><span class="nav-text">Validation</span></a>
+  <a class="nav-item" href="../forms/wizard.html"><span class="nav-text">Wizard</span></a>
+  <a class="nav-item" href="../forms/editors.html"><span class="nav-text">Editors</span></a>
+  <a class="nav-item" href="../forms/upload.html"><span class="nav-text">Upload</span></a>
+  <a class="nav-item" href="../forms/pickers.html"><span class="nav-text">Pickers</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-table"></i></span>
+  <span class="nav-text">Tables</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../tables/basic.html"><span class="nav-text">Basic</span></a>
+  <a class="nav-item" href="../tables/datatables.html"><span class="nav-text">DataTables</span></a>
+  <a class="nav-item" href="../tables/gridjs.html"><span class="nav-text">Grid.js</span></a>
+  <a class="nav-item" href="../tables/tabulator.html"><span class="nav-text">Tabulator</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-chart-pie"></i></span>
+  <span class="nav-text">Charts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../charts/apexcharts.html"><span class="nav-text">ApexCharts</span></a>
+  <a class="nav-item" href="../charts/chartjs.html"><span class="nav-text">Chart.js</span></a>
+  <a class="nav-item" href="../charts/echarts.html"><span class="nav-text">ECharts</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-window-maximize"></i></span>
+  <span class="nav-text">Layouts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../layouts/horizontal.html"><span class="nav-text">Horizontal</span></a>
+  <a class="nav-item" href="../layouts/mini-sidebar.html"><span class="nav-text">Mini Sidebar</span></a>
+  <a class="nav-item" href="../layouts/boxed.html"><span class="nav-text">Boxed</span></a>
+  <a class="nav-item" href="../layouts/rtl.html"><span class="nav-text">RTL</span></a>
+</div>
+
+
+        <div class="nav-label">System</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-lock"></i></span>
+  <span class="nav-text">Auth</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../auth/login.html"><span class="nav-text">Login</span></a>
+  <a class="nav-item" href="../auth/register.html"><span class="nav-text">Register</span></a>
+  <a class="nav-item" href="../auth/forgot-password.html"><span class="nav-text">Forgot Password</span></a>
+  <a class="nav-item" href="../auth/reset-password.html"><span class="nav-text">Reset Password</span></a>
+  <a class="nav-item" href="../auth/two-factor.html"><span class="nav-text">Two Factor</span></a>
+  <a class="nav-item" href="../auth/lock-screen.html"><span class="nav-text">Lock Screen</span></a>
+  <a class="nav-item" href="../auth/otp-verification.html"><span class="nav-text">OTP Verify</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-exclamation-triangle"></i></span>
+  <span class="nav-text">Errors</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../errors/401.html"><span class="nav-text">401</span></a>
+  <a class="nav-item" href="../errors/403.html"><span class="nav-text">403</span></a>
+  <a class="nav-item" href="../errors/404.html"><span class="nav-text">404</span></a>
+  <a class="nav-item" href="../errors/500.html"><span class="nav-text">500</span></a>
+  <a class="nav-item" href="../errors/503.html"><span class="nav-text">503</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-ellipsis-h"></i></span>
+  <span class="nav-text">Extras</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../extras/pricing.html"><span class="nav-text">Pricing</span></a>
+  <a class="nav-item" href="../extras/faq.html"><span class="nav-text">FAQ</span></a>
+  <a class="nav-item" href="../extras/help-center.html"><span class="nav-text">Help Center</span></a>
+  <a class="nav-item" href="../extras/coming-soon.html"><span class="nav-text">Coming Soon</span></a>
+  <a class="nav-item" href="../extras/maintenance.html"><span class="nav-text">Maintenance</span></a>
+</div>
+
+      </nav>
+    </aside>
+
+    <div class="main-content">
+      <header class="navbar">
+        <button class="sidebar-toggle" aria-label="Toggle sidebar"><i class="fas fa-bars"></i></button>
+        <div class="search-box"><i class="fas fa-search"></i><input type="text" placeholder="Search..."></div>
+        <div class="nav-actions">
+          <button class="dark-mode-toggle" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+          <button aria-label="Fullscreen" onclick="document.documentElement.requestFullscreen?.()"><i class="fas fa-expand"></i></button>
+          <div class="dropdown">
+            <button class="dropdown-btn" aria-label="Notifications"><i class="fas fa-bell"></i><span class="notification-dot"></span></button>
+            <div class="dropdown-menu" style="width:300px;right:0">
+              <a href="#"><i class="fas fa-shopping-cart"></i> New order placed</a>
+              <a href="#"><i class="fas fa-user-plus"></i> New user registered</a>
+              <a href="#"><i class="fas fa-exclamation-triangle"></i> Low stock warning</a>
+              <div class="divider"></div>
+              <a href="#" style="justify-content:center;color:var(--primary)">View all</a>
+            </div>
+          </div>
+          <div class="dropdown">
+            <button class="user-dropdown-btn dropdown-btn"><img src="https://ui-avatars.com/api/?name=Alex+Durant&background=6366f1&color=fff" alt="User"><span class="user-name">Alex</span></button>
+            <div class="dropdown-menu">
+              <a href="#"><i class="fas fa-user"></i> Profile</a>
+              <a href="#"><i class="fas fa-cog"></i> Settings</a>
+              <div class="divider"></div>
+              <a href="#"><i class="fas fa-sign-out-alt"></i> Sign Out</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="breadcrumb">
+        <a href="../index.html">Home</a> / <a href="#">Components</a> / <span>Cards</span>
+      </div>
+
+      <div class="page-content">
+        <div style="margin-bottom:24px">
+          <h1 class="section-title">Cards</h1>
+          <p class="section-desc">Card variations for every use case</p>
+        </div>
+
+        <!-- Basic & Header/Footer -->
+        <div class="grid-2" style="margin-bottom:24px">
+          <div class="card">
+            <div class="card-header"><h3>Card Header</h3><button class="btn btn-sm btn-primary">Action</button></div>
+            <div class="card-body"><p style="color:var(--text-secondary);font-size:14px;line-height:1.6">This is a basic card with a header, body, and footer. Cards are the foundation of the UI and can be composed in many ways.</p></div>
+            <div style="padding:16px 24px;border-top:1px solid var(--border-color);font-size:13px;color:var(--text-muted)">Card Footer — Updated 2 min ago</div>
+          </div>
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600&h=300&fit=crop" alt="Image" style="width:100%;height:180px;object-fit:cover">
+            <div class="card-body"><h3 style="font-size:18px;font-weight:700;margin-bottom:8px">Card with Image</h3><p style="color:var(--text-secondary);font-size:14px;line-height:1.6">An image on the top of the card draws immediate attention.</p></div>
+          </div>
+        </div>
+
+        <!-- Horizontal Card -->
+        <div class="card" style="display:flex;margin-bottom:24px">
+          <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=300&h=300&fit=crop" alt="Image" style="width:200px;min-height:200px;object-fit:cover;flex-shrink:0">
+          <div style="padding:24px;flex:1"><h3 style="font-size:18px;font-weight:700;margin-bottom:8px">Horizontal Card</h3><p style="color:var(--text-secondary);font-size:14px;line-height:1.6;margin-bottom:12px">Image on the left makes this card suitable for blog posts, news items, and product listings.</p><button class="btn btn-sm btn-primary">Read More</button></div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:24px">
+          <div class="stat-card" style="text-align:left;display:flex;align-items:center;gap:16px;padding:20px"><div style="width:52px;height:52px;border-radius:12px;background:var(--color-primary-light, rgba(99,102,241,0.1));color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0"><i class="fas fa-chart-line"></i></div><div><div class="stat-value" style="font-size:24px">$84,254</div><div class="stat-label">Revenue</div></div></div>
+          <div class="stat-card" style="text-align:left;display:flex;align-items:center;gap:16px;padding:20px"><div style="width:52px;height:52px;border-radius:12px;background:rgba(34,197,94,0.1);color:#22c55e;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0"><i class="fas fa-shopping-cart"></i></div><div><div class="stat-value" style="font-size:24px">1,842</div><div class="stat-label">Orders</div></div></div>
+          <div class="stat-card" style="text-align:left;display:flex;align-items:center;gap:16px;padding:20px"><div style="width:52px;height:52px;border-radius:12px;background:rgba(59,130,246,0.1);color:#3b82f6;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0"><i class="fas fa-users"></i></div><div><div class="stat-value" style="font-size:24px">4,621</div><div class="stat-label">Customers</div></div></div>
+          <div class="stat-card" style="text-align:left;display:flex;align-items:center;gap:16px;padding:20px"><div style="width:52px;height:52px;border-radius:12px;background:rgba(245,158,11,0.1);color:#f59e0b;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0"><i class="fas fa-box"></i></div><div><div class="stat-value" style="font-size:24px">892</div><div class="stat-label">Products</div></div></div>
+          <div class="stat-card" style="text-align:left;display:flex;align-items:center;gap:16px;padding:20px"><div style="width:52px;height:52px;border-radius:12px;background:rgba(239,68,68,0.1);color:#ef4444;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0"><i class="fas fa-percent"></i></div><div><div class="stat-value" style="font-size:24px">3.24%</div><div class="stat-label">Conversion</div></div></div>
+          <div class="stat-card" style="text-align:left;display:flex;align-items:center;gap:16px;padding:20px"><div style="width:52px;height:52px;border-radius:12px;background:rgba(99,102,241,0.1);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0"><i class="fas fa-eye"></i></div><div><div class="stat-value" style="font-size:24px">2,847</div><div class="stat-label">Sessions</div></div></div>
+        </div>
+
+        <!-- Profile & Pricing -->
+        <div class="grid-2" style="margin-bottom:24px">
+          <div class="card" style="text-align:center;padding:32px 24px">
+            <img src="https://ui-avatars.com/api/?name=Alex+Durant&background=6366f1&color=fff&size=80" alt="Avatar" style="width:80px;height:80px;border-radius:50%;margin:0 auto 16px;display:block">
+            <h3 style="font-size:20px;font-weight:700">Alex Durant</h3>
+            <p style="color:var(--text-muted);font-size:13px;margin-bottom:16px">Administrator</p>
+            <p style="color:var(--text-secondary);font-size:14px;line-height:1.6;margin-bottom:20px">Full-stack developer with 8+ years of experience building modern web applications.</p>
+            <div style="display:flex;justify-content:center;gap:8px"><button class="btn btn-sm btn-primary">Follow</button><button class="btn btn-sm" style="background:transparent;color:var(--text-primary);border:1px solid var(--border-color)">Message</button></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+            <div class="card pricing-card"><h3 style="font-size:16px;font-weight:600;margin-bottom:16px;color:var(--text-secondary)">Starter</h3><div class="price"><sup>$</sup>29<sub>/mo</sub></div><ul class="pricing-features"><li><i class="fas fa-check" style="color:#22c55e"></i> 5 Projects</li><li><i class="fas fa-check" style="color:#22c55e"></i> 10GB Storage</li><li><i class="fas fa-check" style="color:#22c55e"></i> Basic Support</li></ul><button class="btn btn-primary" style="width:100%;justify-content:center">Get Started</button></div>
+            <div class="card pricing-card" style="border:2px solid var(--primary);position:relative"><span style="position:absolute;top:12px;right:12px;background:var(--primary);color:#fff;font-size:11px;font-weight:700;padding:2px 10px;border-radius:10px">Popular</span><h3 style="font-size:16px;font-weight:600;margin-bottom:16px;color:var(--text-secondary)">Pro</h3><div class="price"><sup>$</sup>79<sub>/mo</sub></div><ul class="pricing-features"><li><i class="fas fa-check" style="color:#22c55e"></i> Unlimited Projects</li><li><i class="fas fa-check" style="color:#22c55e"></i> 100GB Storage</li><li><i class="fas fa-check" style="color:#22c55e"></i> Priority Support</li><li><i class="fas fa-check" style="color:#22c55e"></i> Advanced Analytics</li></ul><button class="btn btn-primary" style="width:100%;justify-content:center">Get Started</button></div>
+            <div class="card pricing-card"><h3 style="font-size:16px;font-weight:600;margin-bottom:16px;color:var(--text-secondary)">Enterprise</h3><div class="price"><sup>$</sup>199<sub>/mo</sub></div><ul class="pricing-features"><li><i class="fas fa-check" style="color:#22c55e"></i> Everything in Pro</li><li><i class="fas fa-check" style="color:#22c55e"></i> 1TB Storage</li><li><i class="fas fa-check" style="color:#22c55e"></i> 24/7 Support</li><li><i class="fas fa-check" style="color:#22c55e"></i> Custom Integrations</li><li><i class="fas fa-check" style="color:#22c55e"></i> SLA Guarantee</li></ul><button class="btn btn-primary" style="width:100%;justify-content:center">Contact Sales</button></div>
+          </div>
+        </div>
+
+        <!-- Product & Team -->
+        <div class="grid-2" style="margin-bottom:24px">
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1546868871-af0de0ae72d8?w=600&h=400&fit=crop" alt="Product" style="width:100%;height:200px;object-fit:cover">
+            <div class="card-body"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="font-size:18px;font-weight:700">Wireless Headphones</h3><span style="font-size:20px;font-weight:800;color:var(--primary)">$349</span></div><p style="color:var(--text-secondary);font-size:13px;line-height:1.5;margin-bottom:12px">Premium noise-cancelling headphones with 30-hour battery life.</p><div style="display:flex;gap:8px"><button class="btn btn-sm btn-primary"><i class="fas fa-shopping-cart"></i> Add to Cart</button><button class="btn btn-sm" style="background:transparent;color:var(--text-primary);border:1px solid var(--border-color)"><i class="far fa-heart"></i></button></div></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div class="card" style="text-align:center;padding:24px 16px"><img src="https://ui-avatars.com/api/?name=Sarah+Chen&background=10b981&color=fff&size=64" style="width:64px;height:64px;border-radius:50%;margin:0 auto 12px;display:block"><h4 style="font-size:15px;font-weight:700;margin-bottom:4px">Sarah Chen</h4><p style="color:var(--text-muted);font-size:12px;margin-bottom:12px">Lead Designer</p><div style="display:flex;justify-content:center;gap:6px"><a href="#" style="color:var(--text-muted)"><i class="fab fa-twitter"></i></a><a href="#" style="color:var(--text-muted)"><i class="fab fa-linkedin"></i></a><a href="#" style="color:var(--text-muted)"><i class="fab fa-github"></i></a></div></div>
+            <div class="card" style="text-align:center;padding:24px 16px"><img src="https://ui-avatars.com/api/?name=Mike+R&background=f59e0b&color=fff&size=64" style="width:64px;height:64px;border-radius:50%;margin:0 auto 12px;display:block"><h4 style="font-size:15px;font-weight:700;margin-bottom:4px">Mike Rodriguez</h4><p style="color:var(--text-muted);font-size:12px;margin-bottom:12px">Backend Developer</p><div style="display:flex;justify-content:center;gap:6px"><a href="#" style="color:var(--text-muted)"><i class="fab fa-twitter"></i></a><a href="#" style="color:var(--text-muted)"><i class="fab fa-linkedin"></i></a><a href="#" style="color:var(--text-muted)"><i class="fab fa-github"></i></a></div></div>
+            <div class="card" style="text-align:center;padding:24px 16px"><img src="https://ui-avatars.com/api/?name=Alice+Liu&background=3b82f6&color=fff&size=64" style="width:64px;height:64px;border-radius:50%;margin:0 auto 12px;display:block"><h4 style="font-size:15px;font-weight:700;margin-bottom:4px">Alice Liu</h4><p style="color:var(--text-muted);font-size:12px;margin-bottom:12px">Frontend Developer</p><div style="display:flex;justify-content:center;gap:6px"><a href="#" style="color:var(--text-muted)"><i class="fab fa-twitter"></i></a><a href="#" style="color:var(--text-muted)"><i class="fab fa-linkedin"></i></a><a href="#" style="color:var(--text-muted)"><i class="fab fa-github"></i></a></div></div>
+            <div class="card" style="text-align:center;padding:24px 16px"><img src="https://ui-avatars.com/api/?name=James+W&background=ef4444&color=fff&size=64" style="width:64px;height:64px;border-radius:50%;margin:0 auto 12px;display:block"><h4 style="font-size:15px;font-weight:700;margin-bottom:4px">James Wilson</h4><p style="color:var(--text-muted);font-size:12px;margin-bottom:12px">DevOps Engineer</p><div style="display:flex;justify-content:center;gap:6px"><a href="#" style="color:var(--text-muted)"><i class="fab fa-twitter"></i></a><a href="#" style="color:var(--text-muted)"><i class="fab fa-linkedin"></i></a><a href="#" style="color:var(--text-muted)"><i class="fab fa-github"></i></a></div></div>
+          </div>
+        </div>
+
+        <!-- Testimonial, Tabs, Actions, Table, List -->
+        <div class="grid-2" style="margin-bottom:24px">
+          <div class="card" style="padding:32px 24px"><i class="fas fa-quote-left" style="font-size:32px;color:var(--primary);opacity:0.3;margin-bottom:16px"></i><p style="font-size:15px;line-height:1.7;color:var(--text-secondary);font-style:italic;margin-bottom:20px">"This dashboard has completely transformed how we monitor our business metrics. The design is sleek and the data visualization is top-notch."</p><div style="display:flex;align-items:center;gap:12px"><img src="https://ui-avatars.com/api/?name=Jane+Doe&background=6366f1&color=fff&size=48" style="width:48px;height:48px;border-radius:50%"><div><div style="font-weight:700;font-size:14px">Jane Doe</div><div style="font-size:12px;color:var(--text-muted)">CEO, TechCorp</div></div></div></div>
+          <div class="card"><div class="tabs"><button class="tab active" data-tab="tab1">Tab 1</button><button class="tab" data-tab="tab2">Tab 2</button><button class="tab" data-tab="tab3">Tab 3</button></div><div class="card-body"><div class="tab-content" data-tab="tab1"><p style="font-size:14px;color:var(--text-secondary);line-height:1.6">Content for the first tab panel. Tabs help organize content into manageable sections without overwhelming the user.</p></div><div class="tab-content hidden" data-tab="tab2"><p style="font-size:14px;color:var(--text-secondary);line-height:1.6">This is the second tab showing different content. Great for separating related but distinct information.</p></div><div class="tab-content hidden" data-tab="tab3"><p style="font-size:14px;color:var(--text-secondary);line-height:1.6">The third tab completes the set. Tabs are fully responsive on all devices.</p></div></div></div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:24px">
+          <div class="card"><div class="card-header"><h3>Card with Actions</h3><div style="display:flex;gap:4px"><button class="btn" style="width:32px;height:32px;padding:0;display:flex;align-items:center;justify-content:center;background:transparent;color:var(--text-muted);border:1px solid var(--border-color);border-radius:6px"><i class="fas fa-edit"></i></button><button class="btn" style="width:32px;height:32px;padding:0;display:flex;align-items:center;justify-content:center;background:transparent;color:var(--text-muted);border:1px solid var(--border-color);border-radius:6px"><i class="fas fa-trash"></i></button></div></div><div class="card-body"><p style="font-size:14px;color:var(--text-secondary);line-height:1.6">Cards can have action icons in the header for edit, delete, or custom actions.</p></div></div>
+          <div class="card"><div class="card-header"><h3>Card with Table</h3></div><div class="table-wrapper" style="padding:0"><table><thead><tr><th>Name</th><th>Role</th><th>Status</th></tr></thead><tbody><tr><td style="font-weight:600">Emily Johnson</td><td>Designer</td><td><span class="badge badge-success">Active</span></td></tr><tr><td style="font-weight:600">Michael Torres</td><td>Developer</td><td><span class="badge badge-success">Active</span></td></tr><tr><td style="font-weight:600">Sophia Lee</td><td>Manager</td><td><span class="badge badge-warning">Away</span></td></tr><tr><td style="font-weight:600">Daniel Kim</td><td>DevOps</td><td><span class="badge badge-danger">Offline</span></td></tr></tbody></table></div></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card"><div class="card-header"><h3>Card with List</h3></div><div class="card-body" style="padding:0"><ul style="list-style:none;padding:0;margin:0"><li style="padding:14px 24px;border-bottom:1px solid var(--border-color);display:flex;align-items:center;gap:12px;font-size:14px"><i class="fas fa-file-alt" style="color:var(--primary);width:20px"></i> Project Proposal</li><li style="padding:14px 24px;border-bottom:1px solid var(--border-color);display:flex;align-items:center;gap:12px;font-size:14px"><i class="fas fa-image" style="color:#22c55e;width:20px"></i> Design Assets</li><li style="padding:14px 24px;border-bottom:1px solid var(--border-color);display:flex;align-items:center;gap:12px;font-size:14px"><i class="fas fa-code" style="color:#3b82f6;width:20px"></i> Source Code</li><li style="padding:14px 24px;display:flex;align-items:center;gap:12px;font-size:14px"><i class="fas fa-chart-bar" style="color:#f59e0b;width:20px"></i> Analytics Report</li></ul></div></div>
+          <div class="card" style="position:relative;overflow:hidden"><div style="position:absolute;inset:0;background:linear-gradient(135deg,#6366f1,#a855f7,#ec4899);opacity:0.9"></div><div style="position:relative;z-index:1;padding:40px 32px;text-align:center;color:#fff"><i class="fas fa-gem" style="font-size:48px;margin-bottom:16px;opacity:0.8"></i><h3 style="font-size:22px;font-weight:700;margin-bottom:8px">Gradient Card</h3><p style="opacity:0.85;font-size:14px;line-height:1.6;margin-bottom:20px">Cards with gradient backgrounds create visual hierarchy and draw attention to important content.</p><button class="btn" style="background:rgba(255,255,255,0.2);color:#fff;border:1px solid rgba(255,255,255,0.3)">Learn More</button></div></div>
+        </div>
+
+      </div>
+
+      <footer class="footer">&copy; 2026 PanelPro. All rights reserved.</footer>
+    </div>
+  </div>
+
+  <button id="scroll-top"><i class="fas fa-arrow-up"></i></button>
+
+</body>
+</html>

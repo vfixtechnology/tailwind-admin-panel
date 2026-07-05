@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Basic Forms — PanelPro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/app.js"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+</head>
+<body>
+
+  <div id="loading-overlay" class="loading-overlay">
+    <div style="text-align:center">
+      <div class="loading-spinner"></div>
+      <div class="loading-text">Loading PanelPro…</div>
+    </div>
+  </div>
+
+  <div class="app-wrapper">
+
+    <!-- Sidebar -->
+            <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo"><i class="fas fa-chart-pie"></i></div>
+        <span class="brand-text">PanelPro</span>
+      </div>
+
+      <div class="sidebar-search">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" id="sidebarSearch" placeholder="Search menu…" autocomplete="off">
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-label">Main</div>
+        <a class="nav-item has-sub" href="#">
+  <span class="nav-icon"><i class="fas fa-th-large"></i></span>
+  <span class="nav-text">Dashboard</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../index.html"><span class="nav-text">Dashboard V1</span></a>
+  <a class="nav-item" href="../dashboard-2.html"><span class="nav-text">Dashboard V2</span></a>
+  <a class="nav-item" href="../dashboard-3.html"><span class="nav-text">Dashboard V3</span></a>
+</div>
+
+
+        <div class="nav-label">Apps</div>
+        <a class="nav-item" href="../calendar/calendar.html">
+  <span class="nav-icon"><i class="fas fa-calendar-alt"></i></span>
+  <span class="nav-text">Calendar</span>
+</a>
+
+        <a class="nav-item" href="../email/inbox.html">
+  <span class="nav-icon"><i class="fas fa-inbox"></i></span>
+  <span class="nav-text">Inbox</span>
+  <span class="nav-badge">12</span>
+</a>
+
+        <a class="nav-item" href="../chat/chat.html">
+  <span class="nav-icon"><i class="fas fa-comments"></i></span>
+  <span class="nav-text">Chat</span>
+</a>
+
+        <a class="nav-item" href="../kanban/kanban.html">
+  <span class="nav-icon"><i class="fas fa-columns"></i></span>
+  <span class="nav-text">Kanban</span>
+</a>
+
+        <a class="nav-item" href="../tasks/tasks.html">
+  <span class="nav-icon"><i class="fas fa-tasks"></i></span>
+  <span class="nav-text">Tasks</span>
+</a>
+
+        <a class="nav-item" href="../notes/notes.html">
+  <span class="nav-icon"><i class="fas fa-sticky-note"></i></span>
+  <span class="nav-text">Notes</span>
+</a>
+
+        <a class="nav-item" href="../file-manager/file-manager.html">
+  <span class="nav-icon"><i class="fas fa-folder"></i></span>
+  <span class="nav-text">File Manager</span>
+</a>
+
+
+        <div class="nav-label">Management</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-users"></i></span>
+  <span class="nav-text">Users</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../users/list.html"><span class="nav-text">User List</span></a>
+  <a class="nav-item" href="../users/detail.html"><span class="nav-text">User Detail</span></a>
+  <a class="nav-item" href="../users/create.html"><span class="nav-text">Create User</span></a>
+  <a class="nav-item" href="../users/edit.html"><span class="nav-text">Edit User</span></a>
+  <a class="nav-item" href="../users/roles.html"><span class="nav-text">Roles</span></a>
+  <a class="nav-item" href="../users/permissions.html"><span class="nav-text">Permissions</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-box"></i></span>
+  <span class="nav-text">Products</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../products/list.html"><span class="nav-text">Product List</span></a>
+  <a class="nav-item" href="../products/detail.html"><span class="nav-text">Product Detail</span></a>
+  <a class="nav-item" href="../products/create.html"><span class="nav-text">Create Product</span></a>
+  <a class="nav-item" href="../products/edit.html"><span class="nav-text">Edit Product</span></a>
+  <a class="nav-item" href="../products/categories.html"><span class="nav-text">Categories</span></a>
+  <a class="nav-item" href="../products/brands.html"><span class="nav-text">Brands</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-shopping-cart"></i></span>
+  <span class="nav-text">Orders</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../orders/orders.html"><span class="nav-text">Orders List</span></a>
+  <a class="nav-item" href="../orders/detail.html"><span class="nav-text">Order Detail</span></a>
+  <a class="nav-item" href="../orders/invoice.html"><span class="nav-text">Invoice</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-address-book"></i></span>
+  <span class="nav-text">Customers</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../customers/list.html"><span class="nav-text">Customer List</span></a>
+  <a class="nav-item" href="../customers/detail.html"><span class="nav-text">Customer Detail</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-newspaper"></i></span>
+  <span class="nav-text">Posts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../posts/posts.html"><span class="nav-text">All Posts</span></a>
+  <a class="nav-item" href="../posts/create.html"><span class="nav-text">Create Post</span></a>
+  <a class="nav-item" href="../posts/edit.html"><span class="nav-text">Edit Post</span></a>
+  <a class="nav-item" href="../posts/detail.html"><span class="nav-text">Post Detail</span></a>
+  <a class="nav-item" href="../posts/categories.html"><span class="nav-text">Categories</span></a>
+  <a class="nav-item" href="../posts/tags.html"><span class="nav-text">Tags</span></a>
+</div>
+
+
+        <div class="nav-label">Profile</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-id-card"></i></span>
+  <span class="nav-text">Profile</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../profile/profile.html"><span class="nav-text">Profile</span></a>
+  <a class="nav-item" href="../profile/edit.html"><span class="nav-text">Edit Profile</span></a>
+  <a class="nav-item" href="../profile/security.html"><span class="nav-text">Security</span></a>
+  <a class="nav-item" href="../profile/privacy.html"><span class="nav-text">Privacy</span></a>
+  <a class="nav-item" href="../profile/notifications.html"><span class="nav-text">Notifications</span></a>
+  <a class="nav-item" href="../profile/sessions.html"><span class="nav-text">Sessions</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-cog"></i></span>
+  <span class="nav-text">Settings</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../settings/settings.html"><span class="nav-text">General</span></a>
+  <a class="nav-item" href="../settings/api-tokens.html"><span class="nav-text">API Tokens</span></a>
+  <a class="nav-item" href="../settings/two-factor.html"><span class="nav-text">Two Factor</span></a>
+</div>
+
+
+        <div class="nav-label">UI Kit</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-puzzle-piece"></i></span>
+  <span class="nav-text">Components</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../components/buttons.html"><span class="nav-text">Buttons</span></a>
+  <a class="nav-item" href="../components/cards.html"><span class="nav-text">Cards</span></a>
+  <a class="nav-item" href="../components/alerts.html"><span class="nav-text">Alerts</span></a>
+  <a class="nav-item" href="../components/modals.html"><span class="nav-text">Modals</span></a>
+  <a class="nav-item" href="../components/tabs.html"><span class="nav-text">Tabs</span></a>
+  <a class="nav-item" href="../components/timeline.html"><span class="nav-text">Timeline</span></a>
+  <a class="nav-item" href="../components/pagination.html"><span class="nav-text">Pagination</span></a>
+  <a class="nav-item" href="../components/skeletons.html"><span class="nav-text">Skeletons</span></a>
+  <a class="nav-item" href="../components/empty-states.html"><span class="nav-text">Empty States</span></a>
+</div>
+
+        <a class="nav-item has-sub active" href="../#">
+  <span class="nav-icon"><i class="fas fa-wpforms"></i></span>
+  <span class="nav-text">Forms</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav open">
+  <a class="nav-item active" href="../forms/basic.html"><span class="nav-text">Basic</span></a>
+  <a class="nav-item" href="../forms/validation.html"><span class="nav-text">Validation</span></a>
+  <a class="nav-item" href="../forms/wizard.html"><span class="nav-text">Wizard</span></a>
+  <a class="nav-item" href="../forms/editors.html"><span class="nav-text">Editors</span></a>
+  <a class="nav-item" href="../forms/upload.html"><span class="nav-text">Upload</span></a>
+  <a class="nav-item" href="../forms/pickers.html"><span class="nav-text">Pickers</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-table"></i></span>
+  <span class="nav-text">Tables</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../tables/basic.html"><span class="nav-text">Basic</span></a>
+  <a class="nav-item" href="../tables/datatables.html"><span class="nav-text">DataTables</span></a>
+  <a class="nav-item" href="../tables/gridjs.html"><span class="nav-text">Grid.js</span></a>
+  <a class="nav-item" href="../tables/tabulator.html"><span class="nav-text">Tabulator</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-chart-pie"></i></span>
+  <span class="nav-text">Charts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../charts/apexcharts.html"><span class="nav-text">ApexCharts</span></a>
+  <a class="nav-item" href="../charts/chartjs.html"><span class="nav-text">Chart.js</span></a>
+  <a class="nav-item" href="../charts/echarts.html"><span class="nav-text">ECharts</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-window-maximize"></i></span>
+  <span class="nav-text">Layouts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../layouts/horizontal.html"><span class="nav-text">Horizontal</span></a>
+  <a class="nav-item" href="../layouts/mini-sidebar.html"><span class="nav-text">Mini Sidebar</span></a>
+  <a class="nav-item" href="../layouts/boxed.html"><span class="nav-text">Boxed</span></a>
+  <a class="nav-item" href="../layouts/rtl.html"><span class="nav-text">RTL</span></a>
+</div>
+
+
+        <div class="nav-label">System</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-lock"></i></span>
+  <span class="nav-text">Auth</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../auth/login.html"><span class="nav-text">Login</span></a>
+  <a class="nav-item" href="../auth/register.html"><span class="nav-text">Register</span></a>
+  <a class="nav-item" href="../auth/forgot-password.html"><span class="nav-text">Forgot Password</span></a>
+  <a class="nav-item" href="../auth/reset-password.html"><span class="nav-text">Reset Password</span></a>
+  <a class="nav-item" href="../auth/two-factor.html"><span class="nav-text">Two Factor</span></a>
+  <a class="nav-item" href="../auth/lock-screen.html"><span class="nav-text">Lock Screen</span></a>
+  <a class="nav-item" href="../auth/otp-verification.html"><span class="nav-text">OTP Verify</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-exclamation-triangle"></i></span>
+  <span class="nav-text">Errors</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../errors/401.html"><span class="nav-text">401</span></a>
+  <a class="nav-item" href="../errors/403.html"><span class="nav-text">403</span></a>
+  <a class="nav-item" href="../errors/404.html"><span class="nav-text">404</span></a>
+  <a class="nav-item" href="../errors/500.html"><span class="nav-text">500</span></a>
+  <a class="nav-item" href="../errors/503.html"><span class="nav-text">503</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-ellipsis-h"></i></span>
+  <span class="nav-text">Extras</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../extras/pricing.html"><span class="nav-text">Pricing</span></a>
+  <a class="nav-item" href="../extras/faq.html"><span class="nav-text">FAQ</span></a>
+  <a class="nav-item" href="../extras/help-center.html"><span class="nav-text">Help Center</span></a>
+  <a class="nav-item" href="../extras/coming-soon.html"><span class="nav-text">Coming Soon</span></a>
+  <a class="nav-item" href="../extras/maintenance.html"><span class="nav-text">Maintenance</span></a>
+</div>
+
+      </nav>
+    </aside>
+
+    <div class="main-content">
+
+      <!-- Navbar -->
+      <header class="navbar">
+        <div class="navbar-left">
+          <button class="nav-btn d-lg-none sidebar-toggle" aria-label="Toggle sidebar">
+            <i class="fas fa-bars"></i>
+          </button>
+          <button class="nav-btn d-none d-lg-flex sidebar-toggle" aria-label="Collapse sidebar">
+            <i class="fas fa-arrow-left"></i>
+          </button>
+          <div class="d-none d-sm-block">
+            <div class="page-title" style="font-size:1rem;margin:0">Basic Forms</div>
+          </div>
+        </div>
+        <div class="navbar-right">
+          <button class="nav-btn" data-modal="#searchModal" aria-label="Search"><i class="fas fa-search"></i></button>
+          <button class="nav-btn dark-mode-toggle" aria-label="Toggle theme">
+            <i class="fas fa-moon show-dark"></i>
+            <i class="fas fa-sun show-light"></i>
+          </button>
+          <button class="nav-btn d-none d-sm-flex" data-fullscreen aria-label="Fullscreen"><i class="fas fa-expand"></i></button>
+          <div style="position:relative">
+            <button class="nav-btn" data-dropdown="#notifDropdown" aria-label="Notifications">
+              <i class="fas fa-bell"></i>
+              <span class="badge-count">5</span>
+            </button>
+            <div class="dropdown-menu notif-dropdown" id="notifDropdown">
+              <div class="dropdown-header">Notifications</div>
+              <div class="notif-list">
+                <a class="notif-item" href="#">
+                  <div class="notif-icon" style="background:var(--color-primary-light);color:var(--color-primary)"><i class="fas fa-shopping-cart"></i></div>
+                  <div class="notif-content">
+                    <div class="notif-title">New order placed</div>
+                    <div class="notif-desc">Order #ORD-2024-0042 has been placed.</div>
+                    <div class="notif-time">2 min ago</div>
+                  </div>
+                </a>
+                <a class="notif-item" href="#">
+                  <div class="notif-icon" style="background:var(--color-success-light);color:var(--color-success)"><i class="fas fa-user-plus"></i></div>
+                  <div class="notif-content">
+                    <div class="notif-title">New user registered</div>
+                    <div class="notif-desc">Sarah Chen created an account.</div>
+                    <div class="notif-time">15 min ago</div>
+                  </div>
+                </a>
+              </div>
+              <div style="padding:0.625rem;border-top:1px solid var(--color-border);text-align:center">
+                <a href="#" style="font-size:0.813rem;color:var(--color-primary);font-weight:600;text-decoration:none">View all</a>
+              </div>
+            </div>
+          </div>
+          <div style="position:relative">
+            <button class="user-dropdown" data-dropdown="#userDropdown">
+              <div class="user-avatar">AD</div>
+              <div class="user-info d-none d-md-block">
+                <div class="user-name">Alex Durant</div>
+                <div class="user-role">Administrator</div>
+              </div>
+              <i class="fas fa-chevron-down" style="font-size:0.625rem;color:var(--color-text-tertiary)"></i>
+            </button>
+            <div class="dropdown-menu" id="userDropdown">
+              <a class="dropdown-item" href="#"><span class="icon"><i class="fas fa-user"></i></span>My Profile</a>
+              <a class="dropdown-item" href="#"><span class="icon"><i class="fas fa-cog"></i></span>Account Settings</a>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item" onclick="showToast('Signed out successfully', 'info')">
+                <span class="icon"><i class="fas fa-sign-out-alt"></i></span>Sign Out
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Breadcrumb -->
+      <div class="breadcrumb-wrapper">
+        <div>
+          <h1 class="page-title">Basic Forms</h1>
+          <p class="page-subtitle">Input types, layouts, and form components</p>
+        </div>
+        <div class="breadcrumb">
+          <a href="../index.html">Home</a>
+          <span class="separator"><i class="fas fa-chevron-right"></i></span>
+          <a href="#">Forms</a>
+          <span class="separator"><i class="fas fa-chevron-right"></i></span>
+          <span class="current">Basic Forms</span>
+        </div>
+      </div>
+
+      <div class="content-area">
+        <div class="content-wrapper">
+
+          <!-- Section: Input Types -->
+          <div class="card" style="margin-bottom:1.5rem">
+            <div class="card-header">
+              <span class="card-title">Input Types</span>
+            </div>
+            <div class="card-body">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem">
+                <div class="form-group">
+                  <label>Text</label>
+                  <input type="text" class="form-input" placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                  <label>Email</label>
+                  <input type="email" class="form-input" placeholder="you@example.com">
+                </div>
+                <div class="form-group">
+                  <label>Password</label>
+                  <input type="password" class="form-input" placeholder="&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;">
+                </div>
+                <div class="form-group">
+                  <label>Number</label>
+                  <input type="number" class="form-input" placeholder="123" min="0" max="999">
+                </div>
+                <div class="form-group">
+                  <label>URL</label>
+                  <input type="url" class="form-input" placeholder="https://example.com">
+                </div>
+                <div class="form-group">
+                  <label>Telephone</label>
+                  <input type="tel" class="form-input" placeholder="+1 (555) 123-4567">
+                </div>
+                <div class="form-group">
+                  <label>Search</label>
+                  <div style="position:relative">
+                    <i class="fas fa-search" style="position:absolute;left:0.875rem;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:0.813rem"></i>
+                    <input type="search" class="form-input" placeholder="Search..." style="padding-left:2.5rem">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Date of Birth</label>
+                  <input type="date" class="form-input">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section: Textarea -->
+          <div class="card" style="margin-bottom:1.5rem">
+            <div class="card-header">
+              <span class="card-title">Textarea</span>
+            </div>
+            <div class="card-body">
+              <div class="form-group">
+                <label>Biography <span style="color:var(--text-muted);font-weight:400">(max 500 chars)</span></label>
+                <textarea class="form-input" id="charCountTextarea" rows="4" placeholder="Tell us about yourself..." maxlength="500"></textarea>
+                <div style="display:flex;justify-content:space-between;margin-top:0.375rem">
+                  <span class="form-help">Minimum 10 characters recommended</span>
+                  <span class="form-help" id="charCountDisplay"><span id="charCount">0</span>/500</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section: Select Dropdowns -->
+          <div class="card" style="margin-bottom:1.5rem">
+            <div class="card-header">
+              <span class="card-title">Select Dropdowns</span>
+            </div>
+            <div class="card-body">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem">
+                <div class="form-group">
+                  <label>Single Select</label>
+                  <select class="form-select">
+                    <option value="">Choose a country...</option>
+                    <option>United States</option>
+                    <option>Canada</option>
+                    <option>United Kingdom</option>
+                    <option>Germany</option>
+                    <option>France</option>
+                    <option>Australia</option>
+                    <option>Japan</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Multiple Select</label>
+                  <select class="form-select" multiple style="min-height:140px">
+                    <option>JavaScript</option>
+                    <option>Python</option>
+                    <option>TypeScript</option>
+                    <option>Go</option>
+                    <option>Rust</option>
+                    <option>Java</option>
+                    <option>C++</option>
+                    <option>Ruby</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section: Checkboxes -->
+          <div class="card" style="margin-bottom:1.5rem">
+            <div class="card-header">
+              <span class="card-title">Checkboxes</span>
+            </div>
+            <div class="card-body">
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem">
+                <div>
+                  <label style="font-size:0.813rem;font-weight:600;color:var(--text-secondary);margin-bottom:0.75rem;display:block">Stacked</label>
+                  <label class="checkbox-wrapper" style="margin-bottom:0.5rem">
+                    <input type="checkbox" checked>
+                    <span class="checkmark"></span>
+                    <span>HTML</span>
+                  </label>
+                  <label class="checkbox-wrapper" style="margin-bottom:0.5rem">
+                    <input type="checkbox" checked>
+                    <span class="checkmark"></span>
+                    <span>CSS</span>
+                  </label>
+                  <label class="checkbox-wrapper" style="margin-bottom:0.5rem">
+                    <input type="checkbox">
+                    <span class="checkmark"></span>
+                    <span>JavaScript</span>
+                  </label>
+                  <label class="checkbox-wrapper">
+                    <input type="checkbox">
+                    <span class="checkmark"></span>
+                    <span>TypeScript</span>
+                  </label>
+                </div>
+                <div>
+                  <label style="font-size:0.813rem;font-weight:600;color:var(--text-secondary);margin-bottom:0.75rem;display:block">Inline</label>
+                  <div style="display:flex;flex-wrap:wrap;gap:1rem">
+                    <label class="checkbox-wrapper">
+                      <input type="checkbox" checked>
+                      <span class="checkmark"></span>
+                      <span>Red</span>
+                    </label>
+                    <label class="checkbox-wrapper">
+                      <input type="checkbox">
+                      <span class="checkmark"></span>
+                      <span>Blue</span>
+                    </label>
+                    <label class="checkbox-wrapper">
+                      <input type="checkbox" checked>
+                      <span class="checkmark"></span>
+                      <span>Green</span>
+                    </label>
+                    <label class="checkbox-wrapper">
+                      <input type="checkbox">
+                      <span class="checkmark"></span>
+                      <span>Yellow</span>
+                    </label>
+                  </div>
+                </div>
+                <div>
+                  <label style="font-size:0.813rem;font-weight:600;color:var(--text-secondary);margin-bottom:0.75rem;display:block">Custom Styled</label>
+                  <div style="display:flex;flex-direction:column;gap:0.75rem">
+                    <label class="checkbox-card">
+                      <input type="checkbox">
+                      <span class="check-card">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>Mobile App</span>
+                      </span>
+                    </label>
+                    <label class="checkbox-card">
+                      <input type="checkbox" checked>
+                      <span class="check-card">
+                        <i class="fas fa-globe"></i>
+                        <span>Website</span>
+                      </span>
+                    </label>
+                    <label class="checkbox-card">
+                      <input type="checkbox">
+                      <span class="check-card">
+                        <i class="fas fa-server"></i>
+                        <span>Backend API</span>
+                      </span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section: Radio Buttons -->
+          <div class="card" style="margin-bottom:1.5rem">
+            <div class="card-header">
+              <span class="card-title">Radio Buttons</span>
+            </div>
+            <div class="card-body">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+                <div>
+                  <label style="font-size:0.813rem;font-weight:600;color:var(--text-secondary);margin-bottom:0.75rem;display:block">Stacked</label>
+                  <label class="radio-wrapper" style="margin-bottom:0.625rem">
+                    <input type="radio" name="stackedRadio" checked>
+                    <span class="radio-mark"></span>
+                    <span>Free: $0/month</span>
+                  </label>
+                  <label class="radio-wrapper" style="margin-bottom:0.625rem">
+                    <input type="radio" name="stackedRadio">
+                    <span class="radio-mark"></span>
+                    <span>Starter: $29/month</span>
+                  </label>
+                  <label class="radio-wrapper" style="margin-bottom:0.625rem">
+                    <input type="radio" name="stackedRadio">
+                    <span class="radio-mark"></span>
+                    <span>Pro: $99/month</span>
+                  </label>
+                  <label class="radio-wrapper">
+                    <input type="radio" name="stackedRadio">
+                    <span class="radio-mark"></span>
+                    <span>Enterprise: $299/month</span>
+                  </label>
+                </div>
+                <div>
+                  <label style="font-size:0.813rem;font-weight:600;color:var(--text-secondary);margin-bottom:0.75rem;display:block">Inline</label>
+                  <div style="display:flex;flex-wrap:wrap;gap:1rem">
+                    <label class="radio-wrapper">
+                      <input type="radio" name="inlineRadio" checked>
+                      <span class="radio-mark"></span>
+                      <span>Day</span>
+                    </label>
+                    <label class="radio-wrapper">
+                      <input type="radio" name="inlineRadio">
+                      <span class="radio-mark"></span>
+                      <span>Week</span>
+                    </label>
+                    <label class="radio-wrapper">
+                      <input type="radio" name="inlineRadio">
+                      <span class="radio-mark"></span>
+                      <span>Month</span>
+                    </label>
+                    <label class="radio-wrapper">
+                      <input type="radio" name="inlineRadio">
+                      <span class="radio-mark"></span>
+                      <span>Year</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section: Switch / Toggle -->
+          <div class="card" style="margin-bottom:1.5rem">
+            <div class="card-header">
+              <span class="card-title">Switch / Toggle Components</span>
+            </div>
+            <div class="card-body">
+              <div style="display:flex;flex-direction:column;gap:1rem;max-width:400px">
+                <div style="display:flex;align-items:center;justify-content:space-between">
+                  <div>
+                    <div style="font-size:0.875rem;font-weight:600;color:var(--text-primary)">Notifications</div>
+                    <div style="font-size:0.75rem;color:var(--text-muted)">Receive push notifications</div>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" checked>
+                    <span class="switch-slider"></span>
+                  </label>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between">
+                  <div>
+                    <div style="font-size:0.875rem;font-weight:600;color:var(--text-primary)">Dark Mode</div>
+                    <div style="font-size:0.75rem;color:var(--text-muted)">Use dark theme</div>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox">
+                    <span class="switch-slider"></span>
+                  </label>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between">
+                  <div>
+                    <div style="font-size:0.875rem;font-weight:600;color:var(--text-primary)">Two-Factor Auth</div>
+                    <div style="font-size:0.75rem;color:var(--text-muted)">Enhanced security</div>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" checked>
+                    <span class="switch-slider"></span>
+                  </label>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between">
+                  <div>
+                    <div style="font-size:0.875rem;font-weight:600;color:var(--text-primary)">Auto-Save</div>
+                    <div style="font-size:0.75rem;color:var(--text-muted)">Save changes automatically</div>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" checked>
+                    <span class="switch-slider"></span>
+                  </label>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between">
+                  <div>
+                    <div style="font-size:0.875rem;font-weight:600;color:var(--text-primary)">Email Updates</div>
+                    <div style="font-size:0.75rem;color:var(--text-muted)">Weekly newsletter</div>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox">
+                    <span class="switch-slider"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section: Range Slider & Color -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Range Slider</span>
+              </div>
+              <div class="card-body">
+                <div class="form-group">
+                  <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem">
+                    <label style="margin:0;font-size:0.813rem">Price Range</label>
+                    <span style="font-size:0.875rem;font-weight:700;color:var(--primary)" id="rangeValue">$50</span>
+                  </div>
+                  <input type="range" class="range-slider" id="priceRange" min="0" max="500" value="50" step="1">
+                  <div style="display:flex;justify-content:space-between;font-size:0.688rem;color:var(--text-muted);margin-top:0.25rem">
+                    <span>$0</span>
+                    <span>$500</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Color Picker</span>
+              </div>
+              <div class="card-body">
+                <div class="form-group">
+                  <label>Primary Color</label>
+                  <div style="display:flex;align-items:center;gap:0.75rem">
+                    <input type="color" class="color-picker" id="colorPicker" value="#6366f1">
+                    <span id="colorValue" style="font-size:0.875rem;font-weight:600;color:var(--text-primary)">#6366f1</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section: File Input -->
+          <div class="card" style="margin-bottom:1.5rem">
+            <div class="card-header">
+              <span class="card-title">File Input with Preview</span>
+            </div>
+            <div class="card-body">
+              <div class="form-group">
+                <label>Upload Avatar</label>
+                <div class="file-upload" id="fileUploadArea">
+                  <input type="file" id="fileInput" accept="image/*">
+                  <i class="fas fa-cloud-upload-alt" style="font-size:2.5rem;color:var(--primary);margin-bottom:0.5rem"></i>
+                  <div style="font-size:0.875rem;font-weight:600;color:var(--text-primary)">Drop file here or click to browse</div>
+                  <div style="font-size:0.75rem;color:var(--text-muted);margin-top:0.25rem">Supports JPG, PNG, GIF up to 5MB</div>
+                </div>
+              </div>
+              <div id="filePreview" style="display:none;margin-top:0.75rem">
+                <div style="display:flex;align-items:center;gap:0.75rem;padding:0.75rem;background:var(--bg-body);border-radius:var(--radius-xs)">
+                  <img id="previewImage" src="" alt="" style="width:48px;height:48px;border-radius:var(--radius-xs);object-fit:cover">
+                  <div style="flex:1">
+                    <div id="fileName" style="font-size:0.813rem;font-weight:600;color:var(--text-primary)"></div>
+                    <div id="fileSize" style="font-size:0.688rem;color:var(--text-muted)"></div>
+                  </div>
+                  <button class="btn btn-danger btn-sm" id="removeFile"><i class="fas fa-times"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section: Input Groups -->
+          <div class="card" style="margin-bottom:1.5rem">
+            <div class="card-header">
+              <span class="card-title">Input Groups</span>
+            </div>
+            <div class="card-body">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem">
+                <div class="form-group">
+                  <label>With Prefix Icon</label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                    <input type="email" class="form-input" placeholder="you@example.com">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>With Suffix Icon</label>
+                  <div class="input-group">
+                    <input type="text" class="form-input" placeholder="Search...">
+                    <span class="input-group-text"><i class="fas fa-search"></i></span>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Currency Prefix</label>
+                  <div class="input-group">
+                    <span class="input-group-text">$</span>
+                    <input type="number" class="form-input" placeholder="0.00" step="0.01">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Domain Suffix</label>
+                  <div class="input-group">
+                    <input type="text" class="form-input" placeholder="mycompany">
+                    <span class="input-group-text">.com</span>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Both Sides</label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-link"></i></span>
+                    <input type="url" class="form-input" placeholder="example.com">
+                    <span class="input-group-text"><i class="fas fa-external-link-alt"></i></span>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>With Button</label>
+                  <div class="input-group">
+                    <input type="text" class="form-input" placeholder="Enter coupon code">
+                    <button class="btn btn-primary" style="border-radius:0 6px 6px 0">Apply</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section: Form Layouts -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Horizontal Form</span>
+              </div>
+              <div class="card-body">
+                <div class="form-group" style="display:grid;grid-template-columns:120px 1fr;align-items:center;gap:0.75rem">
+                  <label style="margin:0;white-space:nowrap">Full Name</label>
+                  <input type="text" class="form-input" placeholder="John Doe">
+                </div>
+                <div class="form-group" style="display:grid;grid-template-columns:120px 1fr;align-items:center;gap:0.75rem">
+                  <label style="margin:0;white-space:nowrap">Email</label>
+                  <input type="email" class="form-input" placeholder="john@example.com">
+                </div>
+                <div class="form-group" style="display:grid;grid-template-columns:120px 1fr;align-items:center;gap:0.75rem">
+                  <label style="margin:0;white-space:nowrap">Role</label>
+                  <select class="form-select">
+                    <option>Admin</option>
+                    <option>Editor</option>
+                    <option>Viewer</option>
+                  </select>
+                </div>
+                <div style="padding-left:120px">
+                  <button class="btn btn-primary">Save Changes</button>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Inline Form</span>
+              </div>
+              <div class="card-body">
+                <div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:flex-end">
+                  <div class="form-group" style="flex:1;min-width:140px;margin:0">
+                    <label style="font-size:0.75rem">Search</label>
+                    <input type="text" class="form-input" placeholder="Search...">
+                  </div>
+                  <div class="form-group" style="flex:1;min-width:120px;margin:0">
+                    <label style="font-size:0.75rem">Category</label>
+                    <select class="form-select">
+                      <option>All</option>
+                      <option>Products</option>
+                      <option>Orders</option>
+                    </select>
+                  </div>
+                  <button class="btn btn-primary" style="margin-bottom:0"><i class="fas fa-search"></i> Search</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section: Validation States -->
+          <div class="card" style="margin-bottom:1.5rem">
+            <div class="card-header">
+              <span class="card-title">Validation States</span>
+            </div>
+            <div class="card-body">
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.25rem">
+                <div class="form-group has-success">
+                  <label>Success State</label>
+                  <input type="text" class="form-input" value="valid@example.com" style="border-color:#22c55e">
+                  <span class="form-help" style="color:#22c55e"><i class="fas fa-check-circle"></i> Looks good!</span>
+                </div>
+                <div class="form-group has-error">
+                  <label>Error State</label>
+                  <input type="text" class="form-input" value="invalid" style="border-color:#ef4444">
+                  <span class="form-help" style="color:#ef4444"><i class="fas fa-exclamation-circle"></i> Please enter a valid email</span>
+                </div>
+                <div class="form-group has-warning">
+                  <label>Warning State</label>
+                  <input type="text" class="form-input" value="weak" style="border-color:#f59e0b">
+                  <span class="form-help" style="color:#f59e0b"><i class="fas fa-exclamation-triangle"></i> Password strength is weak</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <span>&copy; 2026 PanelPro. All rights reserved.</span>
+        <span style="display:flex;gap:1rem">
+          <a href="#" style="color:inherit;text-decoration:none">Privacy</a>
+          <a href="#" style="color:inherit;text-decoration:none">Terms</a>
+          <a href="#" style="color:inherit;text-decoration:none">Support</a>
+        </span>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="modal-overlay" id="searchModal">
+    <div class="modal-content" style="max-width:600px;transform:translateY(0)">
+      <div class="modal-header">
+        <span class="modal-title">Search</span>
+        <button class="modal-close" data-modal-close>&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group" style="margin-bottom:1rem">
+          <div style="position:relative">
+            <i class="fas fa-search" style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--color-text-tertiary)"></i>
+            <input type="text" class="form-input" placeholder="Search pages, products, orders…" style="padding-left:2.5rem" autofocus>
+          </div>
+        </div>
+        <div style="font-size:0.75rem;color:var(--color-text-tertiary);font-weight:600;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.75rem">Quick Links</div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem">
+          <a href="#" style="padding:0.375rem 0.75rem;border-radius:var(--border-radius-md);background:var(--color-bg-tertiary);font-size:0.813rem;color:var(--color-text-secondary);text-decoration:none"><i class="fas fa-file-invoice" style="margin-right:6px"></i>Invoices</a>
+          <a href="#" style="padding:0.375rem 0.75rem;border-radius:var(--border-radius-md);background:var(--color-bg-tertiary);font-size:0.813rem;color:var(--color-text-secondary);text-decoration:none"><i class="fas fa-users" style="margin-right:6px"></i>Customers</a>
+          <a href="#" style="padding:0.375rem 0.75rem;border-radius:var(--border-radius-md);background:var(--color-bg-tertiary);font-size:0.813rem;color:var(--color-text-secondary);text-decoration:none"><i class="fas fa-chart-bar" style="margin-right:6px"></i>Reports</a>
+          <a href="#" style="padding:0.375rem 0.75rem;border-radius:var(--border-radius-md);background:var(--color-bg-tertiary);font-size:0.813rem;color:var(--color-text-secondary);text-decoration:none"><i class="fas fa-cog" style="margin-right:6px"></i>Settings</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll to Top -->
+  <button id="scroll-top" aria-label="Scroll to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <style>
+    .checkbox-wrapper, .radio-wrapper { display:inline-flex; align-items:center; gap:0.5rem; cursor:pointer; font-size:0.875rem; color:var(--text-primary); user-select:none; }
+    .checkbox-wrapper input, .radio-wrapper input { display:none; }
+    .checkmark { width:18px; height:18px; border:2px solid var(--border-color); border-radius:4px; display:flex; align-items:center; justify-content:center; transition:all 0.2s; flex-shrink:0; background:var(--bg-body); }
+    .checkbox-wrapper input:checked + .checkmark { background:var(--primary); border-color:var(--primary); }
+    .checkbox-wrapper input:checked + .checkmark::after { content:'\f00c'; font-family:'Font Awesome 6 Free'; font-weight:900; font-size:10px; color:#fff; }
+    .radio-mark { width:18px; height:18px; border:2px solid var(--border-color); border-radius:50%; display:flex; align-items:center; justify-content:center; transition:all 0.2s; flex-shrink:0; background:var(--bg-body); }
+    .radio-wrapper input:checked + .radio-mark { border-color:var(--primary); }
+    .radio-wrapper input:checked + .radio-mark::after { content:''; width:8px; height:8px; border-radius:50%; background:var(--primary); }
+    .checkbox-card input { display:none; }
+    .check-card { display:flex; align-items:center; gap:0.625rem; padding:0.75rem 1rem; border:2px solid var(--border-color); border-radius:var(--radius-xs); cursor:pointer; transition:all 0.2s; font-size:0.875rem; font-weight:500; color:var(--text-secondary); }
+    .checkbox-card input:checked + .check-card { border-color:var(--primary); background:rgba(99,102,241,0.05); color:var(--primary); }
+    .switch { position:relative; display:inline-block; width:44px; height:24px; flex-shrink:0; }
+    .switch input { opacity:0; width:0; height:0; }
+    .switch-slider { position:absolute; inset:0; background:var(--border-color); border-radius:24px; cursor:pointer; transition:all 0.3s; }
+    .switch-slider::before { content:''; position:absolute; left:3px; bottom:3px; width:18px; height:18px; background:#fff; border-radius:50%; transition:all 0.3s; box-shadow:0 1px 3px rgba(0,0,0,0.2); }
+    .switch input:checked + .switch-slider { background:var(--primary); }
+    .switch input:checked + .switch-slider::before { transform:translateX(20px); }
+    .range-slider { -webkit-appearance:none; appearance:none; width:100%; height:6px; border-radius:3px; background:var(--border-color); outline:none; transition:all 0.2s; }
+    .range-slider::-webkit-slider-thumb { -webkit-appearance:none; appearance:none; width:18px; height:18px; border-radius:50%; background:var(--primary); cursor:pointer; box-shadow:0 2px 6px rgba(99,102,241,0.3); }
+    .range-slider::-moz-range-thumb { width:18px; height:18px; border-radius:50%; background:var(--primary); cursor:pointer; border:none; }
+    .color-picker { -webkit-appearance:none; appearance:none; width:48px; height:48px; border:2px solid var(--border-color); border-radius:var(--radius-xs); cursor:pointer; padding:2px; background:var(--bg-body); }
+    .color-picker::-webkit-color-swatch-wrapper { padding:0; }
+    .color-picker::-webkit-color-swatch { border:none; border-radius:4px; }
+    .file-upload { position:relative; border:2px dashed var(--border-color); border-radius:var(--radius-sm); padding:2rem; text-align:center; cursor:pointer; transition:all 0.3s; background:var(--bg-body); }
+    .file-upload:hover { border-color:var(--primary); background:rgba(99,102,241,0.03); }
+    .file-upload input { position:absolute; inset:0; opacity:0; cursor:pointer; }
+    .input-group { display:flex; align-items:stretch; }
+    .input-group .form-input { flex:1; min-width:0; }
+    .input-group-text { display:flex; align-items:center; padding:0.5rem 0.875rem; background:var(--bg-body); border:1px solid var(--border-color); color:var(--text-muted); font-size:0.875rem; white-space:nowrap; }
+    .input-group .form-input:first-child { border-radius:6px 0 0 6px; }
+    .input-group .form-input:last-child { border-radius:0 6px 6px 0; }
+    .input-group .form-input:not(:first-child):not(:last-child) { border-radius:0; }
+    .input-group .input-group-text:first-child { border-radius:6px 0 0 6px; border-right:none; }
+    .input-group .input-group-text:last-child { border-radius:0 6px 6px 0; border-left:none; }
+    .form-help { font-size:0.75rem; margin-top:0.25rem; display:block; }
+    .dark .form-help { color:var(--text-muted); }
+  </style>
+
+  <script>
+    $(function() {
+      // Character count
+      $('#charCountTextarea').on('input', function() {
+        var len = $(this).val().length;
+        $('#charCount').text(len);
+      });
+
+      // Range slider
+      $('#priceRange').on('input', function() {
+        $('#rangeValue').text('$' + $(this).val());
+      });
+
+      // Color picker
+      $('#colorPicker').on('input', function() {
+        $('#colorValue').text($(this).val());
+      });
+
+      // File upload preview
+      $('#fileInput').on('change', function(e) {
+        if (this.files && this.files[0]) {
+          var file = this.files[0];
+          var reader = new FileReader();
+          reader.onload = function(ev) {
+            $('#previewImage').attr('src', ev.target.result);
+            $('#fileName').text(file.name);
+            $('#fileSize').text((file.size / 1024).toFixed(1) + ' KB');
+            $('#filePreview').show();
+            $('#fileUploadArea').hide();
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+
+      $('#removeFile').on('click', function() {
+        $('#fileInput').val('');
+        $('#filePreview').hide();
+        $('#fileUploadArea').show();
+      });
+    });
+  </script>
+
+</body>
+</html>

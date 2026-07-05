@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify Email — PanelPro</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/app.js"></script>
+
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+
+  <style>
+    .verify-gradient {
+      background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    }
+    .step-indicator {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+    }
+    .step-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 0.875rem;
+      position: relative;
+      z-index: 1;
+      transition: all 0.3s ease;
+    }
+    .step-line {
+      width: 80px;
+      height: 3px;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+    @media (max-width: 480px) {
+      .step-line { width: 40px; }
+    }
+  </style>
+</head>
+<body class="bg-[#f8f9fc] dark:bg-[#0f111a] min-h-screen flex items-center justify-center p-4">
+
+  <div class="loading-overlay">
+    <div style="text-align:center">
+      <div class="loading-spinner"></div>
+      <div class="loading-text">Loading PanelPro…</div>
+    </div>
+  </div>
+
+  <div class="w-full max-w-md">
+
+    <div class="text-center mb-8">
+      <div class="inline-flex items-center gap-2">
+        <div class="w-10 h-10 rounded-xl bg-[#6366f1] flex items-center justify-center text-white font-bold">
+          <i class="fas fa-chart-pie"></i>
+        </div>
+        <span class="text-2xl font-bold text-gray-900 dark:text-white">PanelPro</span>
+      </div>
+    </div>
+
+    <div class="bg-white dark:bg-[#1c1e2e] rounded-2xl shadow-2xl border border-gray-100 dark:border-gray-800 overflow-hidden">
+
+      <div class="h-2 verify-gradient"></div>
+
+      <div class="p-8 sm:p-10">
+        <div class="text-center mb-8">
+          <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-emerald-50 dark:bg-emerald-900/20 flex items-center justify-center">
+            <i class="fas fa-envelope-open-text text-2xl text-[#6366f1] dark:text-[#818cf8]"></i>
+          </div>
+          <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Verify Your Email</h1>
+          <p class="text-gray-500 dark:text-gray-400 text-sm mt-2 max-w-xs mx-auto">
+            We've sent a verification link to
+          </p>
+          <p class="text-base font-semibold text-gray-900 dark:text-white mt-1">alex@example.com</p>
+        </div>
+
+        <!-- Progress Steps -->
+        <div class="step-indicator mb-8">
+          <div class="step-circle bg-[#6366f1] text-white"><i class="fas fa-check text-sm"></i></div>
+          <div class="step-line bg-[#6366f1]"></div>
+          <div class="step-circle bg-[#6366f1] text-white"><i class="fas fa-check text-sm"></i></div>
+          <div class="step-line bg-gray-200 dark:bg-gray-700"></div>
+          <div class="step-circle bg-gray-200 dark:bg-gray-700 text-gray-500 dark:text-gray-400">3</div>
+          <div class="step-line bg-gray-200 dark:bg-gray-700"></div>
+          <div class="step-circle bg-gray-200 dark:bg-gray-700 text-gray-500 dark:text-gray-400">4</div>
+        </div>
+
+        <div class="flex justify-between text-xs text-gray-500 dark:text-gray-400 mb-8 -mt-2">
+          <span class="font-medium text-[#6366f1] dark:text-[#818cf8]">Register</span>
+          <span class="font-medium text-[#6366f1] dark:text-[#818cf8]">Verify Email</span>
+          <span>Complete Profile</span>
+          <span>Welcome</span>
+        </div>
+
+        <div class="bg-gray-50 dark:bg-[#161824] rounded-xl p-4 mb-6 border border-gray-100 dark:border-gray-800">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center flex-shrink-0">
+              <i class="fas fa-paper-plane text-emerald-600 dark:text-emerald-400"></i>
+            </div>
+            <div>
+              <div class="text-sm font-medium text-gray-900 dark:text-white">Verification email sent</div>
+              <div class="text-xs text-gray-500 dark:text-gray-400">Check your inbox and click the verification link</div>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-lg w-full" id="resendBtn">
+          <i class="fas fa-envelope"></i>
+          Resend Verification Email
+        </button>
+
+        <div class="mt-6 text-center">
+          <a href="login.html" class="inline-flex items-center gap-2 text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-[#6366f1] dark:hover:text-[#818cf8] transition-colors">
+            <i class="fas fa-arrow-left text-xs"></i>
+            Back to Sign In
+          </a>
+        </div>
+
+        <p class="mt-4 text-center text-xs text-gray-400 dark:text-gray-500">
+          Wrong email? <a href="register.html" class="font-medium text-[#6366f1] hover:text-[#4f46e5] dark:text-[#818cf8]">Change email address</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    $(document).ready(function() {
+      $('#resendBtn').on('click', function() {
+        var $btn = $(this);
+        $btn.prop('disabled', true);
+        $btn.html('<i class="fas fa-circle-notch fa-spin"></i> Sending…');
+        setTimeout(function() {
+          $btn.html('<i class="fas fa-envelope"></i> Resend Verification Email');
+          $btn.prop('disabled', false);
+          showToast('success', 'Email Sent', 'Verification link has been resent');
+        }, 2000);
+      });
+    });
+  </script>
+
+</body>
+</html>

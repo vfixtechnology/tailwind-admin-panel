@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tabs & Accordions — PanelPro</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/app.js"></script>
+
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+  <style>
+    .accordion-item { border-bottom:1px solid var(--border-color); }
+    .accordion-item:last-child { border-bottom:none; }
+    .accordion-header { display:flex;align-items:center;justify-content:space-between;padding:16px 0;cursor:pointer;font-weight:600;font-size:14px;color:var(--text-primary);transition:var(--transition); }
+    .accordion-header:hover { color:var(--primary); }
+    .accordion-content { max-height:0;overflow:hidden;transition:max-height 0.3s ease,padding 0.3s ease;padding:0; }
+    .accordion-content.open { max-height:500px;padding:0 0 16px; }
+    .accordion-icon { transition:transform 0.3s ease; }
+    .accordion-icon.open { transform:rotate(180deg); }
+    .vertical-tabs { display:flex;gap:0; }
+    .vertical-tabs .tab-list { display:flex;flex-direction:column;border-right:1px solid var(--border-color);min-width:160px;flex-shrink:0; }
+    .vertical-tabs .tab-list .tab { padding:12px 16px;border:none;background:none;text-align:left;font-size:13px;font-weight:500;color:var(--text-secondary);cursor:pointer;transition:var(--transition);border-radius:0;border-right:2px solid transparent; }
+    .vertical-tabs .tab-list .tab:hover { background:var(--bg-body);color:var(--text-primary); }
+    .vertical-tabs .tab-list .tab.active { color:var(--primary);border-right-color:var(--primary);background:rgba(99,102,241,0.05); }
+    .vertical-tabs .tab-content { padding:16px 20px;flex:1; }
+    .tabs-pills { display:flex;gap:4px; }
+    .tabs-pills .tab { padding:8px 16px;border:none;background:none;font-size:13px;font-weight:500;color:var(--text-secondary);cursor:pointer;border-radius:20px;transition:var(--transition); }
+    .tabs-pills .tab:hover { background:var(--bg-body); }
+    .tabs-pills .tab.active { background:var(--primary);color:#fff; }
+    .flush-accordion .accordion-item { border-bottom:1px solid var(--border-color);padding:0 16px; }
+    .flush-accordion .accordion-item:first-child { border-top:none; }
+  </style>
+</head>
+<body>
+
+  <div id="loading-overlay"><div class="loader"></div></div>
+
+  <div class="layout">
+            <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo"><i class="fas fa-chart-pie"></i></div>
+        <span class="brand-text">PanelPro</span>
+      </div>
+
+      <div class="sidebar-search">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" id="sidebarSearch" placeholder="Search menu…" autocomplete="off">
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-label">Main</div>
+        <a class="nav-item has-sub" href="#">
+  <span class="nav-icon"><i class="fas fa-th-large"></i></span>
+  <span class="nav-text">Dashboard</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../index.html"><span class="nav-text">Dashboard V1</span></a>
+  <a class="nav-item" href="../dashboard-2.html"><span class="nav-text">Dashboard V2</span></a>
+  <a class="nav-item" href="../dashboard-3.html"><span class="nav-text">Dashboard V3</span></a>
+</div>
+
+
+        <div class="nav-label">Apps</div>
+        <a class="nav-item" href="../calendar/calendar.html">
+  <span class="nav-icon"><i class="fas fa-calendar-alt"></i></span>
+  <span class="nav-text">Calendar</span>
+</a>
+
+        <a class="nav-item" href="../email/inbox.html">
+  <span class="nav-icon"><i class="fas fa-inbox"></i></span>
+  <span class="nav-text">Inbox</span>
+  <span class="nav-badge">12</span>
+</a>
+
+        <a class="nav-item" href="../chat/chat.html">
+  <span class="nav-icon"><i class="fas fa-comments"></i></span>
+  <span class="nav-text">Chat</span>
+</a>
+
+        <a class="nav-item" href="../kanban/kanban.html">
+  <span class="nav-icon"><i class="fas fa-columns"></i></span>
+  <span class="nav-text">Kanban</span>
+</a>
+
+        <a class="nav-item" href="../tasks/tasks.html">
+  <span class="nav-icon"><i class="fas fa-tasks"></i></span>
+  <span class="nav-text">Tasks</span>
+</a>
+
+        <a class="nav-item" href="../notes/notes.html">
+  <span class="nav-icon"><i class="fas fa-sticky-note"></i></span>
+  <span class="nav-text">Notes</span>
+</a>
+
+        <a class="nav-item" href="../file-manager/file-manager.html">
+  <span class="nav-icon"><i class="fas fa-folder"></i></span>
+  <span class="nav-text">File Manager</span>
+</a>
+
+
+        <div class="nav-label">Management</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-users"></i></span>
+  <span class="nav-text">Users</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../users/list.html"><span class="nav-text">User List</span></a>
+  <a class="nav-item" href="../users/detail.html"><span class="nav-text">User Detail</span></a>
+  <a class="nav-item" href="../users/create.html"><span class="nav-text">Create User</span></a>
+  <a class="nav-item" href="../users/edit.html"><span class="nav-text">Edit User</span></a>
+  <a class="nav-item" href="../users/roles.html"><span class="nav-text">Roles</span></a>
+  <a class="nav-item" href="../users/permissions.html"><span class="nav-text">Permissions</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-box"></i></span>
+  <span class="nav-text">Products</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../products/list.html"><span class="nav-text">Product List</span></a>
+  <a class="nav-item" href="../products/detail.html"><span class="nav-text">Product Detail</span></a>
+  <a class="nav-item" href="../products/create.html"><span class="nav-text">Create Product</span></a>
+  <a class="nav-item" href="../products/edit.html"><span class="nav-text">Edit Product</span></a>
+  <a class="nav-item" href="../products/categories.html"><span class="nav-text">Categories</span></a>
+  <a class="nav-item" href="../products/brands.html"><span class="nav-text">Brands</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-shopping-cart"></i></span>
+  <span class="nav-text">Orders</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../orders/orders.html"><span class="nav-text">Orders List</span></a>
+  <a class="nav-item" href="../orders/detail.html"><span class="nav-text">Order Detail</span></a>
+  <a class="nav-item" href="../orders/invoice.html"><span class="nav-text">Invoice</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-address-book"></i></span>
+  <span class="nav-text">Customers</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../customers/list.html"><span class="nav-text">Customer List</span></a>
+  <a class="nav-item" href="../customers/detail.html"><span class="nav-text">Customer Detail</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-newspaper"></i></span>
+  <span class="nav-text">Posts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../posts/posts.html"><span class="nav-text">All Posts</span></a>
+  <a class="nav-item" href="../posts/create.html"><span class="nav-text">Create Post</span></a>
+  <a class="nav-item" href="../posts/edit.html"><span class="nav-text">Edit Post</span></a>
+  <a class="nav-item" href="../posts/detail.html"><span class="nav-text">Post Detail</span></a>
+  <a class="nav-item" href="../posts/categories.html"><span class="nav-text">Categories</span></a>
+  <a class="nav-item" href="../posts/tags.html"><span class="nav-text">Tags</span></a>
+</div>
+
+
+        <div class="nav-label">Profile</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-id-card"></i></span>
+  <span class="nav-text">Profile</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../profile/profile.html"><span class="nav-text">Profile</span></a>
+  <a class="nav-item" href="../profile/edit.html"><span class="nav-text">Edit Profile</span></a>
+  <a class="nav-item" href="../profile/security.html"><span class="nav-text">Security</span></a>
+  <a class="nav-item" href="../profile/privacy.html"><span class="nav-text">Privacy</span></a>
+  <a class="nav-item" href="../profile/notifications.html"><span class="nav-text">Notifications</span></a>
+  <a class="nav-item" href="../profile/sessions.html"><span class="nav-text">Sessions</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-cog"></i></span>
+  <span class="nav-text">Settings</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../settings/settings.html"><span class="nav-text">General</span></a>
+  <a class="nav-item" href="../settings/api-tokens.html"><span class="nav-text">API Tokens</span></a>
+  <a class="nav-item" href="../settings/two-factor.html"><span class="nav-text">Two Factor</span></a>
+</div>
+
+
+        <div class="nav-label">UI Kit</div>
+        <a class="nav-item has-sub active" href="../#">
+  <span class="nav-icon"><i class="fas fa-puzzle-piece"></i></span>
+  <span class="nav-text">Components</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav open">
+  <a class="nav-item" href="../components/buttons.html"><span class="nav-text">Buttons</span></a>
+  <a class="nav-item" href="../components/cards.html"><span class="nav-text">Cards</span></a>
+  <a class="nav-item" href="../components/alerts.html"><span class="nav-text">Alerts</span></a>
+  <a class="nav-item" href="../components/modals.html"><span class="nav-text">Modals</span></a>
+  <a class="nav-item active" href="../components/tabs.html"><span class="nav-text">Tabs</span></a>
+  <a class="nav-item" href="../components/timeline.html"><span class="nav-text">Timeline</span></a>
+  <a class="nav-item" href="../components/pagination.html"><span class="nav-text">Pagination</span></a>
+  <a class="nav-item" href="../components/skeletons.html"><span class="nav-text">Skeletons</span></a>
+  <a class="nav-item" href="../components/empty-states.html"><span class="nav-text">Empty States</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-wpforms"></i></span>
+  <span class="nav-text">Forms</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../forms/basic.html"><span class="nav-text">Basic</span></a>
+  <a class="nav-item" href="../forms/validation.html"><span class="nav-text">Validation</span></a>
+  <a class="nav-item" href="../forms/wizard.html"><span class="nav-text">Wizard</span></a>
+  <a class="nav-item" href="../forms/editors.html"><span class="nav-text">Editors</span></a>
+  <a class="nav-item" href="../forms/upload.html"><span class="nav-text">Upload</span></a>
+  <a class="nav-item" href="../forms/pickers.html"><span class="nav-text">Pickers</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-table"></i></span>
+  <span class="nav-text">Tables</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../tables/basic.html"><span class="nav-text">Basic</span></a>
+  <a class="nav-item" href="../tables/datatables.html"><span class="nav-text">DataTables</span></a>
+  <a class="nav-item" href="../tables/gridjs.html"><span class="nav-text">Grid.js</span></a>
+  <a class="nav-item" href="../tables/tabulator.html"><span class="nav-text">Tabulator</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-chart-pie"></i></span>
+  <span class="nav-text">Charts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../charts/apexcharts.html"><span class="nav-text">ApexCharts</span></a>
+  <a class="nav-item" href="../charts/chartjs.html"><span class="nav-text">Chart.js</span></a>
+  <a class="nav-item" href="../charts/echarts.html"><span class="nav-text">ECharts</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-window-maximize"></i></span>
+  <span class="nav-text">Layouts</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../layouts/horizontal.html"><span class="nav-text">Horizontal</span></a>
+  <a class="nav-item" href="../layouts/mini-sidebar.html"><span class="nav-text">Mini Sidebar</span></a>
+  <a class="nav-item" href="../layouts/boxed.html"><span class="nav-text">Boxed</span></a>
+  <a class="nav-item" href="../layouts/rtl.html"><span class="nav-text">RTL</span></a>
+</div>
+
+
+        <div class="nav-label">System</div>
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-lock"></i></span>
+  <span class="nav-text">Auth</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../auth/login.html"><span class="nav-text">Login</span></a>
+  <a class="nav-item" href="../auth/register.html"><span class="nav-text">Register</span></a>
+  <a class="nav-item" href="../auth/forgot-password.html"><span class="nav-text">Forgot Password</span></a>
+  <a class="nav-item" href="../auth/reset-password.html"><span class="nav-text">Reset Password</span></a>
+  <a class="nav-item" href="../auth/two-factor.html"><span class="nav-text">Two Factor</span></a>
+  <a class="nav-item" href="../auth/lock-screen.html"><span class="nav-text">Lock Screen</span></a>
+  <a class="nav-item" href="../auth/otp-verification.html"><span class="nav-text">OTP Verify</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-exclamation-triangle"></i></span>
+  <span class="nav-text">Errors</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../errors/401.html"><span class="nav-text">401</span></a>
+  <a class="nav-item" href="../errors/403.html"><span class="nav-text">403</span></a>
+  <a class="nav-item" href="../errors/404.html"><span class="nav-text">404</span></a>
+  <a class="nav-item" href="../errors/500.html"><span class="nav-text">500</span></a>
+  <a class="nav-item" href="../errors/503.html"><span class="nav-text">503</span></a>
+</div>
+
+        <a class="nav-item has-sub" href="../#">
+  <span class="nav-icon"><i class="fas fa-ellipsis-h"></i></span>
+  <span class="nav-text">Extras</span>
+  <span class="nav-arrow"><i class="fas fa-chevron-right"></i></span>
+</a>
+<div class="sub-nav">
+  <a class="nav-item" href="../extras/pricing.html"><span class="nav-text">Pricing</span></a>
+  <a class="nav-item" href="../extras/faq.html"><span class="nav-text">FAQ</span></a>
+  <a class="nav-item" href="../extras/help-center.html"><span class="nav-text">Help Center</span></a>
+  <a class="nav-item" href="../extras/coming-soon.html"><span class="nav-text">Coming Soon</span></a>
+  <a class="nav-item" href="../extras/maintenance.html"><span class="nav-text">Maintenance</span></a>
+</div>
+
+      </nav>
+    </aside>
+
+    <div class="main-content">
+      <header class="navbar">
+        <button class="sidebar-toggle" aria-label="Toggle sidebar"><i class="fas fa-bars"></i></button>
+        <div class="search-box"><i class="fas fa-search"></i><input type="text" placeholder="Search..."></div>
+        <div class="nav-actions">
+          <button class="dark-mode-toggle" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+          <button aria-label="Fullscreen" onclick="document.documentElement.requestFullscreen?.()"><i class="fas fa-expand"></i></button>
+          <div class="dropdown">
+            <button class="dropdown-btn" aria-label="Notifications"><i class="fas fa-bell"></i><span class="notification-dot"></span></button>
+            <div class="dropdown-menu" style="width:300px;right:0">
+              <a href="#"><i class="fas fa-shopping-cart"></i> New order placed</a>
+              <a href="#"><i class="fas fa-user-plus"></i> New user registered</a>
+              <a href="#"><i class="fas fa-exclamation-triangle"></i> Low stock warning</a>
+              <div class="divider"></div>
+              <a href="#" style="justify-content:center;color:var(--primary)">View all</a>
+            </div>
+          </div>
+          <div class="dropdown">
+            <button class="user-dropdown-btn dropdown-btn"><img src="https://ui-avatars.com/api/?name=Alex+Durant&background=6366f1&color=fff" alt="User"><span class="user-name">Alex</span></button>
+            <div class="dropdown-menu">
+              <a href="#"><i class="fas fa-user"></i> Profile</a>
+              <a href="#"><i class="fas fa-cog"></i> Settings</a>
+              <div class="divider"></div>
+              <a href="#"><i class="fas fa-sign-out-alt"></i> Sign Out</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="breadcrumb">
+        <a href="../index.html">Home</a> / <a href="#">Components</a> / <span>Tabs &amp; Accordions</span>
+      </div>
+
+      <div class="page-content">
+        <div style="margin-bottom:24px">
+          <h1 class="section-title">Tabs &amp; Accordions</h1>
+          <p class="section-desc">Tab styles, accordion patterns, and toggle behavior</p>
+        </div>
+
+        <!-- Default & Pills Tabs -->
+        <div class="grid-2" style="margin-bottom:24px">
+          <div class="card">
+            <div class="card-header"><h3>Default Tabs</h3></div>
+            <div class="card-body">
+              <div class="tabs"><button class="tab active" data-tab="dt1">Home</button><button class="tab" data-tab="dt2">Profile</button><button class="tab" data-tab="dt3">Settings</button></div>
+              <div class="tab-content" data-tab="dt1" style="padding-top:16px"><p style="font-size:14px;color:var(--text-secondary);line-height:1.6">Welcome to the Home tab. This is the default underline-style tab navigation. Tabs help organize related content.</p></div>
+              <div class="tab-content hidden" data-tab="dt2" style="padding-top:16px"><p style="font-size:14px;color:var(--text-secondary);line-height:1.6">Profile tab content. Update your personal information and preferences here.</p></div>
+              <div class="tab-content hidden" data-tab="dt3" style="padding-top:16px"><p style="font-size:14px;color:var(--text-secondary);line-height:1.6">Settings tab. Configure your application settings and account options.</p></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3>Pills Tabs</h3></div>
+            <div class="card-body">
+              <div class="tabs-pills" style="margin-bottom:16px"><button class="tab active" data-tab="pt1">Messages</button><button class="tab" data-tab="pt2">Calls</button><button class="tab" data-tab="pt3">Contacts</button></div>
+              <div class="tab-content" data-tab="pt1"><p style="font-size:14px;color:var(--text-secondary)">Pill-style tabs look like buttons. Active tab has the primary color fill.</p></div>
+              <div class="tab-content hidden" data-tab="pt2"><p style="font-size:14px;color:var(--text-secondary)">Call history and logs show up in this tab panel.</p></div>
+              <div class="tab-content hidden" data-tab="pt3"><p style="font-size:14px;color:var(--text-secondary)">Your contact list with quick actions for each entry.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vertical Tabs -->
+        <div class="grid-2" style="margin-bottom:24px">
+          <div class="card">
+            <div class="card-header"><h3>Vertical Tabs (Left)</h3></div>
+            <div class="card-body" style="padding:0">
+              <div class="vertical-tabs">
+                <div class="tab-list"><button class="tab active" data-vtab="vl1">Dashboard</button><button class="tab" data-vtab="vl2">Analytics</button><button class="tab" data-vtab="vl3">Reports</button><button class="tab" data-vtab="vl4">Export</button></div>
+                <div class="tab-content">
+                  <div class="vtab-content" data-vtab="vl1"><h4 style="font-size:15px;font-weight:600;margin-bottom:8px">Dashboard</h4><p style="font-size:13px;color:var(--text-secondary)">Your main dashboard with key metrics and charts.</p></div>
+                  <div class="vtab-content hidden" data-vtab="vl2"><h4 style="font-size:15px;font-weight:600;margin-bottom:8px">Analytics</h4><p style="font-size:13px;color:var(--text-secondary)">Detailed analytics and data exploration tools.</p></div>
+                  <div class="vtab-content hidden" data-vtab="vl3"><h4 style="font-size:15px;font-weight:600;margin-bottom:8px">Reports</h4><p style="font-size:13px;color:var(--text-secondary)">Generate and download custom reports.</p></div>
+                  <div class="vtab-content hidden" data-vtab="vl4"><h4 style="font-size:15px;font-weight:600;margin-bottom:8px">Export</h4><p style="font-size:13px;color:var(--text-secondary)">Export data to CSV, PDF, or Excel formats.</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3>Vertical Tabs (Right)</h3></div>
+            <div class="card-body" style="padding:0">
+              <div class="vertical-tabs" style="flex-direction:row-reverse">
+                <div class="tab-list" style="border-right:none;border-left:1px solid var(--border-color)"><button class="tab active" data-vtab="vr1" style="border-right:none;border-left:2px solid transparent">Projects</button><button class="tab" data-vtab="vr2" style="border-right:none;border-left:2px solid transparent">Team</button><button class="tab" data-vtab="vr3" style="border-right:none;border-left:2px solid transparent">Calendar</button></div>
+                <div class="tab-content">
+                  <div class="vtab-content" data-vtab="vr1"><h4 style="font-size:15px;font-weight:600;margin-bottom:8px">Projects</h4><p style="font-size:13px;color:var(--text-secondary)">Manage your active and archived projects.</p></div>
+                  <div class="vtab-content hidden" data-vtab="vr2"><h4 style="font-size:15px;font-weight:600;margin-bottom:8px">Team</h4><p style="font-size:13px;color:var(--text-secondary)">Team members, roles, and permissions.</p></div>
+                  <div class="vtab-content hidden" data-vtab="vr3"><h4 style="font-size:15px;font-weight:600;margin-bottom:8px">Calendar</h4><p style="font-size:13px;color:var(--text-secondary)">Schedule and track important deadlines.</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabs with Icons & Badges -->
+        <div class="grid-2" style="margin-bottom:24px">
+          <div class="card">
+            <div class="card-header"><h3>Tabs with Icons</h3></div>
+            <div class="card-body">
+              <div class="tabs"><button class="tab active" data-tab="it1"><i class="fas fa-home" style="margin-right:6px"></i> Home</button><button class="tab" data-tab="it2"><i class="fas fa-user" style="margin-right:6px"></i> Profile</button><button class="tab" data-tab="it3"><i class="fas fa-cog" style="margin-right:6px"></i> Settings</button></div>
+              <div class="tab-content" data-tab="it1" style="padding-top:16px"><p style="font-size:14px;color:var(--text-secondary)">Tabs with icons provide visual context for each section.</p></div>
+              <div class="tab-content hidden" data-tab="it2" style="padding-top:16px"><p style="font-size:14px;color:var(--text-secondary)">Profile section with user details and preferences.</p></div>
+              <div class="tab-content hidden" data-tab="it3" style="padding-top:16px"><p style="font-size:14px;color:var(--text-secondary)">System settings and configuration options.</p></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3>Tabs with Badges</h3></div>
+            <div class="card-body">
+              <div class="tabs"><button class="tab active" data-tab="bt1">Inbox <span class="badge badge-primary" style="margin-left:6px">12</span></button><button class="tab" data-tab="bt2">Spam <span class="badge badge-warning" style="margin-left:6px">3</span></button><button class="tab" data-tab="bt3">Trash</button></div>
+              <div class="tab-content" data-tab="bt1" style="padding-top:16px"><p style="font-size:14px;color:var(--text-secondary)">You have 12 unread messages in your inbox.</p></div>
+              <div class="tab-content hidden" data-tab="bt2" style="padding-top:16px"><p style="font-size:14px;color:var(--text-secondary)">3 spam messages caught by the filter.</p></div>
+              <div class="tab-content hidden" data-tab="bt3" style="padding-top:16px"><p style="font-size:14px;color:var(--text-secondary)">Trash is empty.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Justified Tabs -->
+        <div class="card" style="margin-bottom:24px">
+          <div class="card-header"><h3>Justified Tabs (Equal Width)</h3></div>
+          <div class="card-body">
+            <div class="tabs" style="display:flex"><button class="tab active" data-tab="jt1" style="flex:1;text-align:center">Analytics</button><button class="tab" data-tab="jt2" style="flex:1;text-align:center">Users</button><button class="tab" data-tab="jt3" style="flex:1;text-align:center">Revenue</button><button class="tab" data-tab="jt4" style="flex:1;text-align:center">Settings</button></div>
+            <div class="tab-content" data-tab="jt1" style="padding-top:16px"><p style="font-size:14px;color:var(--text-secondary)">Justified tabs span the full width equally. Great for navigation bars with limited items.</p></div>
+            <div class="tab-content hidden" data-tab="jt2" style="padding-top:16px"><p style="font-size:14px;color:var(--text-secondary)">User management panel with search and filters.</p></div>
+            <div class="tab-content hidden" data-tab="jt3" style="padding-top:16px"><p style="font-size:14px;color:var(--text-secondary)">Revenue reports and financial summaries.</p></div>
+            <div class="tab-content hidden" data-tab="jt4" style="padding-top:16px"><p style="font-size:14px;color:var(--text-secondary)">System configuration and preference management.</p></div>
+          </div>
+        </div>
+
+        <!-- Accordions -->
+        <div class="grid-2" style="margin-bottom:24px">
+          <div class="card">
+            <div class="card-header"><h3>Basic Accordion</h3></div>
+            <div class="card-body" style="padding:0">
+              <div class="accordion" style="padding:0 24px">
+                <div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)">What is PanelPro? <i class="fas fa-chevron-down accordion-icon"></i></div><div class="accordion-content"><p style="font-size:14px;color:var(--text-secondary);line-height:1.6">PanelPro is a premium admin dashboard template built with modern web technologies. It provides a comprehensive set of UI components and charting options.</p></div></div>
+                <div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)">How do I customize the theme? <i class="fas fa-chevron-down accordion-icon"></i></div><div class="accordion-content"><p style="font-size:14px;color:var(--text-secondary);line-height:1.6">The theme can be customized using CSS variables defined in the :root selector. Dark mode is toggled by adding the 'dark' class to the HTML element.</p></div></div>
+                <div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)">Is it responsive? <i class="fas fa-chevron-down accordion-icon"></i></div><div class="accordion-content"><p style="font-size:14px;color:var(--text-secondary);line-height:1.6">Yes, PanelPro is fully responsive and works seamlessly across desktop, tablet, and mobile devices.</p></div></div>
+                <div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)">Can I use it with any framework? <i class="fas fa-chevron-down accordion-icon"></i></div><div class="accordion-content"><p style="font-size:14px;color:var(--text-secondary);line-height:1.6">PanelPro uses vanilla HTML, CSS, and JavaScript with jQuery. It can be integrated with React, Vue, Angular, or any other framework.</p></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3>Accordion - Multiple Open</h3></div>
+            <div class="card-body" style="padding:0">
+              <div class="accordion allow-multiple" style="padding:0 24px">
+                <div class="accordion-item"><div class="accordion-header" onclick="toggleAccordionMulti(this)">Feature 1 <i class="fas fa-chevron-down accordion-icon"></i></div><div class="accordion-content"><p style="font-size:14px;color:var(--text-secondary);line-height:1.6">Multiple panels can be open simultaneously. Click to toggle each independently.</p></div></div>
+                <div class="accordion-item"><div class="accordion-header" onclick="toggleAccordionMulti(this)">Feature 2 <i class="fas fa-chevron-down accordion-icon"></i></div><div class="accordion-content"><p style="font-size:14px;color:var(--text-secondary);line-height:1.6">Unlike the basic accordion, this allows multiple sections to stay open at once.</p></div></div>
+                <div class="accordion-item"><div class="accordion-header" onclick="toggleAccordionMulti(this)">Feature 3 <i class="fas fa-chevron-down accordion-icon"></i></div><div class="accordion-content"><p style="font-size:14px;color:var(--text-secondary);line-height:1.6">Great for FAQs or documentation where users may want to reference multiple sections.</p></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><h3>Accordion with Icons</h3></div>
+            <div class="card-body" style="padding:0">
+              <div class="accordion" style="padding:0 24px">
+                <div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)"><span><i class="fas fa-download" style="color:var(--primary);margin-right:10px;width:18px"></i> Downloads</span> <i class="fas fa-chevron-down accordion-icon"></i></div><div class="accordion-content"><p style="font-size:14px;color:var(--text-secondary);line-height:1.6">Manage your downloads and exported files here. Files are stored for 30 days.</p></div></div>
+                <div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)"><span><i class="fas fa-upload" style="color:#22c55e;margin-right:10px;width:18px"></i> Uploads</span> <i class="fas fa-chevron-down accordion-icon"></i></div><div class="accordion-content"><p style="font-size:14px;color:var(--text-secondary);line-height:1.6">Upload new files. Supported formats: PDF, PNG, JPG, SVG. Max size: 10MB.</p></div></div>
+                <div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)"><span><i class="fas fa-share-alt" style="color:#3b82f6;margin-right:10px;width:18px"></i> Sharing</span> <i class="fas fa-chevron-down accordion-icon"></i></div><div class="accordion-content"><p style="font-size:14px;color:var(--text-secondary);line-height:1.6">Control sharing settings and permissions for your content.</p></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3>Flush Accordion (No Borders)</h3></div>
+            <div class="card-body" style="padding:0">
+              <div class="accordion flush-accordion">
+                <div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)">Section 1 <i class="fas fa-chevron-down accordion-icon"></i></div><div class="accordion-content"><p style="font-size:14px;color:var(--text-secondary);line-height:1.6">Flush accordion removes outer borders for a cleaner look inside cards.</p></div></div>
+                <div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)">Section 2 <i class="fas fa-chevron-down accordion-icon"></i></div><div class="accordion-content"><p style="font-size:14px;color:var(--text-secondary);line-height:1.6">Only inner dividers remain between accordion items.</p></div></div>
+                <div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)">Section 3 <i class="fas fa-chevron-down accordion-icon"></i></div><div class="accordion-content"><p style="font-size:14px;color:var(--text-secondary);line-height:1.6">Perfect for side panels and settings drawers where space is premium.</p></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer">&copy; 2026 PanelPro. All rights reserved.</footer>
+    </div>
+  </div>
+
+  <button id="scroll-top"><i class="fas fa-arrow-up"></i></button>
+
+  <script>
+    $(document).ready(function() {
+      // Default tabs
+      $(document).on('click', '.tabs .tab', function() {
+        var target = $(this).data('tab');
+        var $parent = $(this).closest('.card-body');
+        if (!$parent.length) $parent = $(this).closest('.modal-body');
+        $parent.find('.tabs .tab').removeClass('active');
+        $(this).addClass('active');
+        $parent.find('.tab-content').addClass('hidden');
+        $parent.find('.tab-content[data-tab="' + target + '"]').removeClass('hidden');
+      });
+
+      // Pills tabs
+      $(document).on('click', '.tabs-pills .tab', function() {
+        var target = $(this).data('tab');
+        var $parent = $(this).closest('.card-body');
+        $parent.find('.tabs-pills .tab').removeClass('active');
+        $(this).addClass('active');
+        $parent.find('.tab-content').addClass('hidden');
+        $parent.find('.tab-content[data-tab="' + target + '"]').removeClass('hidden');
+      });
+
+      // Vertical tabs
+      $(document).on('click', '.vertical-tabs .tab-list .tab', function() {
+        var target = $(this).data('vtab');
+        var $parent = $(this).closest('.card-body').find('.tab-content');
+        if (!$parent.length) $parent = $(this).closest('.card-body');
+        $(this).closest('.tab-list').find('.tab').removeClass('active');
+        $(this).addClass('active');
+        $parent.find('.vtab-content').addClass('hidden');
+        $parent.find('.vtab-content[data-vtab="' + target + '"]').removeClass('hidden');
+      });
+    });
+
+    function toggleAccordion(header) {
+      var $item = $(header).closest('.accordion-item');
+      var $container = $(header).closest('.accordion');
+      if (!$container.hasClass('allow-multiple')) {
+        $container.find('.accordion-content.open').not($item.find('.accordion-content')).removeClass('open').prev().find('.accordion-icon').removeClass('open');
+      }
+      $item.find('.accordion-content').toggleClass('open');
+      $item.find('.accordion-icon').toggleClass('open');
+    }
+
+    function toggleAccordionMulti(header) {
+      $(header).closest('.accordion-item').find('.accordion-content').toggleClass('open');
+      $(header).find('.accordion-icon').toggleClass('open');
+    }
+  </script>
+
+</body>
+</html>

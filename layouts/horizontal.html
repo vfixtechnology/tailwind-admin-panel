@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Horizontal Layout — PanelPro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/app.js"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+  <style>
+    .horizontal-nav { background:var(--bg-card);border-bottom:1px solid var(--border-color);box-shadow:var(--shadow-sm);position:sticky;top:0;z-index:900; }
+    .horizontal-nav-inner { display:flex;align-items:center;padding:0 1.5rem;height:56px;gap:0;overflow-x:auto; }
+    .horizontal-nav-inner .nav-link { padding:0 1rem;height:56px;display:flex;align-items:center;font-size:0.813rem;font-weight:500;color:var(--text-secondary);text-decoration:none;transition:var(--transition);white-space:nowrap;border-bottom:2px solid transparent; }
+    .horizontal-nav-inner .nav-link:hover { color:var(--primary);background:rgba(99,102,241,0.04); }
+    .horizontal-nav-inner .nav-link.active { color:var(--primary);border-bottom-color:var(--primary); }
+    .horizontal-nav-inner .nav-link i { margin-right:6px;font-size:0.875rem; }
+    .horizontal-nav-inner .nav-brand { font-size:1.125rem;font-weight:800;color:var(--text-primary);margin-right:1.5rem;display:flex;align-items:center;gap:8px;flex-shrink:0; }
+    .horizontal-nav-inner .nav-brand .brand-icon { width:32px;height:32px;background:linear-gradient(135deg,var(--primary),#a855f7);border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1rem; }
+    .horizontal-nav-inner .nav-right { margin-left:auto;display:flex;align-items:center;gap:0.5rem;flex-shrink:0; }
+    .hamburger-btn { display:none;background:none;border:none;color:var(--text-primary);font-size:1.25rem;cursor:pointer;padding:0.5rem; }
+    @media(max-width:1024px){ .horizontal-nav-inner .nav-link{display:none;} .horizontal-nav-inner .nav-link.mobile-show{display:flex;} .hamburger-btn{display:flex;} .horizontal-nav-inner .nav-right .nav-link{display:flex;}}
+    .horizontal-layout .main-content { margin-left:0 !important; }
+  </style>
+</head>
+<body class="horizontal-layout">
+  <div class="loading-overlay">
+    <div style="text-align:center"><div class="loading-spinner"></div><div class="loading-text">Loading Layout…</div></div>
+  </div>
+
+  <div class="horizontal-nav">
+    <div class="horizontal-nav-inner">
+      <div class="nav-brand">
+        <div class="brand-icon"><i class="fas fa-chart-pie"></i></div>
+        PanelPro
+      </div>
+      <button class="hamburger-btn" onclick="$('.horizontal-nav-inner .nav-link').toggleClass('mobile-show')"><i class="fas fa-bars"></i></button>
+      <a class="nav-link active" href="#"><i class="fas fa-th-large"></i> Dashboard</a>
+      <a class="nav-link" href="#"><i class="fas fa-shopping-bag"></i> Shop</a>
+      <a class="nav-link" href="#"><i class="fas fa-calendar-alt"></i> Calendar</a>
+      <a class="nav-link" href="#"><i class="fas fa-comments"></i> Chat</a>
+      <a class="nav-link" href="#"><i class="fas fa-envelope"></i> Email</a>
+      <a class="nav-link" href="#"><i class="fas fa-tasks"></i> Tasks</a>
+      <a class="nav-link" href="#"><i class="fas fa-columns"></i> Kanban</a>
+      <a class="nav-link" href="#"><i class="fas fa-folder"></i> Files</a>
+      <a class="nav-link" href="#"><i class="fas fa-user"></i> Pages</a>
+      <div class="nav-right">
+        <button class="nav-btn" data-theme-toggle aria-label="Toggle theme"><i class="fas fa-moon show-dark"></i><i class="fas fa-sun show-light"></i></button>
+        <a class="nav-link" href="#" style="padding:0 0.5rem"><i class="fas fa-bell"></i><span class="badge-count" style="position:relative;top:-8px;font-size:0.5rem;padding:2px 5px">3</span></a>
+        <div style="display:flex;align-items:center;gap:8px;padding-left:0.5rem;border-left:1px solid var(--border-color)">
+          <div class="user-avatar" style="width:32px;height:32px;font-size:0.688rem">AD</div>
+          <span style="font-size:0.813rem;font-weight:600;color:var(--text-primary)">Alex</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-content" style="margin-left:0">
+    <div class="breadcrumb-wrapper">
+      <div>
+        <h1 class="page-title">Horizontal Layout</h1>
+        <p class="page-subtitle">Top navigation layout variation.</p>
+      </div>
+      <div class="breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="separator"><i class="fas fa-chevron-right"></i></span>
+        <span class="current">Horizontal</span>
+      </div>
+    </div>
+
+    <div class="content-area">
+      <div class="content-wrapper">
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin-bottom:1.5rem">
+          <div class="card" style="padding:1.25rem;text-align:center">
+            <div style="font-size:1.75rem;font-weight:800;color:var(--text-primary)">$84,254</div>
+            <div style="font-size:0.688rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px">Revenue</div>
+            <span style="font-size:0.688rem;color:#22c55e;font-weight:600"><i class="fas fa-arrow-up"></i> 12.5%</span>
+          </div>
+          <div class="card" style="padding:1.25rem;text-align:center">
+            <div style="font-size:1.75rem;font-weight:800;color:var(--text-primary)">1,842</div>
+            <div style="font-size:0.688rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px">Orders</div>
+            <span style="font-size:0.688rem;color:#22c55e;font-weight:600"><i class="fas fa-arrow-up"></i> 8.2%</span>
+          </div>
+          <div class="card" style="padding:1.25rem;text-align:center">
+            <div style="font-size:1.75rem;font-weight:800;color:var(--text-primary)">4,621</div>
+            <div style="font-size:0.688rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px">Customers</div>
+            <span style="font-size:0.688rem;color:#22c55e;font-weight:600"><i class="fas fa-arrow-up"></i> 5.7%</span>
+          </div>
+          <div class="card" style="padding:1.25rem;text-align:center">
+            <div style="font-size:1.75rem;font-weight:800;color:var(--text-primary)">892</div>
+            <div style="font-size:0.688rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px">Products</div>
+            <span style="font-size:0.688rem;color:#22c55e;font-weight:600"><i class="fas fa-arrow-up"></i> 3.1%</span>
+          </div>
+          <div class="card" style="padding:1.25rem;text-align:center">
+            <div style="font-size:1.75rem;font-weight:800;color:var(--text-primary)">3.24%</div>
+            <div style="font-size:0.688rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px">Conversion</div>
+            <span style="font-size:0.688rem;color:#ef4444;font-weight:600"><i class="fas fa-arrow-down"></i> 0.8%</span>
+          </div>
+          <div class="card" style="padding:1.25rem;text-align:center">
+            <div style="font-size:1.75rem;font-weight:800;color:var(--text-primary)">2,847</div>
+            <div style="font-size:0.688rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px">Sessions</div>
+            <span style="font-size:0.688rem;color:#22c55e;font-weight:600"><i class="fas fa-arrow-up"></i> 15.3%</span>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem">
+          <div class="card"><div class="card-header"><span class="card-title">Revenue Overview</span></div><div class="card-body"><div id="revenueChart" style="width:100%;height:280px"></div></div></div>
+          <div class="card"><div class="card-header"><span class="card-title">Sales Analytics</span></div><div class="card-body"><div id="salesChart" style="width:100%;height:280px"></div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <span>&copy; 2026 PanelPro. All rights reserved.</span>
+      <span style="display:flex;gap:1rem">
+        <a href="#" style="color:inherit;text-decoration:none">Privacy</a>
+        <a href="#" style="color:inherit;text-decoration:none">Terms</a>
+        <a href="#" style="color:inherit;text-decoration:none">Support</a>
+      </span>
+    </footer>
+  </div>
+
+  <button id="scroll-top" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></button>
+
+  <script>
+    $(document).ready(function() {
+      var d = $('html').hasClass('dark');
+      var tc = d ? '#94a3b8' : '#64748b';
+      var gc = d ? '#1e293b' : '#e2e8f0';
+      new ApexCharts(document.querySelector('#revenueChart'), { series:[{name:'Revenue',data:[28500,31200,29800,34500,37800,41200,39800,43500,47800,51200,55600,62500]}], chart:{type:'area',height:280,fontFamily:'Inter',toolbar:{show:false},foreColor:tc,background:'transparent'}, colors:['#6366f1'], dataLabels:{enabled:false}, stroke:{curve:'smooth',width:3}, fill:{type:'gradient',gradient:{shadeIntensity:1,opacityFrom:0.45,opacityTo:0.05,stops:[0,90,100]}}, grid:{borderColor:gc,strokeDashArray:4}, xaxis:{categories:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],axisBorder:{show:false},axisTicks:{show:false},labels:{style:{colors:tc}}}, yaxis:{labels:{formatter:function(v){return '$'+(v/1000).toFixed(0)+'k'},style:{colors:tc}}}, tooltip:{theme:d?'dark':'light',y:{formatter:function(v){return '$'+v.toLocaleString()}}} }).render();
+      new ApexCharts(document.querySelector('#salesChart'), { series:[{name:'Sales',data:[4200,5800,4900,7200,6100,8400,7800]}], chart:{type:'bar',height:280,fontFamily:'Inter',toolbar:{show:false},foreColor:tc,background:'transparent'}, colors:['#10b981'], plotOptions:{bar:{borderRadius:6,columnWidth:'55%'}}, dataLabels:{enabled:false}, grid:{borderColor:gc,strokeDashArray:4}, xaxis:{categories:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],axisBorder:{show:false},axisTicks:{show:false},labels:{style:{colors:tc}}}, yaxis:{labels:{formatter:function(v){return '$'+(v/1000).toFixed(0)+'k'},style:{colors:tc}}}, tooltip:{theme:d?'dark':'light'} }).render();
+    });
+  </script>
+</body>
+</html>
